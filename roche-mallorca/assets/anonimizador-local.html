@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Esta política bloquea cualquier conexión de red: la página no puede enviar datos a ningún sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>Anonimizador local</title>
+<style>
+  :root{
+    --bg:#f4f6f5; --card:#ffffff; --ink:#17212b; --muted:#5d6b78; --line:#dde3e1;
+    --accent:#0b6e6e; --accent-soft:#e3f1f0; --warn:#9a5b00; --warn-soft:#fff4dc;
+    --drop:#b3261e; --drop-soft:#fdeceb; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:22px}
+  h1{font-size:24px;margin:0;letter-spacing:-.01em}
+  .badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+  h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  #drop{border:2px dashed #b9c6c3;border-radius:var(--radius);padding:30px 16px;text-align:center;cursor:pointer;transition:.15s}
+  #drop:hover,#drop.over,#drop:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+  #drop strong{display:block;font-size:16px;margin-bottom:4px}
+  #fileinfo{margin-top:12px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  td.sample{color:var(--muted);font-size:13px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  td.colname{font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  td.out{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  td.out.gone{color:var(--drop);font-family:inherit}
+  select,button,input{font:inherit;color:inherit}
+  select{padding:6px 8px;border:1px solid #c5cfcc;border-radius:7px;background:#fff;max-width:100%}
+  select.a-drop{background:var(--drop-soft);border-color:#eab5b1}
+  select.a-keep{background:#fff}
+  select.a-change{background:var(--accent-soft);border-color:#a9d3d0}
+  .opts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px;align-items:center}
+  .opts label{display:flex;align-items:center;gap:8px}
+  .scroll{overflow-x:auto}
+  #preview table{font-size:13px;white-space:nowrap}
+  #preview th{text-transform:none;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#f7f9f8}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  button{border:1px solid #c5cfcc;background:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:#095a5a}
+  button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;margin-top:14px;font-size:14px}
+  .warn ul{margin:6px 0 0;padding-left:20px}
+  .err{background:var(--drop-soft);color:var(--drop);border-radius:8px;padding:10px 14px;margin-top:12px}
+  .hidden{display:none}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.show{opacity:1}
+  footer{margin-top:22px}
+  footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Anonimizador local</h1>
+    <span class="badge">Sin conexión: los datos no salen de este ordenador</span>
+  </header>
+
+  <section class="card">
+    <h2><span class="n">1</span>Elige el archivo</h2>
+    <div id="drop" tabindex="0" role="button" aria-label="Elegir archivo Excel o CSV">
+      <strong>Arrastra aquí tu Excel o haz clic para elegirlo</strong>
+      <span class="muted">Formatos: .xlsx y .csv. La primera fila debe contener los nombres de las columnas.</span>
+    </div>
+    <input type="file" id="file" accept=".xlsx,.xlsm,.csv,.txt" class="hidden">
+    <div id="fileinfo" class="hidden"></div>
+    <div id="error" class="err hidden"></div>
+  </section>
+
+  <section class="card hidden" id="step2">
+    <h2><span class="n">2</span>Revisa qué se hace con cada columna</h2>
+    <p class="muted small" style="margin:-4px 0 12px">La propuesta se calcula a partir del nombre de la columna. Cámbiala si no encaja.</p>
+    <div class="scroll">
+      <table id="cols">
+        <thead><tr><th>Columna</th><th>Ejemplo</th><th>Acción</th><th>Resultado</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="opts">
+      <label>Fecha de referencia para edades y meses
+        <select id="ref"></select>
+      </label>
+      <label><input type="checkbox" id="shuffle" checked> Desordenar las filas</label>
+      <label><input type="checkbox" id="cap90"> Agrupar edades de 90 o más como 90</label>
+    </div>
+  </section>
+
+  <section class="card hidden" id="step3">
+    <h2><span class="n">3</span>Comprueba y descarga</h2>
+    <div id="summary" class="muted small"></div>
+    <div id="preview" class="scroll" style="margin-top:10px"></div>
+    <div id="warnings"></div>
+    <div class="btns">
+      <button class="primary" id="dlx">Descargar Excel anonimizado</button>
+      <button id="dlc">Descargar CSV</button>
+      <button id="dlk">Descargar tabla de correspondencia</button>
+      <button id="cph">Copiar solo las cabeceras</button>
+    </div>
+    <p class="muted small" style="margin:12px 0 0">La tabla de correspondencia relaciona cada identificador original con su código. Guárdala solo si necesitas volver al paciente, en un sitio protegido, y nunca junto al archivo anonimizado.</p>
+  </section>
+
+  <footer class="muted small">
+    <p>Este programa quita los identificadores directos (nombre, número de historia) y generaliza las fechas. El resultado son datos seudonimizados: revisa que no queden columnas de texto libre ni combinaciones muy poco frecuentes que permitan reconocer a alguien.</p>
+    <p>Todo el proceso ocurre dentro de esta página. No usa internet ni librerías externas.</p>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Utilidades
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = (n, w) => String(n).padStart(w, "0");
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800); }
+function randInt(n) { const a = new Uint32Array(1); const lim = Math.floor(0x100000000 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+function shuffled(n) { const a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* Una fecha de Excel se guarda como número de serie. La marcamos para no confundirla con un número normal. */
+class DateVal { constructor(serial) { this.serial = serial; } }
+const EPOCH = Date.UTC(1899, 11, 30);
+function serialToYMD(serial) { const d = new Date(EPOCH + Math.floor(serial) * 86400000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; }
+function ymdToSerial(o) { return Math.round((Date.UTC(o.y, o.m - 1, o.d) - EPOCH) / 86400000); }
+function validYMD(y, m, d) { if (y < 1850 || y > 2200 || m < 1 || m > 12 || d < 1) return false; return d <= new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function toYMD(v) {
+  if (v == null || v === "") return null;
+  if (v instanceof DateVal) return serialToYMD(v.serial);
+  if (typeof v === "number") return (v >= 1 && v < 110000) ? serialToYMD(v) : null;
+  const s = String(v).trim(); let m;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T ].*)?$/))) { const y = +m[1], mo = +m[2], d = +m[3]; return validYMD(y, mo, d) ? { y, m: mo, d } : null; }
+  if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})(?: .*)?$/))) {
+    let y = +m[3]; const mo = +m[2], d = +m[1];
+    if (m[3].length === 2) y += (y <= (new Date().getFullYear() % 100)) ? 2000 : 1900;
+    return validYMD(y, mo, d) ? { y, m: mo, d } : null;
+  }
+  return null;
+}
+const fmtYMD = o => pad(o.d, 2) + "/" + pad(o.m, 2) + "/" + o.y;
+function show(v) { if (v == null) return ""; if (v instanceof DateVal) return fmtYMD(serialToYMD(v.serial)); return String(v); }
+function yearsBetween(a, b) { return b.y - a.y - ((b.m < a.m || (b.m === a.m && b.d < a.d)) ? 1 : 0); }
+function monthsBetween(a, b) { return (b.y - a.y) * 12 + (b.m - a.m) - (b.d < a.d ? 1 : 0); }
+
+/* ============================================================
+   Lectura de .xlsx (un .xlsx es un ZIP con archivos XML)
+   ============================================================ */
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("El archivo no es un Excel .xlsx válido.");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const dec = new TextDecoder(); const files = {};
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+    files[name] = { method, csize, off };
+    p += 46 + nl + xl + cl;
+  }
+  return {
+    has: name => name in files,
+    async text(name) {
+      const f = files[name]; if (!f) return null;
+      const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true);
+      const data = u8.subarray(start, start + f.csize);
+      if (f.method === 0) return dec.decode(data);
+      if (f.method !== 8) throw new Error("Compresión no admitida en el archivo.");
+      if (typeof DecompressionStream === "undefined") throw new Error("Este navegador es demasiado antiguo para abrir .xlsx. Usa una versión reciente de Edge, Chrome o Firefox, o guarda el archivo como CSV.");
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return dec.decode(await new Response(stream).arrayBuffer());
+    }
+  };
+}
+const xml = s => new DOMParser().parseFromString(s, "application/xml");
+const tags = (node, name) => node.getElementsByTagNameNS("*", name);
+function isDateFormat(code) {
+  const c = code.replace(/"[^"]*"/g, "").replace(/\[[^\]]*\]/g, "").replace(/\\./g, "").replace(/_./g, "");
+  return /[dmyhs]/i.test(c) && !/general/i.test(c);
+}
+function colIndex(ref) { let n = 0; for (let i = 0; i < ref.length; i++) { const c = ref.charCodeAt(i); if (c < 65 || c > 90) break; n = n * 26 + (c - 64); } return n - 1; }
+
+async function readXlsx(buf) {
+  const zip = await unzip(buf);
+  const wbText = await zip.text("xl/workbook.xml");
+  if (!wbText) throw new Error("No se encuentra el libro dentro del archivo. ¿Es un .xlsx?");
+  const wb = xml(wbText);
+  const date1904 = [...tags(wb, "workbookPr")].some(n => /^(1|true)$/.test(n.getAttribute("date1904") || ""));
+  const rels = {};
+  const relText = await zip.text("xl/_rels/workbook.xml.rels");
+  if (relText) for (const r of tags(xml(relText), "Relationship")) rels[r.getAttribute("Id")] = r.getAttribute("Target");
+  const sheets = [...tags(wb, "sheet")].map((s, i) => {
+    const rid = s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id") || s.getAttribute("r:id");
+    let target = rels[rid] || ("worksheets/sheet" + (i + 1) + ".xml");
+    target = target.startsWith("/") ? target.slice(1) : "xl/" + target.replace(/^\.\//, "");
+    return { name: s.getAttribute("name"), path: target };
+  });
+  // Textos compartidos
+  const strings = [];
+  const ssText = await zip.text("xl/sharedStrings.xml");
+  if (ssText) for (const si of tags(xml(ssText), "si")) {
+    let t = ""; for (const node of tags(si, "t")) if (node.parentNode.localName !== "rPh") t += node.textContent; strings.push(t);
+  }
+  // Estilos: qué celdas son fechas
+  const dateStyle = [];
+  const stText = await zip.text("xl/styles.xml");
+  if (stText) {
+    const st = xml(stText), custom = {};
+    for (const nf of tags(st, "numFmt")) custom[nf.getAttribute("numFmtId")] = nf.getAttribute("formatCode") || "";
+    const cx = tags(st, "cellXfs")[0];
+    if (cx) for (const xf of tags(cx, "xf")) {
+      const id = +(xf.getAttribute("numFmtId") || 0);
+      dateStyle.push((id >= 14 && id <= 22) || (id >= 27 && id <= 36) || (id >= 45 && id <= 47) || (id >= 50 && id <= 58) || (custom[id] != null && isDateFormat(custom[id])));
+    }
+  }
+  const out = [];
+  for (const sh of sheets) {
+    const text = await zip.text(sh.path); if (!text) continue;
+    const rows = [];
+    for (const row of tags(xml(text), "row")) {
+      const r = (+(row.getAttribute("r")) || rows.length + 1) - 1; const cells = []; let next = 0;
+      for (const c of row.children) {
+        if (c.localName !== "c") continue;
+        const ref = c.getAttribute("r"); const ci = ref ? colIndex(ref) : next; next = ci + 1;
+        const t = c.getAttribute("t") || "n"; const vn = tags(c, "v")[0]; const raw = vn ? vn.textContent : null; let v = null;
+        if (t === "inlineStr") { let s = ""; for (const node of tags(c, "t")) s += node.textContent; v = s; }
+        else if (raw == null || raw === "") v = null;
+        else if (t === "s") v = strings[+raw] ?? "";
+        else if (t === "str" || t === "e") v = raw;
+        else if (t === "b") v = raw === "1";
+        else if (t === "d") { const o = toYMD(raw); v = o ? new DateVal(ymdToSerial(o)) : raw; }
+        else { const num = Number(raw); v = isNaN(num) ? raw : (dateStyle[+(c.getAttribute("s") || 0)] ? new DateVal(num + (date1904 ? 1462 : 0)) : num); }
+        if (typeof v === "string" && v.trim() === "") v = null;
+        cells[ci] = v;
+      }
+      rows[r] = cells;
+    }
+    out.push({ name: sh.name, rows });
+  }
+  return out;
+}
+
+/* ============================================================
+   Lectura de CSV
+   ============================================================ */
+function readCsv(buf) {
+  let text;
+  try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder("windows-1252").decode(buf); }
+  text = text.replace(/^﻿/, "");
+  const first = text.split(/\r?\n/, 1)[0];
+  const count = ch => first.split(ch).length - 1;
+  const delim = [";", "\t", ","].sort((a, b) => count(b) - count(a))[0];
+  const rows = []; let row = [], cur = "", q = false, wasQuoted = false;
+  const numRe = delim === "," ? /^-?(0|[1-9]\d*)(\.\d+)?$/ : /^-?(0|[1-9]\d*)([.,]\d+)?$/;
+  const push = () => { let v = cur; cur = ""; if (!wasQuoted) { v = v.trim(); if (v === "") v = null; else if (numRe.test(v)) v = Number(v.replace(",", ".")); } wasQuoted = false; row.push(v); };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"' && cur === "") { q = true; wasQuoted = true; }
+    else if (c === delim) push();
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; push(); rows.push(row); row = []; }
+    else cur += c;
+  }
+  if (cur !== "" || row.length) { push(); rows.push(row); }
+  return [{ name: "datos", rows }];
+}
+
+/* ============================================================
+   Escritura de .xlsx y CSV
+   ============================================================ */
+const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zipStore(entries) {
+  const enc = new TextEncoder(); const parts = []; const central = []; let offset = 0;
+  for (const [name, content] of entries) {
+    const nb = enc.encode(name), data = enc.encode(content), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nb.length, true);
+    parts.push(lh.buffer, nb, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nb.length, true); ch.setUint32(42, offset, true);
+    central.push(ch.buffer, nb);
+    offset += 30 + nb.length + data.length;
+  }
+  let csize = 0; for (const c of central) csize += c.byteLength;
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true); end.setUint32(12, csize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end.buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function colName(i) { let s = ""; i++; while (i > 0) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; }
+const xesc = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function buildXlsx(headers, rows, sheetName) {
+  const cell = (v, r, c, style) => {
+    const ref = colName(c) + (r + 1);
+    if (v == null || v === "") return "";
+    if (v instanceof DateVal) return `<c r="${ref}" s="2"><v>${v.serial}</v></c>`;
+    if (typeof v === "number" && isFinite(v)) return `<c r="${ref}"${style}><v>${v}</v></c>`;
+    if (typeof v === "boolean") return `<c r="${ref}" t="b"><v>${v ? 1 : 0}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${style}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+  };
+  let sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
+  headers.forEach((h, i) => { sheet += `<col min="${i + 1}" max="${i + 1}" width="${Math.max(10, Math.min(40, String(h).length + 4))}" customWidth="1"/>`; });
+  sheet += '</cols><sheetData><row r="1">' + headers.map((h, c) => cell(String(h), 0, c, ' s="1"')).join("") + "</row>";
+  rows.forEach((row, r) => { sheet += `<row r="${r + 2}">` + row.map((v, c) => cell(v, r + 1, c, "")).join("") + "</row>"; });
+  sheet += "</sheetData></worksheet>";
+  const name = xesc(sheetName).replace(/"/g, "&quot;").slice(0, 31);
+  return zipStore([
+    ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${name}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>'],
+    ["xl/worksheets/sheet1.xml", sheet]
+  ]);
+}
+function buildCsv(headers, rows) {
+  const q = v => { const s = show(v); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return new Blob(["﻿" + [headers, ...rows].map(r => r.map(q).join(";")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+}
+function download(blob, name) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ============================================================
+   Reglas de anonimización
+   ============================================================ */
+const ACTIONS = {
+  keep: "Mantener",
+  drop: "Eliminar",
+  pseudo: "Sustituir por un código",
+  age: "Fecha → edad en años",
+  year: "Fecha → solo el año",
+  months: "Fecha → meses desde la referencia"
+};
+const RX_DROP = /(nombre|apellido|^paciente$|telefono|movil|e-?mail|correo|direccion|domicilio|\bdni\b|\bnif\b|\bnie\b|\bcip\b|\bsip\b|tarjeta|\bnass\b|seguridad_?social|codigo_?postal|^cp$)/;
+const RX_ID = /(nhc|historia|^hc$|^id$|id_?pac|num_?pac|episodio)/;
+const RX_BIRTH = /(nacim|birth|^f_?nac|^dob$)/;
+const RX_DATE = /(fecha|date|^f_)/;
+const RX_REF = /(diagn|inicio|inclusion|basal)/;
+
+let S = null; // estado del archivo cargado
+
+function looksLikeDate(colIdx) {
+  let n = 0, d = 0;
+  for (const r of S.rows) { const v = r[colIdx]; if (v == null) continue; n++; if (v instanceof DateVal || (typeof v === "string" && toYMD(v))) d++; if (n >= 200) break; }
+  return n > 0 && d / n > 0.8;
+}
+function proposeActions() {
+  const names = S.headers.map(h => norm(h).replace(/\s+/g, "_"));
+  const isDate = names.map((n, i) => RX_BIRTH.test(n) || RX_DATE.test(n) || looksLikeDate(i));
+  let ref = names.findIndex((n, i) => isDate[i] && !RX_BIRTH.test(n) && RX_REF.test(n));
+  if (ref < 0) ref = names.findIndex((n, i) => isDate[i] && !RX_BIRTH.test(n));
+  let idDone = false;
+  S.actions = names.map((n, i) => {
+    if (RX_DROP.test(n)) return "drop";
+    if (RX_ID.test(n)) { if (idDone) return "drop"; idDone = true; return "pseudo"; }
+    if (isDate[i]) return RX_BIRTH.test(n) ? "age" : (i === ref ? "year" : "months");
+    return "keep";
+  });
+  S.isDate = isDate; S.ref = ref; // -1 significa "hoy"
+}
+const stripDate = h => String(h).replace(/^(fecha|date|f)[_ ]+(de[_ ]+)?/i, "");
+function outName(i) {
+  const h = S.headers[i], a = S.actions[i];
+  const refName = S.ref >= 0 ? stripDate(S.headers[S.ref]) : "hoy";
+  if (a === "drop") return null;
+  if (a === "pseudo") return "id_paciente";
+  if (a === "age") return S.ref >= 0 ? "edad_" + refName : "edad";
+  if (a === "year") return "anio_" + stripDate(h);
+  if (a === "months") return "meses_" + refName + "_a_" + stripDate(h);
+  return h;
+}
+function codeMap(i) {
+  if (S.codes[i]) return S.codes[i];
+  const keys = []; const seen = new Set();
+  for (const r of S.rows) { const k = norm(show(r[i])); if (k && !seen.has(k)) { seen.add(k); keys.push(k); } }
+  const order = shuffled(keys.length); const w = Math.max(4, String(keys.length).length); const map = new Map();
+  keys.forEach((k, j) => map.set(k, "PAC-" + pad(order[j] + 1, w)));
+  return (S.codes[i] = map);
+}
+function transform() {
+  const today = new Date(); const todayYMD = { y: today.getFullYear(), m: today.getMonth() + 1, d: today.getDate() };
+  const cap = $("#cap90").checked; const keepCols = S.headers.map((_, i) => i).filter(i => S.actions[i] !== "drop");
+  const warn = {}; const addWarn = (i, kind, rowNo) => { const k = i + "|" + kind; (warn[k] = warn[k] || { col: S.headers[i], kind, rows: [] }).rows.push(rowNo); };
+  const order = $("#shuffle").checked ? S.order : S.rows.map((_, i) => i);
+  const rows = order.map(ri => {
+    const r = S.rows[ri]; const rowNo = S.rowNumbers[ri];
+    const refYMD = S.ref >= 0 ? toYMD(r[S.ref]) : todayYMD;
+    return keepCols.map(i => {
+      const v = r[i], a = S.actions[i];
+      if (a === "keep") return v == null ? null : v;
+      if (a === "pseudo") { const k = norm(show(v)); if (!k) { addWarn(i, "identificador vacío", rowNo); return null; } return codeMap(i).get(k); }
+      if (v == null) return null;
+      const d = toYMD(v);
+      if (!d) { addWarn(i, "fecha no válida", rowNo); return null; }
+      if (a === "year") return d.y;
+      if (!refYMD) { addWarn(i, "sin fecha de referencia", rowNo); return null; }
+      if (a === "age") { const y = yearsBetween(d, refYMD); return cap && y > 90 ? 90 : y; }
+      return monthsBetween(refYMD, d);
+    });
+  });
+  return { headers: keepCols.map(outName), rows, warnings: Object.values(warn) };
+}
+
+/* ============================================================
+   Interfaz
+   ============================================================ */
+function renderColumns() {
+  const tb = $("#cols tbody"); tb.innerHTML = "";
+  S.headers.forEach((h, i) => {
+    const samples = []; for (const r of S.rows) { if (r[i] != null) { samples.push(show(r[i])); if (samples.length === 2) break; } }
+    const tr = document.createElement("tr");
+    const opts = Object.entries(ACTIONS).map(([k, label]) => `<option value="${k}"${S.actions[i] === k ? " selected" : ""}>${label}</option>`).join("");
+    tr.innerHTML = `<td class="colname">${esc(h)}</td><td class="sample">${esc(samples.join(" · ")) || "<i>sin datos</i>"}</td><td><select data-i="${i}" aria-label="Acción para ${esc(h)}">${opts}</select></td><td class="out"></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("select").forEach(sel => sel.addEventListener("change", () => { S.actions[+sel.dataset.i] = sel.value; refresh(); }));
+  const ref = $("#ref"); ref.innerHTML = "";
+  S.headers.forEach((h, i) => { if (S.isDate[i]) ref.add(new Option(h, i)); });
+  ref.add(new Option("Hoy", -1)); ref.value = String(S.ref);
+}
+function refresh() {
+  document.querySelectorAll("#cols tbody tr").forEach((tr, i) => {
+    const sel = tr.querySelector("select"), out = tr.querySelector(".out"), a = S.actions[i];
+    sel.className = a === "drop" ? "a-drop" : a === "keep" ? "a-keep" : "a-change";
+    const name = outName(i); out.textContent = name == null ? "No se exporta" : name; out.classList.toggle("gone", name == null);
+  });
+  const t = transform(); S.result = t;
+  const nDrop = S.actions.filter(a => a === "drop").length, nChg = S.actions.filter(a => a !== "drop" && a !== "keep").length;
+  $("#summary").textContent = `${t.rows.length} filas · ${t.headers.length} columnas de salida · ${nDrop} eliminadas · ${nChg} transformadas` + (t.rows.length ? ". Vista previa de las primeras filas:" : ". El archivo no tiene filas de datos: solo se exportarán las cabeceras.");
+  let html = "<table><thead><tr>" + t.headers.map(h => `<th>${esc(h)}</th>`).join("") + "</tr></thead><tbody>";
+  for (const r of t.rows.slice(0, 8)) html += "<tr>" + r.map(v => `<td>${esc(show(v))}</td>`).join("") + "</tr>";
+  $("#preview").innerHTML = html + "</tbody></table>";
+  const w = $("#warnings");
+  if (t.warnings.length) {
+    w.innerHTML = '<div class="warn"><strong>Avisos.</strong> Estas celdas quedan vacías en el resultado. Los números de fila son los del archivo original.<ul>' +
+      t.warnings.map(x => { const rs = x.rows.slice().sort((a, b) => a - b); return `<li><b>${esc(x.col)}</b>: ${rs.length} con ${esc(x.kind)} (${rs.length === 1 ? "fila" : "filas"} ${rs.slice(0, 12).join(", ")}${rs.length > 12 ? ", ..." : ""})</li>`; }).join("") + "</ul></div>";
+  } else w.innerHTML = "";
+  $("#dlk").disabled = !S.actions.includes("pseudo") || !S.rows.length;
+  $("#dlk").style.opacity = $("#dlk").disabled ? .45 : 1;
+}
+function useSheet(idx) {
+  const sh = S.sheets[idx]; const all = sh.rows; let hi = 0;
+  while (hi < all.length && !(all[hi] && all[hi].some(v => v != null))) hi++;
+  const head = all[hi] || []; const ncol = head.length;
+  S.headers = Array.from({ length: ncol }, (_, i) => head[i] == null ? "columna_" + (i + 1) : show(head[i]).trim());
+  S.rows = []; S.rowNumbers = [];
+  for (let r = hi + 1; r < all.length; r++) { const row = all[r]; if (row && row.some(v => v != null)) { S.rows.push(Array.from({ length: ncol }, (_, i) => row[i] == null ? null : row[i])); S.rowNumbers.push(r + 1); } }
+  S.sheetName = sh.name; S.order = shuffled(S.rows.length); S.codes = {};
+  proposeActions(); renderColumns(); refresh();
+  $("#step2").classList.remove("hidden"); $("#step3").classList.remove("hidden");
+}
+async function loadFile(file) {
+  $("#error").classList.add("hidden");
+  try {
+    const buf = await file.arrayBuffer();
+    const isZip = new DataView(buf).byteLength > 4 && new DataView(buf).getUint32(0, true) === 0x04034b50;
+    if (/\.xls$/i.test(file.name) && !isZip) throw new Error("El formato .xls antiguo no está admitido. Abre el archivo en Excel y guárdalo como .xlsx.");
+    const sheets = (isZip ? await readXlsx(buf) : readCsv(buf)).filter(s => s.rows.some(r => r && r.some(v => v != null)));
+    if (!sheets.length) throw new Error("El archivo está vacío.");
+    S = { sheets, fileName: file.name.replace(/\.[^.]+$/, "") };
+    // Hoja por defecto: la que tiene más columnas en su primera fila
+    let best = 0, bestN = -1;
+    sheets.forEach((s, i) => { const first = s.rows.find(r => r && r.some(v => v != null)) || []; if (first.length > bestN) { bestN = first.length; best = i; } });
+    const info = $("#fileinfo"); info.classList.remove("hidden");
+    info.innerHTML = `<strong>${esc(file.name)}</strong>` + (sheets.length > 1 ? ` · Hoja: <select id="sheet">${sheets.map((s, i) => `<option value="${i}"${i === best ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select>` : "");
+    if (sheets.length > 1) $("#sheet").addEventListener("change", e => useSheet(+e.target.value));
+    useSheet(best);
+  } catch (e) {
+    $("#step2").classList.add("hidden"); $("#step3").classList.add("hidden");
+    const el = $("#error"); el.textContent = e.message || String(e); el.classList.remove("hidden");
+  }
+}
+
+const drop = $("#drop"), input = $("#file");
+drop.addEventListener("click", () => input.click());
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+input.addEventListener("change", () => { if (input.files[0]) loadFile(input.files[0]); input.value = ""; });
+["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+document.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) loadFile(f); });
+$("#ref").addEventListener("change", e => { S.ref = +e.target.value; refresh(); });
+$("#shuffle").addEventListener("change", refresh);
+$("#cap90").addEventListener("change", refresh);
+$("#dlx").addEventListener("click", () => download(buildXlsx(S.result.headers, S.result.rows, S.sheetName || "datos"), S.fileName + "_anonimizado.xlsx"));
+$("#dlc").addEventListener("click", () => download(buildCsv(S.result.headers, S.result.rows), S.fileName + "_anonimizado.csv"));
+$("#dlk").addEventListener("click", () => {
+  const rows = [];
+  S.actions.forEach((a, i) => { if (a !== "pseudo") return; const map = codeMap(i); const seen = new Set(); for (const r of S.rows) { const k = norm(show(r[i])); if (k && !seen.has(k)) { seen.add(k); rows.push([S.headers[i], show(r[i]).trim(), map.get(k)]); } } });
+  rows.sort((a, b) => a[2] < b[2] ? -1 : 1);
+  download(buildCsv(["columna", "valor_original", "codigo"], rows), S.fileName + "_CORRESPONDENCIA_confidencial.csv");
+});
+$("#cph").addEventListener("click", async () => {
+  const text = S.headers.join("\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("Cabeceras copiadas: " + S.headers.length + " columnas, ningún dato");
+});
+</script>
+</body>
+</html>

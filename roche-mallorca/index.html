@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller IA · Roche Son Llàtzer</title>
+<meta name="description" content="Herramientas de IA del taller «IA en oftalmología: un paso más allá» con Roche en Son Llàtzer, Palma (10 de diciembre de 2026): conectores y agentes, datos, Excel a fondo, uso del ordenador, imagen, VPN y reglas de oro.">
+<style>
+:root {
+  color-scheme: light;
+  --jj: #0B41CD;
+  --jj-dark: #022366;
+  --jj-soft: #E8EEFC;
+  --navy: #1E3A5F;
+  --teal: #2A8C9A;
+  --teal-soft: #E8F5F7;
+  --sand: #F3EFE8;
+  --ink: #1C1C1E;
+  --ink-soft: #4A4F57;
+  --ink-mute: #6E737B;
+  --border: #E4E2DE;
+  --bg: #FFFFFF;
+  --bg-soft: #FAF8F5;
+  --code-bg: #1F2329;
+  --code-ink: #F2F2F2;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--jj-dark); }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+/* HERO */
+.hero { background: var(--sand); border-bottom: 1px solid var(--border); }
+.hero .container { padding-top: 48px; padding-bottom: 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero__logo { height: 40px; width: auto; margin-bottom: 28px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--jj-dark); margin: 0 0 10px; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; }
+.hero h1 span { color: var(--jj); }
+.hero__lead { font-size: 18px; color: var(--ink-soft); margin: 0 0 22px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; color: var(--ink-soft); }
+.hero__img { border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+/* NAV */
+.toc { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.toc .container { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+.toc a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 8px; }
+.toc a:hover { background: var(--jj-soft); color: var(--jj-dark); }
+.toc a b { color: var(--jj); margin-right: 4px; }
+
+/* SECTIONS */
+section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+section.alt { background: var(--bg-soft); }
+.sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.sec-num { font-size: 56px; font-weight: 800; line-height: 1; color: var(--jj); }
+h2 { font-size: clamp(26px, 3.6vw, 34px); margin: 0; letter-spacing: -.01em; }
+.sec-intro { color: var(--ink-soft); font-size: 17px; max-width: 760px; margin: 8px 0 32px; }
+h3 { font-size: 21px; margin: 0 0 8px; }
+h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-mute); margin: 24px 0 10px; }
+p { margin: 0 0 14px; }
+
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.card h3 { font-size: 18px; }
+.card p:last-child { margin-bottom: 0; }
+.card small { color: var(--ink-mute); }
+figure { margin: 0; }
+figure img { border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+figcaption { font-size: 13px; color: var(--ink-mute); margin-top: 8px; }
+.news-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.news-card img { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); aspect-ratio: 16/10; object-fit: cover; object-position: top; width: 100%; }
+.news-card .body { padding: 18px 20px 20px; }
+.news-card .date { font-size: 12px; font-weight: 700; color: var(--jj-dark); text-transform: uppercase; letter-spacing: .08em; }
+
+.callout { border-left: 4px solid var(--jj); background: var(--jj-soft); padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 24px 0; }
+.callout p:last-child { margin: 0; }
+.callout.teal { border-color: var(--teal); background: var(--teal-soft); }
+
+/* Gemini basics list */
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.tool { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.tool strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.tool span { font-size: 14px; color: var(--ink-soft); }
+.tool em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Case */
+.case-intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
+.lumina-logo { background: #F1F1F1; border-radius: 14px; padding: 28px; margin-bottom: 18px; }
+.lumina-logo img { border: 0; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fact { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.fact b { display: block; font-size: 22px; color: var(--navy); }
+.fact span { font-size: 13px; color: var(--ink-soft); }
+.people { margin: 0; padding: 0; list-style: none; }
+.people li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.people li:last-child { border: 0; }
+.people b { color: var(--navy); }
+
+.phase { border: 1px solid var(--border); border-radius: 16px; background: #fff; margin: 28px 0; overflow: hidden; }
+.phase__head { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 22px 26px; color: #fff; }
+.phase__n { font-size: 13px; font-weight: 800; letter-spacing: .12em; background: rgba(255,255,255,.18); border-radius: 8px; padding: 8px 10px; text-align: center; line-height: 1.2; }
+.phase__n b { display: block; font-size: 26px; letter-spacing: 0; }
+.phase__head h3 { margin: 0; font-size: 22px; color: #fff; }
+.phase__head p { margin: 2px 0 0; opacity: .85; font-size: 15px; }
+.phase__body { padding: 24px 26px 28px; }
+.ph1 .phase__head { background: #1F3A5C; }
+.ph2 .phase__head { background: #24506C; }
+.ph3 .phase__head { background: #27657B; }
+.ph4 .phase__head { background: #297A8A; }
+.ph5 .phase__head { background: #2B8E99; }
+.phase__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+.phase__meta div { background: var(--bg-soft); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.phase__meta div b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-mute); margin-bottom: 4px; }
+.q { font-style: italic; color: var(--jj-dark); font-weight: 600; font-size: 15px; }
+
+/* Prompt blocks */
+.prompt { margin: 18px 0; border-radius: 12px; overflow: hidden; border: 1px solid #2c3138; }
+.prompt__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #2A2F36; color: #E6E6E6; padding: 9px 12px 9px 16px; font-size: 13px; font-weight: 600; }
+.prompt__bar .tag { color: #9DB8FF; margin-right: 8px; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.copy { appearance: none; border: 1px solid #4A515A; background: transparent; color: #fff; font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 7px; cursor: pointer; flex-shrink: 0; }
+.copy:hover { background: var(--jj); border-color: var(--jj); }
+.copy.ok { background: #2F9E62; border-color: #2F9E62; }
+.prompt pre { margin: 0; padding: 18px 20px; background: var(--code-bg); color: var(--code-ink); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; overflow-x: auto; }
+.note { font-size: 14px; color: var(--ink-soft); }
+.steps { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+.steps li { margin-bottom: 6px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); vertical-align: middle; }
+.badge.warn { background: #FFF4E0; color: #A3620A; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); background: var(--bg-soft); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+
+/* Downloads */
+.dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.dl a { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; transition: border-color .15s, transform .15s; }
+.dl a:hover { border-color: var(--jj); transform: translateY(-1px); }
+.dl .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--jj-soft); color: var(--jj-dark); display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
+.dl small { display: block; color: var(--ink-mute); font-size: 13px; }
+
+
+footer { padding: 36px 0 48px; color: var(--ink-mute); font-size: 14px; }
+footer .container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer img { height: 22px; width: auto; }
+
+/* Newsletter */
+.newsletter {
+  position: relative;
+  border-radius: 14px;
+  padding: 36px 40px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: space-between;
+  align-items: center;
+  color: #FDF6E3;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 140, 60, 0.45), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(220, 60, 80, 0.35), transparent 50%),
+    linear-gradient(135deg, #1a0e08 0%, #2d1410 45%, #4a1d1a 100%);
+  box-shadow: 0 10px 30px rgba(74, 29, 26, 0.25), inset 0 0 60px rgba(0,0,0,0.35);
+  isolation: isolate;
+}
+.newsletter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(255, 180, 100, 0.18), transparent 40%);
+  z-index: -1;
+}
+.newsletter__text { flex: 1; min-width: 260px; }
+.newsletter__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #F2B872;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.newsletter__eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, #F2B872, transparent);
+}
+.newsletter__title {
+  margin: 0 0 12px;
+  display: block;
+  max-width: 380px;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+}
+.newsletter__desc {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(253, 246, 227, 0.82);
+  max-width: 480px;
+}
+.newsletter__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.newsletter__btn {
+  background: linear-gradient(135deg, #FFB347 0%, #FF7E47 100%);
+  color: #1a0e08;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(255, 126, 71, 0.4);
+  transition: transform .15s ease, box-shadow .15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.newsletter__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 126, 71, 0.55);
+}
+.newsletter__url {
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-size: 12px;
+  color: rgba(253, 246, 227, 0.65);
+  letter-spacing: 0.02em;
+}
+.newsletter__qr {
+  flex-shrink: 0;
+  background: #FFF4E0;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.newsletter__qr img {
+  display: block;
+  width: 130px;
+  height: 130px;
+  border-radius: 4px;
+}
+.newsletter__qr span {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4a1d1a;
+}
+@media (max-width: 640px) {
+  .newsletter { padding: 28px 24px; }
+  .newsletter__title { max-width: 280px; }
+}
+
+@media (max-width: 860px) {
+  .hero .container, .case-intro { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .container { padding: 0 16px; }
+  .grid-2, .grid-3, .phase__meta { grid-template-columns: 1fr; }
+  section { padding: 44px 0; }
+  .sec-num { font-size: 40px; }
+  .phase__head, .phase__body { padding-left: 18px; padding-right: 18px; }
+}
+@media print {
+  .toc, .copy { display: none; }
+  .prompt pre { max-height: none; background: #f4f4f4; color: #111; }
+  section { break-inside: avoid-page; }
+}
+</style>
+
+<style>
+/* Shared additions */
+.brand { font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--jj); margin-bottom: 26px; }
+.brand span { color: var(--ink-mute); font-weight: 600; }
+.rule { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-top: 28px; }
+.rule b { font-size: 22px; line-height: 1.2; }
+.rule p { margin: 0; opacity: .88; font-size: 15px; }
+.patient { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--jj-soft); }
+.timeline li { position: relative; padding: 0 0 18px 14px; font-size: 15px; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--jj); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--jj); }
+.timeline li b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--jj-dark); }
+.ph1 .phase__head { background: #7A0D00; }
+.ph2 .phase__head { background: #8E1000; }
+.ph3 .phase__head { background: #A31300; }
+.ph4 .phase__head { background: #B81500; }
+.ph5 .phase__head { background: #C91600; }
+.ph6 .phase__head { background: #D71600; }
+.phb .phase__head { background: var(--navy); }
+.decision { border: 1px dashed var(--border); border-radius: 10px; padding: 12px 16px; font-size: 14px; background: var(--bg-soft); margin-top: 14px; }
+.decision b { color: var(--teal); }
+.tool-card { display: flex; flex-direction: column; }
+.tool-card .kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--teal); }
+.tool-card h3 { margin-top: 4px; }
+.tool-card p { font-size: 15px; color: var(--ink-soft); flex: 1; }
+.tool-card a.btn { align-self: flex-start; text-decoration: none; font-size: 14px; font-weight: 700; border: 1px solid var(--jj); color: var(--jj-dark); padding: 6px 14px; border-radius: 8px; }
+.tool-card a.btn:hover { background: var(--jj-soft); }
+.tool-card .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-card a.btn--main { background: var(--jj); color: #fff; }
+.tool-card a.btn--main:hover { background: var(--jj-dark); }
+.golden { counter-reset: g; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.golden li { counter-increment: g; position: relative; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 14px 56px; font-size: 15px; }
+.golden li::before { content: counter(g); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--jj); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+.hero--solo .container { grid-template-columns: 1fr; }
+.hero--solo .hero__lead { max-width: 760px; }
+.disclosure { font-size: 13px; color: var(--ink-mute); }
+@media (max-width: 860px) { .patient { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .golden { grid-template-columns: 1fr; } .rule { grid-template-columns: 1fr; } }
+</style>
+<style>
+/* Additions for Roche Zaragoza / Barcelona */
+.block-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: -18px 0 28px; }
+.block-tools .chip { background: var(--jj-soft); border-color: transparent; color: var(--jj-dark); font-weight: 600; }
+.video-card { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
+.video-card video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
+.sub { font-size: 17px; margin: 36px 0 14px; color: var(--navy); }
+@media (max-width: 620px) { .video-card { grid-template-columns: 1fr; } .video-card video { max-width: 240px; } }
+</style>
+<style>
+/* Additions for Roche ICO */
+a.tool { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+a.tool:hover { border-color: var(--jj); transform: translateY(-1px); }
+a.tool strong::after { content: " ↗"; color: var(--jj); font-weight: 600; }
+.step { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--border); }
+.step__n { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--jj); color: #fff; border-radius: 6px; padding: 4px 9px; margin-bottom: 10px; }
+.step__n.alt { background: var(--navy); }
+.step h3 { font-size: 23px; margin-bottom: 6px; }
+.step > p { color: var(--ink-soft); max-width: 760px; margin-bottom: 18px; }
+.pico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.pico div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.pico b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--jj-dark); margin-bottom: 4px; }
+.question { background: var(--navy); color: #fff; border-radius: 14px; padding: 24px 28px; font-size: 19px; line-height: 1.4; font-weight: 600; }
+.question small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+.hero__cta { display: inline-block; margin-top: 22px; text-decoration: none; font-weight: 700; font-size: 15px; background: var(--jj); color: #fff; padding: 10px 18px; border-radius: 9px; }
+.hero__cta:hover { background: var(--jj-dark); }
+.monday { background: var(--jj-soft); border-radius: 14px; padding: 22px 26px; margin-top: 24px; font-size: 17px; }
+.monday b { color: var(--jj-dark); }
+@media (max-width: 860px) { .pico { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .pico { grid-template-columns: 1fr; } }
+</style>
+<style>
+/* Additions for Roche Santiago */
+.vpn-steps { counter-reset: v; list-style: none; margin: 0; padding: 0; }
+.vpn-steps li { counter-increment: v; position: relative; padding: 0 0 12px 40px; font-size: 15px; }
+.vpn-steps li::before { content: counter(v); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--jj-soft); color: var(--jj-dark); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.card .kind.warn { color: #A3620A; }
+.callout.warn { border-color: #D08A1E; background: #FFF6E6; }
+.callout ul { margin: 6px 0 0; padding-left: 20px; }
+.callout li { margin-bottom: 4px; }
+</style>
+<style>
+/* Additions for Cartagena / Mallorca / León */
+.hero__cta--ghost { background: #fff; color: var(--jj-dark); border: 1px solid var(--jj); margin-left: 8px; }
+.hero__cta--ghost:hover { background: var(--jj-soft); }
+div.tool em { display: block; margin-bottom: 2px; }
+.video-wide { max-width: 760px; margin-top: 22px; }
+.video-wide video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16/9; display: block; }
+.grid-3 .tool-card p { font-size: 14.5px; }
+@media (max-width: 620px) { .hero__cta--ghost { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<header class="hero hero--solo">
+  <div class="container">
+    <div>
+      <div class="brand">Roche <span>· Taller de IA generativa</span></div>
+      <p class="eyebrow">Taller práctico · Son Llàtzer · Palma</p>
+      <h1><span>IA</span> en oftalmología: un paso más allá</h1>
+      <p class="hero__lead">Las herramientas del segundo taller, en el orden en que las usamos: conectores y agentes para investigar, los datos de vuestra plataforma, Excel a fondo, la IA que maneja el ordenador y los modelos de imagen. Con cada prompt listo para copiar, los ficheros de ejemplo, cómo usar una VPN cuando una función aún no ha llegado a España y las reglas de oro para llevar.</p>
+      <div class="meta">
+        <span class="chip">Jueves, 10 de diciembre de 2026</span>
+        <span class="chip">Hospital Universitari Son Llàtzer · Palma</span>
+        <span class="chip">Javier Fuentes · N Company</span>
+      </div>
+      <a class="hero__cta" href="https://jfuentesibanez.github.io/roche-sonllatzer-2026/" target="_blank" rel="noopener">Ver la presentación ↗</a>
+      <a class="hero__cta hero__cta--ghost" href="assets/presentacion-roche-sonllatzer-2026-12-10.pdf" download>Descargar la presentación (PDF · 43 páginas)</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <div class="container">
+    <a href="#investigacion"><b>1</b>Investigación</a>
+    <a href="#datos"><b>2</b>Datos</a>
+    <a href="#excel"><b>3</b>Excel a fondo</a>
+    <a href="#ordenador"><b>4</b>Uso del ordenador</a>
+    <a href="#imagen"><b>5</b>Pósteres e infografías</a>
+    <a href="#vpn"><b>6</b>VPN</a>
+    <a href="#reglas"><b>7</b>Reglas de oro</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 · Investigación -->
+<section id="investigacion">
+<div class="container">
+<div class="sec-head"><span class="sec-num">1</span><h2>Investigación: de la pregunta al agente</h2></div>
+<p class="sec-intro">La última vez lo hicimos paso a paso, herramienta a herramienta. Hoy las conectamos: la IA entra en tus herramientas y trabaja sola mientras tú sigues con lo tuyo.</p>
+<h4>Desde la última vez</h4>
+<div class="tools"><div class="tool"><em>Conectores</em><strong>La IA entra en tus herramientas</strong><span>Zotero, Consensus, PubMed.</span></div>
+<div class="tool"><em>Agentes</em><strong>Trabajan solos durante horas</strong><span>Tú revisas al final.</span></div>
+<div class="tool"><em>Ordenador</em><strong>La IA maneja el navegador</strong><span>Como lo harías tú.</span></div>
+<div class="tool"><em>Ofimática</em><strong>Dentro de Excel</strong><span>Claude y ChatGPT, en la propia hoja.</span></div>
+<div class="tool"><em>Imagen</em><strong>Pósteres e infografías</strong><span>Con texto que se lee.</span></div></div>
+<div class="step">
+<span class="step__n">Conectores · Evidencia</span>
+<h3>Consensus y PubMed, dentro de la conversación</h3>
+<p>Activa los conectores en los ajustes del asistente y pídele que busque en los dos a la vez.</p>
+<div class="tools"><a class="tool" href="https://consensus.app" target="_blank" rel="noopener"><em>Conector</em><strong>Claude + Consensus</strong><span>Claude busca en la literatura revisada por pares de Consensus sin salir de la conversación.</span></a>
+<a class="tool" href="https://claude.com/connectors/pubmed" target="_blank" rel="noopener"><em>Conector</em><strong>Claude + PubMed</strong><span>Claude busca y lee directamente en PubMed, con PMID y DOI.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Conector</em><strong>ChatGPT + Consensus</strong><span>El mismo conector, en ChatGPT.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Dos fuentes, una tabla</span><button class="copy" type="button">Copiar</button></div>
+<pre>Usa los conectores de Consensus y PubMed. Pregunta: en DMAE neovascular, ¿qué factores predicen que un paciente pueda espaciar las inyecciones a 12 semanas o más? Busca en los dos, quita duplicados y dame una tabla: estudio, diseño, n, factor predictor, efecto, DOI. Marca qué artículos solo aparecen en una de las dos fuentes.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> ya no copias y pegas entre herramientas. Cada fila trae su DOI: compruébalo.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Conectores · Biblioteca</span>
+<h3>Tu biblioteca de Zotero, conectada a la IA</h3>
+<div class="tools"><a class="tool" href="https://www.zotero.org" target="_blank" rel="noopener"><em>Conector</em><strong>Claude + Zotero</strong><span>Claude lee tus colecciones de Zotero: qué tienes, qué falta y qué no has citado.</span></a>
+<a class="tool" href="https://consensus.app" target="_blank" rel="noopener"><em>Buscador de artículos</em><strong>Consensus</strong><span>Busca solo en literatura revisada por pares e indica cuántos estudios apoyan cada respuesta.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Qué me falta en Zotero</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con el conector de Zotero, lee mi colección «DMAE». Compárala con la tabla anterior: ¿qué artículos relevantes no tengo? Dámelos en formato BibTeX para importarlos. Después, de los que ya tengo, resume en una línea qué aporta cada uno y marca los que no he citado en ningún borrador.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> Zotero sigue siendo tu fuente de verdad. La IA la lee; las referencias las importas tú.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Skills</span>
+<h3>Lo que explicas una vez, no lo repitas</h3>
+<p>Una skill es un prompt largo que no quieres repetir. El agente que viene ahora la puede usar.</p>
+<div class="tools"><a class="tool" href="https://claude.com/skills" target="_blank" rel="noopener"><em>Instrucciones reutilizables</em><strong>Claude · Skills</strong><span>Instrucciones y recursos que Claude carga cuando la tarea lo pide.</span></a>
+<a class="tool" href="https://chatgpt.com/gpts" target="_blank" rel="noopener"><em>Instrucciones reutilizables</em><strong>ChatGPT · GPTs</strong><span>Un ChatGPT a medida con tus instrucciones y documentos.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Agente corporativo</em><strong>Copilot · agentes</strong><span>Un agente con instrucciones fijas sobre los documentos de tu organización.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Crear una skill de lectura de ensayos</span><button class="copy" type="button">Copiar</button></div>
+<pre>Quiero crear una skill. Te voy a explicar cómo leo yo un ensayo de retina: qué miro primero, qué me hace desconfiar y cómo resumo para mi servicio. Hazme las preguntas que necesites, una a una. Al final, redáctalo como instrucciones reutilizables y guárdalo como skill.</pre>
+</div>
+</div>
+<div class="step">
+<span class="step__n">Agente</span>
+<h3>Una carpeta y una instrucción. El agente hace el resto</h3>
+<p>Todo lo que hicimos juntos, paso a paso, la última vez. Ahora, en una sola instrucción.</p>
+<div class="grid grid-3"><div class="card tool-card"><span class="kind">Agente en tu ordenador</span><h3>Claude Cowork</h3><p>El agente de Claude en la aplicación de escritorio: le das acceso a una carpeta y le encargas la tarea completa. Usa tus skills y conectores, y pide permiso antes de borrar o enviar nada.</p><div class="btns"><a class="btn btn--main" href="https://claude.com/product/cowork" target="_blank" rel="noopener">Ir a Claude Cowork ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Agente</span><h3>ChatGPT · agente</h3><p>El modo agente de ChatGPT: planifica, navega, lee tus archivos y entrega documentos terminados, enseñándote cada paso para que lo revises.</p><div class="btns"><a class="btn btn--main" href="https://chatgpt.com" target="_blank" rel="noopener">Ir a chatgpt.com ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Agente corporativo</span><h3>Copilot Cowork</h3><p>El agente de Microsoft 365 Copilot: trabaja sobre tu correo, tu OneDrive y tus documentos de Office dentro del entorno de tu organización.</p><div class="btns"><a class="btn btn--main" href="https://m365.cloud.microsoft" target="_blank" rel="noopener">Ir a Microsoft 365 ↗</a></div></div></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Una carpeta y una instrucción</span><button class="copy" type="button">Copiar</button></div>
+<pre>En la carpeta «Taller Son Llàtzer» están mis artículos y mi skill de lectura de ensayos. Responde a esta pregunta de investigación: [pregunta]. 1) Busca evidencia con los conectores de Consensus y PubMed. 2) Compara con mi colección de Zotero. 3) Lee los PDF de la carpeta. 4) Construye la tabla de evidencia con página. 5) Redacta en Word el borrador de revisión narrativa. 6) Verifica cada referencia y dame la lista de lo que no has podido comprobar. Pregúntame antes de enviar o publicar nada.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> déjalo trabajar mientras sigues con otra cosa. Al volver: ¿qué ha construido? ¿Qué comprobarías antes de firmarlo?</p></div>
+</div>
+<div class="step">
+<span class="step__n">Rutina</span>
+<h3>Que trabaje aunque no se lo pidas</h3>
+<p>Una tarea programada: el mismo encargo, cada semana, sin que tengas que acordarte.</p>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Tareas programadas</em><strong>Claude · tareas programadas</strong><span>Le dejas el encargo y la hora; Claude lo repite cada semana y te avisa.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Tareas programadas</em><strong>ChatGPT · tareas</strong><span>Lo mismo en ChatGPT: una instrucción que se ejecuta sola con la frecuencia que elijas.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Agente corporativo</em><strong>Copilot · agentes</strong><span>Un agente con instrucciones fijas sobre los documentos de tu organización.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Boletín bibliográfico de los lunes</span><button class="copy" type="button">Copiar</button></div>
+<pre>Cada lunes a las 8:00, busca en PubMed y Consensus los artículos de la última semana sobre DMAE neovascular, edema macular diabético y oclusiones venosas. Descarta los que no sean ensayos, metaanálisis o estudios de vida real con más de 100 ojos. Mándame un resumen de una línea por artículo, con DOI, y marca los tres que debería leer.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> es tu boletín bibliográfico. Para la sesión del servicio, el lunes ya está hecho.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 2 · Datos -->
+<section id="datos" class="alt">
+<div class="container">
+<div class="sec-head"><span class="sec-num">2</span><h2>Datos: de vuestra plataforma a la evidencia</h2></div>
+<p class="sec-intro">Tenéis los datos. Hagámosles preguntas. El dato no sale del hospital: sale la estructura y vuelve el código.</p>
+<div class="dl"><a href="assets/pacientes-ficticios-retina.xlsx" download><span class="ico">XLSX</span><span><b>Excel de ejemplo</b><small>200 pacientes ficticios en tratamiento intravítreo</small></span></a>
+<a href="assets/anonimizador-local.html" download><span class="ico">HTML</span><span><b>El anonimizador del taller</b><small>Un único fichero · se abre en el navegador y funciona sin conexión</small></span></a>
+<a href="assets/notas-inyeccion-ficticias.txt" download><span class="ico">TXT</span><span><b>Las cinco notas ficticias</b><small>Cinco visitas de inyección, escritas de cinco maneras</small></span></a></div>
+<div class="step">
+<span class="step__n alt">Anonimizar</span>
+<h3>El dato no sale del hospital. Sale solo la estructura</h3>
+<p>Pásale a la IA únicamente las cabeceras de la exportación y pídele una herramienta que anonimice en tu ordenador, sin conexión. El anonimizador de arriba salió así en el taller.</p>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>Claude · artefactos</strong><span>Claude programa una pequeña aplicación web que descargas como un único fichero HTML.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>ChatGPT · Canvas</strong><span>El equivalente en ChatGPT: escribe y ejecuta el código en un panel junto a la conversación.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Anonimizador sin conexión</span><button class="copy" type="button">Copiar</button></div>
+<pre>Te paso solo las cabeceras de la exportación de nuestra plataforma de imagen: NHC, nombre, fecha_nacimiento, ojo, diagnostico, fecha_diagnostico, AV_basal_letras, GCS_basal_um, n_inyecciones, intervalo_actual_sem, fecha_ultima_visita, AV_ultima_letras, GCS_ultimo_um, liquido_ultima. Prográmame un único fichero HTML que funcione sin conexión, lea el Excel en el navegador, sustituya los identificadores por códigos, convierta las fechas en días desde el diagnóstico y genere aparte una clave de reversión.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> la IA solo ha visto las cabeceras. El Excel real lo abres tú, en tu ordenador, sin conexión.</p></div>
+</div>
+<div class="step">
+<span class="step__n alt">Estandarizar</span>
+<h3>Si cada uno lo escribe a su manera, ningún dato se puede sumar</h3>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>Analiza el fichero, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>Lo mismo en ChatGPT. Lanza el mismo prompt en los dos y compara.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Agente corporativo</em><strong>Copilot · agentes</strong><span>Un agente con instrucciones fijas sobre los documentos de tu organización.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>De cinco notas a una plantilla</span><button class="copy" type="button">Copiar</button></div>
+<pre>Estas son cinco notas inventadas de visitas de inyección intravítrea, escritas por cinco oftalmólogos distintos: [pega las notas]. 1) Propón una plantilla estándar: campos, valores permitidos y unidades. 2) Convierte cada nota en una fila de esa plantilla. 3) Marca lo ambiguo o lo que falta, sin rellenarlo tú. 4) Escribe las instrucciones para un agente que haga esto con cada nota nueva.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> estandarizar no es escribir menos. Es escribir lo mismo de la misma manera.</p></div>
+</div>
+<div class="step">
+<span class="step__n alt">Analizar</span>
+<h3>Pide el código, no el resultado</h3>
+<p>Un resultado que te da el chat no se puede reproducir. Un código en R o Python, sí.</p>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>Analiza el fichero, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>Lo mismo en ChatGPT. Lanza el mismo prompt en los dos y compara.</span></a>
+<a class="tool" href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener"><em>En tu ordenador</em><strong>R / Python</strong><span>El código se ejecuta en tu equipo, sobre el dato real, sin subirlo a ningún sitio.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Análisis en R comentado</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con las columnas anonimizadas del paso anterior, genera un dataset sintético de 200 pacientes. Después escribe el código en R para: el cambio medio de agudeza visual y de grosor central con IC 95 %, por diagnóstico; la proporción de ojos en intervalos de 12 y 16 semanas; y un modelo que diga qué variables basales se asocian a llegar a 16 semanas. Comenta cada línea para que lo entienda un clínico.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> el código se prueba con datos falsos y se ejecuta en tu ordenador con los reales.</p></div>
+</div>
+<div class="step">
+<span class="step__n alt">Resultados en salud</span>
+<h3>Muchos datos. ¿Cuántos resultados?</h3>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>Analiza el fichero, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>Lo mismo en ChatGPT. Lanza el mismo prompt en los dos y compara.</span></a>
+<a class="tool" href="https://powerbi.microsoft.com" target="_blank" rel="noopener"><em>Cuadros de mando</em><strong>Copilot en Power BI</strong><span>Construye y explica paneles sobre los datos que tu centro ya tiene en Power BI.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Medir resultados, no solo actividad</span><button class="copy" type="button">Copiar</button></div>
+<pre>Quiero medir resultados en salud en la unidad de retina, no solo actividad. Partiendo del conjunto estándar de ICHOM para degeneración macular, propón: qué variables registrar en cada visita, con qué formato, cuáles ya tenemos en la exportación anterior y cuáles faltan, y cómo montar un panel que muestre visión ganada, visitas por paciente y pérdidas de seguimiento. Sin comparar fármacos.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> para medir resultados, primero hay que estandarizar los datos.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 3 · Excel a fondo -->
+<section id="excel">
+<div class="container">
+<div class="sec-head"><span class="sec-num">3</span><h2>Excel a fondo: la IA, dentro de la hoja</h2></div>
+<p class="sec-intro">Claude y ChatGPT ya trabajan dentro de Excel: leen tus pestañas, escriben fórmulas y te explican cada una. Prueba con el <a href="assets/pacientes-ficticios-retina.xlsx" download>Excel de 200 pacientes ficticios</a>.</p>
+<div class="step" style="margin-top:0;padding-top:0;border-top:0">
+<span class="step__n">Limpiar</span>
+<h3>Antes de analizar, encuentra lo imposible</h3>
+<div class="tools"><a class="tool" href="https://claude.com/claude-for-microsoft-365" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Claude en Excel</strong><span>Complemento de Microsoft 365: lee tus pestañas, escribe fórmulas, crea tablas y gráficos, y explica lo que hace.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>ChatGPT en Excel</strong><span>ChatGPT trabajando sobre la propia hoja de cálculo.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Copilot en Excel</strong><span>El asistente integrado de Microsoft 365, si tu centro lo tiene contratado.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Pestaña de revisión</span><button class="copy" type="button">Copiar</button></div>
+<pre>Revisa esta hoja de pacientes anonimizados. Busca valores imposibles o sospechosos: agudezas fuera de rango, grosores imposibles, fechas incoherentes, duplicados. No los corrijas: crea una pestaña «Revisión» con fila, columna, valor y motivo. Después añade una columna con el cambio de agudeza visual y explícame la fórmula.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> hay seis valores imposibles escondidos. ¿Los encuentra todos?</p></div>
+</div>
+<div class="step">
+<span class="step__n">Cuadro de mando</span>
+<h3>Un cuadro de mando que puedas auditar</h3>
+<div class="tools"><a class="tool" href="https://claude.com/claude-for-microsoft-365" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Claude en Excel</strong><span>Complemento de Microsoft 365: lee tus pestañas, escribe fórmulas, crea tablas y gráficos, y explica lo que hace.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>ChatGPT en Excel</strong><span>ChatGPT trabajando sobre la propia hoja de cálculo.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Copilot · modo agente</strong><span>Copilot encadena varios pasos sobre el libro y te enseña cada cambio.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Cuadro de mando con fórmulas vivas</span><button class="copy" type="button">Copiar</button></div>
+<pre>En una pestaña nueva, construye un cuadro de mando para la sesión del servicio: pacientes por diagnóstico, cambio medio de agudeza visual, proporción en 12 y 16 semanas y un gráfico de evolución. Todo con fórmulas que apunten a la hoja de datos, nunca valores pegados. Añade una pestaña «Cómo se calcula» con cada fórmula explicada.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> cambia un dato en la hoja original. Si el cuadro no se mueve, hay un valor pegado.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Planificación</span>
+<h3>Las peticiones de cada uno, en reglas, no en la cabeza</h3>
+<div class="tools"><a class="tool" href="https://claude.com/claude-for-microsoft-365" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Claude en Excel</strong><span>Complemento de Microsoft 365: lee tus pestañas, escribe fórmulas, crea tablas y gráficos, y explica lo que hace.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>ChatGPT en Excel</strong><span>ChatGPT trabajando sobre la propia hoja de cálculo.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Copilot en Excel</strong><span>El asistente integrado de Microsoft 365, si tu centro lo tiene contratado.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Planificación del trimestre</span><button class="copy" type="button">Copiar</button></div>
+<pre>Este libro tiene la plantilla del servicio, las peticiones personales y la actividad mínima por día. Crea una pestaña «Planificación» de enero a marzo de 2027: quién está en quirófano, consulta, inyecciones y guardia cada día. Respeta todas las peticiones y reglas. Las que no se puedan cumplir, en una pestaña aparte. Resalta en color cualquier día que no cubra el mínimo.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> lo que antes eran días cada trimestre ahora es una instrucción. La regla la escribes una vez.</p></div>
+<div class="dl"><a href="assets/turnos-ficticios.xlsx" download><span class="ico">XLSX</span><span><b>Excel de ejemplo · turnos</b><small>Plantilla ficticia, peticiones y actividad mínima</small></span></a></div>
+</div>
+</div>
+</section>
+
+<!-- 4 · Uso del ordenador -->
+<section id="ordenador" class="alt">
+<div class="container">
+<div class="sec-head"><span class="sec-num">4</span><h2>La IA que usa el ordenador</h2></div>
+<p class="sec-intro">La IA toma el ratón: abre páginas, hace clic, rellena y copia. Tú miras y das permiso. Hoy lo hacen ChatGPT y Claude.</p>
+<div class="grid grid-3"><div class="card tool-card"><span class="kind">Uso del ordenador · OpenAI</span><h3>ChatGPT · modo agente</h3><p>ChatGPT abre su propio navegador virtual: busca, entra en las páginas, hace clic, rellena formularios y te devuelve el resultado. Lo ves trabajar en pantalla y te cede el control cuando hay que iniciar sesión o confirmar algo.</p><div class="btns"><a class="btn btn--main" href="https://chatgpt.com" target="_blank" rel="noopener">Ir a chatgpt.com ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Uso del ordenador · Anthropic</span><h3>Claude en Chrome</h3><p>Una extensión de Chrome: Claude trabaja en tu propio navegador, en un panel lateral, sobre las páginas que tú tienes abiertas. Pide permiso para cada sitio web y antes de enviar, comprar o publicar.</p><div class="btns"><a class="btn btn--main" href="https://claude.com/chrome" target="_blank" rel="noopener">Ir a Claude en Chrome ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Uso del ordenador · Anthropic</span><h3>Claude Cowork · uso del ordenador</h3><p>En la aplicación de escritorio, Claude puede manejar también el ratón y el teclado para usar programas que no tienen conector. Es más lento que un conector: úsalo cuando no haya otra vía.</p><div class="btns"><a class="btn btn--main" href="https://claude.com/product/cowork" target="_blank" rel="noopener">Ir a Claude Cowork ↗</a></div></div></div>
+<div class="step">
+<span class="step__n">Navegar</span>
+<h3>Lo que harías tú en veinte pestañas, mientras miras</h3>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Ensayos que reclutan cerca de ti</span><button class="copy" type="button">Copiar</button></div>
+<pre>Entra en ClinicalTrials.gov y busca ensayos que estén reclutando en España sobre DMAE neovascular, edema macular diabético u oclusión venosa retiniana. Abre la ficha de cada uno y haz una tabla: título, fase, promotor, centros españoles, criterios de inclusión principales y contacto. Al final, dime cuáles tienen un centro en Baleares.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> mira la pantalla: va página a página, como tú. Antes de cualquier paso con tus cuentas, te pide permiso.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Preparar un envío</span>
+<h3>Las normas de la revista, contra tu manuscrito</h3>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Normas para autores frente al manuscrito</span><button class="copy" type="button">Copiar</button></div>
+<pre>Entra en la web de Archivos de la Sociedad Española de Oftalmología y lee las normas para autores. Compáralas con el manuscrito adjunto: extensión, estructura del resumen, número de figuras y tablas, formato de las referencias y declaraciones obligatorias. Dame la lista de lo que hay que cambiar. No envíes nada.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> que lea y prepare, sí. Que envíe o firme en tu nombre, no.</p></div>
+</div>
+<div class="callout warn"><p><b>Antes de dejarle el ratón:</b></p><ul><li><b>Mira lo que hace</b> las primeras veces. Va página a página, como tú, y se equivoca como un residente con prisa.</li><li><b>Que lea y prepare, sí. Que envíe, pague o firme en tu nombre, no.</b> Escríbelo en el prompt: «no envíes nada», «no reserves ni pagues nada».</li><li><b>No le des tus contraseñas.</b> Si hay que iniciar sesión, hazlo tú. Y cierra antes las sesiones que no necesita: banca, correo, historia clínica.</li><li><b>Una página web puede intentar darle órdenes</b> con texto escondido. Úsalo en sitios de confianza y desconfía si hace algo que no le pediste.</li></ul></div>
+<div class="rule"><b>Un agente con tus contraseñas es un agente con tu firma.</b><p>Ni historia clínica ni datos de pacientes en un navegador con agente.</p></div>
+</div>
+</section>
+
+<!-- 5 · Pósteres e infografías -->
+<section id="imagen">
+<div class="container">
+<div class="sec-head"><span class="sec-num">5</span><h2>Pósteres e infografías que se leen</h2></div>
+<p class="sec-intro">Los modelos de imagen ya escriben texto legible y respetan la maquetación. Lanza el mismo prompt en dos y compara.</p>
+<div class="step" style="margin-top:0;padding-top:0;border-top:0">
+<span class="step__n">Póster</span>
+<h3>Del borrador al póster del congreso</h3>
+<div class="tools"><a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>Nano Banana 3 · Gemini</strong><span>El modelo de imagen de Google: texto legible, maquetación respetada y edición por partes.</span></a>
+<a class="tool" href="https://chatgpt.com/images" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>GPT Images 2.5 · ChatGPT</strong><span>El modelo de imagen de ChatGPT: carteles, pósteres e infografías a partir de un documento.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Póster científico A0</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con el borrador de revisión adjunto, genera un póster científico vertical (A0) para un congreso de oftalmología: título, autores, introducción, métodos, resultados en una figura y una tabla, conclusiones y referencias. Diseño limpio, fondo blanco, tipografía legible a dos metros. Usa solo las cifras del borrador, sin redondear ni añadir ninguna. Sin logotipos ni marcas comerciales.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> lanza el mismo prompt en los dos y compara. Después, cifra a cifra con el borrador: una imagen puede inventarse un número.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Infografía para pacientes</span>
+<h3>Lo que explicas cada día, en una imagen</h3>
+<div class="tools"><a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>Nano Banana 3 · Gemini</strong><span>El modelo de imagen de Google: texto legible, maquetación respetada y edición por partes.</span></a>
+<a class="tool" href="https://chatgpt.com/images" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>GPT Images 2.5 · ChatGPT</strong><span>El modelo de imagen de ChatGPT: carteles, pósteres e infografías a partir de un documento.</span></a>
+<a class="tool" href="https://www.napkin.ai" target="_blank" rel="noopener"><em>Infografía</em><strong>Napkin</strong><span>Pega un párrafo y propone esquemas y diagramas que lo explican.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Infografía para la sala de espera</span><button class="copy" type="button">Copiar</button></div>
+<pre>Crea una infografía vertical para la sala de espera: «Tu inyección en el ojo, paso a paso». Cinco pasos: llegada y gotas, desinfección, la inyección en sí, después de la inyección y cuándo llamar al hospital. Ilustraciones sencillas y amables, letra grande, frases cortas, en castellano y en catalán. Sin nombres de medicamentos.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> pásasela a una enfermera y a un paciente antes de imprimirla. Si dudan, se rehace.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Retocar</span>
+<h3>No la repitas. Corrígela</h3>
+<div class="tools"><a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>Nano Banana 3 · Gemini</strong><span>El modelo de imagen de Google: texto legible, maquetación respetada y edición por partes.</span></a>
+<a class="tool" href="https://chatgpt.com/images" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>GPT Images 2.5 · ChatGPT</strong><span>El modelo de imagen de ChatGPT: carteles, pósteres e infografías a partir de un documento.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Editar solo una parte</span><button class="copy" type="button">Copiar</button></div>
+<pre>Sobre esta misma imagen: cambia el paso 4 por «Puedes notar el ojo rojo unos días: es normal», sube el tamaño de letra de los títulos y pon el teléfono de contacto [teléfono] al pie. No cambies nada más.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> se edita por partes, como un documento. Revisa que no haya tocado lo que no le pediste.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 6 · VPN -->
+<section id="vpn" class="alt">
+  <div class="container">
+    <div class="sec-head"><span class="sec-num">6</span><h2>VPN: cuando una función aún no ha llegado a España</h2></div>
+    <p class="sec-intro">Muchas novedades de IA se estrenan primero en Estados Unidos y llegan a Europa semanas o meses después. Una VPN hace que tu conexión salga a internet desde otro país, de modo que puedes probar esa función mientras tanto. Es para probar herramientas, no para trabajar con datos de pacientes.</p>
+
+    <div class="grid grid-2">
+      <div class="card tool-card">
+        <span class="kind">VPN · Suiza</span>
+        <h3>Proton VPN</h3>
+        <p>De los creadores de Proton Mail. Tiene <b>plan gratuito</b> sin límite de datos, pero asigna el servidor automáticamente entre unos pocos países; para elegir Estados Unidos necesitas el plan de pago. Política de no registros auditada y código abierto.</p>
+        <div class="btns"><a class="btn btn--main" href="https://protonvpn.com/download" target="_blank" rel="noopener">Descargar Proton VPN ↗</a></div>
+      </div>
+      <div class="card tool-card">
+        <span class="kind">VPN · Países Bajos</span>
+        <h3>Surfshark</h3>
+        <p>Solo de pago, con <b>dispositivos ilimitados</b> en una misma cuenta y garantía de devolución de 30 días. Servidores en decenas de ciudades de Estados Unidos y aplicaciones para ordenador, móvil y navegador.</p>
+        <div class="btns"><a class="btn btn--main" href="https://surfshark.com/download" target="_blank" rel="noopener">Descargar Surfshark ↗</a></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:28px">
+      <div class="card">
+        <h3>Cómo se usa, paso a paso</h3>
+        <ol class="vpn-steps">
+          <li><b>Instala la aplicación</b> desde la web oficial o la tienda de tu sistema (Mac, Windows, iPhone, Android). Nunca desde enlaces de terceros.</li>
+          <li><b>Inicia sesión</b> con tu cuenta de Proton o de Surfshark.</li>
+          <li><b>Elige el país:</b> busca «United States» (o la ciudad que quieras) en la lista de ubicaciones. En Proton gratuito, pulsa «Conectar» y acepta el país que te asigne.</li>
+          <li><b>Conecta</b> y espera a que la aplicación diga «Conectado». Comprueba tu ubicación en una web como <a href="https://ipleak.net" target="_blank" rel="noopener">ipleak.net</a>.</li>
+          <li><b>Abre una ventana privada</b> del navegador para que la web no reconozca tu ubicación anterior por las cookies, y entra en la herramienta.</li>
+          <li><b>Desconecta al terminar.</b> Con la VPN activa todo va algo más lento y algunas webs españolas (banca, administración) pueden bloquearte.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Lo que una VPN no cambia</h3>
+        <ul class="steps">
+          <li><b>Tu cuenta.</b> Algunas funciones dependen del país de facturación o de residencia de la cuenta, no de la conexión. Ahí la VPN no ayuda.</li>
+          <li><b>Las condiciones de uso.</b> Varias herramientas limitan su uso a los países donde están disponibles. Léelas: usar una VPN para saltártelas puede acabar en un bloqueo de la cuenta.</li>
+          <li><b>La protección de datos.</b> El RGPD te sigue aplicando aunque te conectes desde Estados Unidos.</li>
+          <li><b>La política de tu centro.</b> No instales una VPN en un ordenador del hospital sin hablar antes con informática: en muchas redes corporativas está prohibido o bloqueado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn"><p><b>Regla de oro aplicada a la VPN:</b> si una función solo funciona con VPN, es que todavía no está aprobada para tu país, y menos por tu centro. Pruébala con datos ficticios, como los del Excel del taller. Ningún dato identificable de un paciente.</p></div>
+  </div>
+</section>
+
+<!-- 7 · Reglas de oro -->
+<section id="reglas" style="border-bottom:0">
+<div class="container">
+<div class="sec-head"><span class="sec-num">7</span><h2>Reglas de oro</h2></div>
+<p class="sec-intro">Cuatro reglas para llevar.</p>
+<ol class="golden">
+<li><b>Ningún dato identificable</b> en una herramienta que tu centro no haya aprobado.</li>
+<li><b>Cada cifra, a su fuente.</b> Con página.</li>
+<li><b>Usa el modelo más potente que tengas.</b></li>
+<li><b>Declara el uso de IA.</b> Y firma tú.</li>
+</ol>
+<div class="monday"><b>El lunes:</b> elige una tarea que hagas cada semana. Hazla una vez con IA. Y compara.</div>
+</div>
+</section>
+
+</main>
+
+<div class="container" style="padding-top:8px;padding-bottom:16px">
+  <aside class="newsletter">
+    <div class="newsletter__text">
+      <p class="newsletter__eyebrow">Mantente al día</p>
+      <img class="newsletter__title" src="assets/sentinel-title.png" alt="The Independent Sentinel">
+      <p class="newsletter__desc">La newsletter de Javier Fuentes con los avances semanales en IA, ciencia de datos y las historias que conectan la tecnología con la cultura.</p>
+      <div class="newsletter__actions">
+        <a class="newsletter__btn" href="https://theindependentsentinel.substack.com/" target="_blank" rel="noopener">Suscribirse →</a>
+        <span class="newsletter__url">theindependentsentinel.substack.com</span>
+      </div>
+    </div>
+    <div class="newsletter__qr">
+      <img src="assets/sentinel-qr.png" alt="QR a The Independent Sentinel">
+      <span>Escanéame</span>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="container">
+    <span>Taller de IA generativa · Son Llàtzer · Palma · 10 de diciembre de 2026 · Javier Fuentes</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.prompt').forEach(function (box) {
+  var btn = box.querySelector('.copy');
+  var pre = box.querySelector('pre');
+  btn.addEventListener('click', function () {
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = 'Copiado ✓'; btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -14,3 +14,6 @@ Listados de herramientas de IA por cliente — talleres NCompany
 - `roche-zaragoza/` — Taller Roche · IA generativa · Hospital Clínico Universitario Lozano Blesa (Medicina Interna), Zaragoza, 28 oct 2026 (investigación, diagnóstico, oficina, agentes y reglas de oro)
 - `roche-barcelona/` — Taller Roche · IA generativa · Hotel NH Barcelona Constanza, 5 nov 2026 (investigación, diagnóstico, legal, oficina, agentes y reglas de oro)
 - `roche-santiago/` — Taller Roche · IA en oftalmología · Santiago de Compostela, 1 dic 2026 (investigación, datos, agente, diagnóstico, ofimática, VPN y reglas de oro)
+- `roche-cartagena/` — Taller Roche · IA en oftalmología: manos a la obra · Cartagena, 9 dic 2026 (investigación, datos, agente, gestión del servicio, diagnóstico, ofimática, uso del ordenador, VPN y reglas de oro)
+- `roche-mallorca/` — Taller Roche · IA en oftalmología: un paso más allá · Hospital Universitari Son Llàtzer, Palma, 10 dic 2026 (conectores y agentes, datos, Excel a fondo, uso del ordenador, imagen, VPN y reglas de oro)
+- `roche-leon/` — Sesión Roche · Lo último en IA: agentes, presentaciones y redes · Nexo, León, 11 dic 2026 (agentes y uso del ordenador, presentaciones y avatar, redes sociales, VPN y reglas de oro)
