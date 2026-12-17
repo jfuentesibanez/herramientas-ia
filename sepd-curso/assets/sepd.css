@@ -433,6 +433,10 @@ table.cmp tbody tr:nth-child(even) { background: var(--bg-soft); }
 @media (max-width: 640px) {
   .container, .topbar__inner { padding-left: 16px; padding-right: 16px; }
   .topbar__brand span { display: none; }
+  .topbar__brand { flex-shrink: 0; }
+  .topbar__nav { flex-wrap: nowrap; overflow-x: auto; min-width: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .topbar__nav::-webkit-scrollbar { display: none; }
+  .topbar__nav a { white-space: nowrap; flex-shrink: 0; padding: 7px 10px; }
   .hero__inner { padding-left: 16px; padding-right: 16px; }
   .section { padding-top: 40px; }
   .block__lead { font-size: 21px; }

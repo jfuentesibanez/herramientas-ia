@@ -19,7 +19,7 @@
       <a href="#programa">Programa</a>
       <a href="#equipo">Equipo docente</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="modulo-3.html" class="is-active">Módulo 3</a>
+      <a href="modulo-4.html" class="is-active">Módulo 4</a>
     </nav>
   </div>
 </header>
@@ -36,7 +36,7 @@
         <span><strong>Asesor clínico</strong> Dr. Javier Mendoza</span>
       </div>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="modulo-3.html">Ficha del Módulo 3 · IA para la investigación</a>
+        <a class="btn btn--primary" href="modulo-4.html">Ficha del Módulo 4 · IA para el diagnóstico</a>
         <a class="btn btn--ghost" href="#programa">Ver el programa</a>
       </div>
     </div>
@@ -87,15 +87,15 @@
         </div>
       </a>
 
-      <div class="module module--soon">
+      <a class="module" href="modulo-4.html">
         <div class="module__num">4</div>
-        <h3 class="module__title">La IA en el diagnóstico</h3>
-        <p class="module__desc">Modelos razonadores y de frontera aplicados a casos clínicos anonimizados. Cómo clasifica la IA la actividad inflamatoria a partir de endoscopias. Modelos open source en local.</p>
+        <h3 class="module__title">IA para el diagnóstico: los modelos de razonamiento</h3>
+        <p class="module__desc">Qué hace un razonador y cómo elegir modelo y esfuerzo en Claude, Gemini y GPT. Tres casos con el Dr. Javier Mendoza, de texto y de imagen, lectura crítica de la evidencia, prompts auditables y el manual práctico del taller. Con la ponencia invitada del Dr. Iván Guerra sobre agentes de Copilot y protocolos con Atención Primaria.</p>
         <div class="module__foot">
-          <span class="pill pill--grey">11 dic 2026</span>
-          <span class="module__cta">Con el Dr. Javier Mendoza</span>
+          <span class="pill pill--ok">Ficha disponible</span>
+          <span class="module__cta">11 dic 2026 · Abrir ficha</span>
         </div>
-      </div>
+      </a>
 
       <div class="module module--soon">
         <div class="module__num">5</div>
@@ -246,5 +246,12 @@
   </footer>
 
 </main>
+<script>
+// ---- Navegación en móvil: deja a la vista el módulo activo ----
+(function () {
+  var nav = document.querySelector('.topbar__nav'), act = nav && nav.querySelector('.is-active');
+  if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.offsetLeft - 12;
+})();
+</script>
 </body>
 </html>

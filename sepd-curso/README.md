@@ -10,6 +10,7 @@ sitio/sepd-curso/
 ├── modulo-1.html           Ficha del Módulo 1 · Fundamentos de IA
 ├── modulo-2.html           Ficha del Módulo 2 · LLMs y Prompt Engineering Médico
 ├── modulo-3.html           Ficha del Módulo 3 · IA para la investigación (añade la sección `cadena`)
+├── modulo-4.html           Ficha del Módulo 4 · IA para el diagnóstico: los modelos de razonamiento (añade `casos`, `evidencia` e `invitados`)
 ├── plantilla-modulo.html   Plantilla para los módulos 2-8 (textos entre [corchetes])
 ├── README.md
 └── assets/
@@ -18,6 +19,7 @@ sitio/sepd-curso/
     ├── sentinel-title.png, sentinel-qr.png   Bloque de newsletter The Independent Sentinel (en todas las páginas)
     ├── curso-logo.png      Logo "IA Generativa Digestiva"
     ├── equipo/             Retratos del equipo docente
+    ├── m4/                 Recursos del Módulo 4 (capturas del Prezi, páginas y PDF del manual, artículo, programa e invitado/ con la ponencia del Dr. Iván Guerra)
     ├── m3/                 Recursos del Módulo 3 (diapositivas, PDF, docs/ con los documentos generados en la sesión e invitados/ con las ponencias de los doctores Rueda y Díez)
     ├── m2/                 Recursos del Módulo 2 (portada, mapa, slide-*.jpg, presentacion-sesion-2.pdf)
     └── m1/                 Recursos del Módulo 1

@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 4 · IA para el diagnóstico: los modelos de razonamiento · Curso de IA en Digestivo · SEPD</title>
+<meta name="description" content="Ficha de la sesión 4 del Curso de IA en Digestivo (SEPD): modelos de razonamiento en Claude, Gemini y GPT, niveles de esfuerzo, evidencia clínica publicada, tres casos con informes e imágenes, prompts auditables y la ponencia invitada del Dr. Iván Guerra.">
+<link rel="stylesheet" href="assets/sepd.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__brand" href="index.html">
+      <img src="assets/sepd.png" alt="SEPD · Sociedad Española de Patología Digestiva">
+      <span>Curso de IA en Digestivo<br>2ª edición · 2026-2027</span>
+    </a>
+    <nav class="topbar__nav" aria-label="Navegación principal">
+      <a href="index.html#programa">Programa</a>
+      <a href="modulo-1.html">Módulo 1</a>
+      <a href="modulo-2.html">Módulo 2</a>
+      <a href="modulo-3.html">Módulo 3</a>
+      <a href="modulo-4.html" class="is-active">Módulo 4</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero__inner">
+    <div>
+      <p class="hero__eyebrow">Módulo 4 de 8 · Taller #4</p>
+      <h1 class="hero__title">IA para el diagnóstico: <em>los modelos de razonamiento</em></h1>
+      <p class="hero__subtitle">Qué hace distinto a un razonador, cómo elegir modelo y nivel de esfuerzo en Claude, Gemini y GPT, y qué dice de verdad la evidencia clínica publicada. Con tres casos de dificultad creciente, de texto y de imagen, y un método para que cada respuesta se pueda comprobar contra el informe original.</p>
+      <div class="hero__meta">
+        <span><strong>Fecha</strong> 11 de diciembre de 2026</span>
+        <span><strong>Horario</strong> 16:00 – 19:30</span>
+        <span><strong>Ponente</strong> Néstor Guerra (NCompany)</span>
+        <span><strong>Con</strong> Dr. Javier Mendoza (asesor clínico) y Dr. Iván Guerra (profesor invitado SEPD)</span>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#practica">Ir a la práctica</a>
+        <a class="btn btn--ghost" href="#casos">Ver los tres casos</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <img src="assets/m4/mapa.jpg" alt="Mapa de la sesión 4: de los LLM a los razonadores, modelos de razonamiento y sistemas de consenso, casos con informes e imágenes, modelos de razonamiento en investigación científica y el futuro del razonamiento">
+    </div>
+  </div>
+</section>
+
+<main class="container">
+<div class="ficha">
+
+  <nav class="toc" aria-label="Índice de la ficha">
+    <div class="toc__label">En esta ficha</div>
+    <a href="#resumen">Resumen</a>
+    <a href="#ideas">Ideas fuerza</a>
+    <a href="#recorrido">Recorrido de la sesión</a>
+    <a href="#casos">Los tres casos clínicos</a>
+    <a href="#evidencia">La evidencia, con lupa</a>
+    <a href="#invitados">Ponencia invitada</a>
+    <a href="#diapositivas">Diapositivas clave</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#practica">Práctica guiada</a>
+    <a href="#prompts">Prompts para copiar</a>
+    <a href="#reglas">Reglas de oro</a>
+    <a href="#preguntas">Dudas frecuentes</a>
+    <a href="#glosario">Glosario</a>
+    <a href="#autoevaluacion">Autoevaluación</a>
+    <a href="#referencias">Referencias</a>
+    <a href="#siguiente">Siguiente sesión</a>
+    <div class="toc__downloads">
+      <a class="btn btn--ghost no-arrow" href="assets/m4/manual-razonadores-ia-digestivo.pdf" target="_blank" rel="noopener">📘 Manual práctico (PDF)</a>
+      <a class="btn btn--ghost no-arrow" href="https://prezi.com/view/cEFlCZu67yFMObm2m2ye/" target="_blank" rel="noopener">🎞️ Presentación (Prezi)</a>
+      <a class="btn btn--ghost no-arrow" href="assets/m4/invitado/ivan-guerra-uso-practico-ia.pdf" target="_blank" rel="noopener">🩺 Ponencia Dr. Guerra (PDF)</a>
+      <a class="btn btn--ghost no-arrow" href="assets/m4/programa-modulo-4.pdf" target="_blank" rel="noopener">🗓️ Programa (PDF)</a>
+    </div>
+  </nav>
+
+  <div class="ficha__main">
+
+    <!-- ================= RESUMEN ================= -->
+    <section class="block" id="resumen">
+      <h2 class="block__title">Resumen</h2>
+      <p class="block__lead">Más cómputo no es más verdad: la exactitud se comprueba en el original</p>
+
+      <div class="facts">
+        <div class="fact"><div class="fact__k">Módulo</div><div class="fact__v">4 · Diagnóstico</div></div>
+        <div class="fact"><div class="fact__k">Formato</div><div class="fact__v">Online · Zoom</div></div>
+        <div class="fact"><div class="fact__k">Duración</div><div class="fact__v">3 h 30 min</div></div>
+        <div class="fact"><div class="fact__k">Casos</div><div class="fact__v">Ictericia, hemorragia baja e imagen endoscópica</div></div>
+        <div class="fact"><div class="fact__k">Resultado</div><div class="fact__v">Diferencial revisado y ficha de verificación</div></div>
+      </div>
+
+      <p>Néstor Guerra dedica la sesión a los modelos de razonamiento, o razonadores: modelos de lenguaje optimizados para dedicar cómputo adicional, mientras responden, a problemas de varios pasos. El objetivo del programa era aplicarlos y revisarlos en casos clínicos, con ejercicios de texto e imagen, y comprobar la evidencia publicada. El recorrido tiene cinco paradas: de los LLM a los razonadores, modelos y sistemas de consenso, casos con informes e imágenes, razonadores en investigación científica y el futuro del razonamiento.</p>
+      <p>La sesión empieza con una ponencia invitada. El Dr. Iván Guerra (Servicio de Digestivo, Hospital Universitario de Fuenlabrada) cuenta su experiencia real: seis agentes de Copilot para que Atención Primaria consulte los protocolos consensuados con Digestivo, un estudio piloto que mide su utilidad consulta a consulta, y sus herramientas para enfermedad inflamatoria intestinal. Después, Néstor explica qué cambia entre modelo, esfuerzo y sistema, cómo se elige el nivel en Gemini, Claude y GPT, y qué fuentes y herramientas se le dan al modelo. En el bloque práctico, con el Dr. Javier Mendoza, se trabajan tres casos: una ictericia indolora leída con dos niveles de esfuerzo, una hemorragia digestiva baja masiva como reto diagnóstico y un «gran simulador» que obliga a separar lo que se ve en la imagen de lo que dice el informe.</p>
+      <p>La segunda mitad es de lectura crítica. Qué mostró de verdad el estudio de o1 en urgencias, por qué los generalistas superaron a las herramientas clínicas en un diseño concreto, cuánto cambia una respuesta al repetirla y qué pasa con los falsos positivos al activar el razonamiento. La sesión se cierra con los agentes científicos y con la frontera: qué podemos verificar cuando un modelo razona. Todo el método está en un <a href="assets/m4/manual-razonadores-ia-digestivo.pdf" target="_blank" rel="noopener">manual práctico de 29 páginas</a>, con diez ejercicios docentes de asistencia, investigación y gestión, y 42 fuentes enlazadas.</p>
+
+      <div class="callout callout--purple">
+        <h4>Si solo te llevas una frase</h4>
+        <p>La pregunta para la consulta, tal como la formula el manual: «¿Qué parte de la hipótesis se apoya en el informe y qué dato tendría que confirmar para sostenerla?»</p>
+      </div>
+
+      <div class="callout">
+        <h4>Cómo se ha elaborado esta ficha</h4>
+        <p>A partir del programa de la sesión, la presentación en Prezi, el manual del taller y las diapositivas del ponente invitado. No recoge las intervenciones del chat ni los comentarios en directo.</p>
+      </div>
+    </section>
+
+    <!-- ================= IDEAS FUERZA ================= -->
+    <section class="block" id="ideas">
+      <h2 class="block__title">Ideas fuerza</h2>
+      <p class="block__lead">Doce conceptos para fijar</p>
+      <ol class="ideas">
+        <li><strong>Un razonador es un LLM que gasta más cómputo antes de responder.</strong><span>Los modelos de razonamiento (LRM, <em>large reasoning models</em>) dedican cómputo adicional en inferencia a problemas de varios pasos. OpenAI presentó o1 en 2024 como primer ejemplo. Ese cómputo consume tiempo y recursos, aunque el texto final sea breve.</span></li>
+        <li><strong>Registra tres cosas: modelo, esfuerzo y sistema.</strong><span>El modelo es la identidad y la versión concretas. El esfuerzo es el grado de cómputo que puede dedicar a la tarea. El sistema es todo lo demás: instrucciones, documentos, buscador y permisos. Cambiar cualquiera de los tres puede alterar el resultado.</span></li>
+        <li><strong>El resumen del razonamiento no es el razonamiento.</strong><span>Algunas interfaces enseñan un resumen del proceso. Su fidelidad es limitada. Para auditar una respuesta pide la frase del informe, el dato que debilita cada hipótesis y la fuente que permite comprobar la conclusión.</span></li>
+        <li><strong>Elige el nivel por la tarea, no por costumbre.</strong><span>Bajo para extraer una fecha, un valor o un responsable con su fuente. Medio o alto para cruzar informes, detectar contradicciones o contrastar evidencia. Superior solo para análisis largos con un beneficio medido, registrando latencia, cobertura y errores nuevos.</span></li>
+        <li><strong>Compara ajustes dentro del mismo modelo antes de cambiar de familia.</strong><span>Los nombres de los niveles son de cada proveedor. Una prueba útil conserva el modelo, la entrada y las herramientas, y cambia solo el nivel, en dos conversaciones independientes.</span></li>
+        <li><strong>Si falta un dato, más esfuerzo no lo crea.</strong><span>Sube el nivel si quedaron comprobaciones que el modelo puede hacer con lo que ya tiene. Si falta un informe, una medición o un artículo, consíguelo primero. Y anota también cuándo el modelo se abstiene correctamente.</span></li>
+        <li><strong>El esfuerzo decide cómo procesa; las fuentes, qué puede consultar.</strong><span>Cuatro modos de trabajo: solo documentos, búsqueda con citas, investigación multietapa y agente con herramientas. Para una comprobación, fija el modelo y usa solo los archivos entregados. Repite con búsqueda únicamente si la pregunta necesita evidencia externa.</span></li>
+        <li><strong>Los buenos resultados publicados tienen letra pequeña.</strong><span>En el experimento de urgencias de Brodeur et al., o1 dio más diagnósticos exactos o muy próximos que dos médicos. Eran 76 casos de un solo centro, evaluados sobre texto y con un desenlace de concordancia diagnóstica.</span></li>
+        <li><strong>Razonar más puede costar falsos positivos.</strong><span>Wu et al. compararon seis pares de modos con y sin razonamiento: mejoraron las métricas diagnósticas, con más de un 34 % de aumento relativo de falsos positivos y una caída cercana al 40 % en reproducibilidad. Una puntuación global puede ocultar el error que cambia la conducta.</span></li>
+        <li><strong>Haz tu hipótesis antes de ver la salida.</strong><span>En un ensayo con médicos formados en IA, la exactitud del diagnóstico principal fue del 76,1 % cuando la IA traía errores insertados, frente al 90,5 % del grupo control. Es el sesgo de automatización, y la defensa es pensar primero.</span></li>
+        <li><strong>Pide una salida que puedas auditar.</strong><span>Un buen prompt acota el objetivo, la procedencia de los datos y la forma de comprobar el resultado. Antes de aceptar, cinco comprobaciones: hecho, inferencia, omisión, cita y responsable.</span></li>
+        <li><strong>Imagen primero, informe después.</strong><span>Entrega la información por capas. Describe el fotograma antes de leer el informe y atribuye después cada dato a su fuente. Una sola vista deja fuera la extensión, la evolución y la histología.</span></li>
+      </ol>
+    </section>
+
+    <!-- ================= RECORRIDO ================= -->
+    <section class="block" id="recorrido">
+      <h2 class="block__title">Recorrido de la sesión</h2>
+      <p class="block__lead">Tres horas y media, cinco paradas y una ponencia invitada</p>
+      <p class="block__desc">Los horarios son los del programa. El contenido de cada bloque procede de la presentación y del manual.</p>
+
+      <div class="timeline">
+
+        <div class="step">
+          <h3><small>16:00</small> Apertura</h3>
+          <ul>
+            <li><strong>Objetivo.</strong> Aplicar y revisar modelos de razonamiento en casos clínicos, con ejercicios de texto e imagen y comprobación de la evidencia publicada.</li>
+            <li><strong>El contexto.</strong> La presentación abre con titulares de las últimas semanas sobre la industria de la IA y con el debate público sobre el ritmo de desarrollo de los modelos de frontera.</li>
+            <li><strong>El manual.</strong> Un código QR lleva al manual del taller. En su página 2 propone una primera prueba de diez minutos con un dossier ficticio.</li>
+          </ul>
+        </div>
+
+        <div class="step step--hi">
+          <h3><small>16:05</small> Ponencia invitada: uso práctico de la IA</h3>
+          <ul>
+            <li><strong>Dr. Iván Guerra</strong>, Servicio de Digestivo del Hospital Universitario de Fuenlabrada, profesor invitado de la SEPD.</li>
+            <li>Seguimiento de protocolos con Atención Primaria mediante seis agentes de Copilot, resultados preliminares del estudio piloto, sus herramientas para EII y un estudio sobre resúmenes de informes en lenguaje claro.</li>
+            <li><a href="#invitados">Resumen de la ponencia y diapositivas, más abajo.</a></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3><small>16:50</small> Modelos de lenguaje y alucinaciones</h3>
+          <ul>
+            <li>Repaso de cómo responde un LLM y por qué puede generar afirmaciones sin respaldo. Es el punto de partida para entender qué añade el razonamiento.</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3><small>17:00</small> Parada 1 · De los LLM a los razonadores</h3>
+          <ul>
+            <li><strong>Cinco niveles.</strong> La escala de OpenAI difundida por Bloomberg: conversación, razonadores, agentes, innovadores y organizaciones.</li>
+            <li><strong>El salto de o1.</strong> Las gráficas de su presentación en matemáticas de competición, programación y preguntas de ciencia de nivel doctorado, y el estudio que comparó a o1 con médicos en tareas de razonamiento clínico.</li>
+            <li><strong>Cronología.</strong> 2024, OpenAI o1: entrenamiento con refuerzo y más tiempo de inferencia para explorar soluciones. 2025, razonadores de código abierto como DeepSeek-R1, con pesos publicados. 2026, razonamiento y herramientas: esfuerzo ajustable, imágenes, búsqueda de referencias y ejecución de herramientas. 2027, razonamiento persistente.</li>
+            <li><strong>Del cómputo al resultado comprobable.</strong> Entrada, inferencia, salida y revisión: el especialista abre la fuente y comprueba la concordancia.</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3><small>17:20</small> Parada 2 · Modelos de razonamiento, especialistas y sistemas de consenso</h3>
+          <ul>
+            <li><strong>Los selectores.</strong> Dónde se elige el modelo y el nivel en Gemini (Carbon y Neon), en ChatGPT (GPT-6.2 Astra y Sol) y en Claude (Fable 5.2, Opus 5.5 y Sonnet 5.5).</li>
+            <li><strong>Herramientas clínicas.</strong> OpenEvidence y Vera Health para preguntas con bibliografía, y MedGemma 2, el modelo médico de pesos accesibles publicado el 3 de diciembre, en variantes E4B y 26B MoE.</li>
+            <li><strong>Sistemas de apoyo diagnóstico.</strong> MAI-DxO de Microsoft y AMIE de Google como ejemplos de sistemas construidos sobre varios modelos o agentes.</li>
+            <li><strong>Investigación multietapa.</strong> Deep Research en Gemini, Research en Claude y Deep research en ChatGPT. El informe del agente es un punto de partida: hay que abrir las fuentes.</li>
+            <li><strong>Consenso.</strong> El patrón del consejo de modelos: varios responden por separado, se revisan entre sí y uno preside y sintetiza. Un sistema de consenso necesita un método de adjudicación.</li>
+          </ul>
+        </div>
+
+        <div class="step step--hi">
+          <h3><small>17:55</small> Parada 3 · Casos con informes e imágenes, con el Dr. Javier Mendoza</h3>
+          <ul>
+            <li><strong>Caso 1.</strong> Ictericia indolora en una mujer de 71 años, leída con dos niveles de esfuerzo.</li>
+            <li><strong>Caso 2.</strong> Hemorragia digestiva baja masiva en un varón de 65 años: un reto diagnóstico contado paso a paso.</li>
+            <li><strong>Caso 3.</strong> «Un gran simulador en gastroenterología»: primero la imagen endoscópica, después el informe.</li>
+            <li><a href="#casos">Los tres casos, con sus datos y consignas, más abajo.</a></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3><small>18:35</small> Lectura crítica de tres estudios</h3>
+          <ul>
+            <li>Brodeur et al. en <em>Science</em>, Vishwanath et al. en <em>Nature Medicine</em> y un trabajo de <em>npj Digital Medicine</em> sobre explicaciones de IA y radiólogos.</li>
+            <li><strong>Ejercicio.</strong> Reformular una afirmación para que diga solo lo que el estudio midió.</li>
+            <li><a href="#evidencia">Qué se puede leer en cada estudio y hasta dónde llega.</a></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3><small>19:00</small> Parada 4 · Modelos de razonamiento en investigación científica</h3>
+          <ul>
+            <li><strong>Agentes científicos.</strong> Co-Scientist de Google, GPT-Rosalind de OpenAI para ciencias de la vida, Claude Science y CellGemma. El programa citaba también Biomni, BioMedAgent y OpenScientist.</li>
+            <li><strong>Resultados recientes.</strong> Ejemplos de hipótesis biomédicas generadas con estos sistemas y de problemas matemáticos abordados con modelos de frontera, incluida la verificación matemática con Astra.</li>
+            <li><strong>La lectura para Digestivo.</strong> Los mismos criterios que en clínica: qué se midió, con qué comparador y quién lo verificó.</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3><small>19:15</small> Parada 5 · El futuro del razonamiento y cierre</h3>
+          <ul>
+            <li><strong>Tendencias.</strong> Esfuerzo adaptativo: el sistema ajustaría el esfuerzo a cada caso y lo aumentaría ante datos contradictorios. Desacuerdo entre modelos: varios proponen hipótesis por separado y, si discrepan, un revisor contrasta la evidencia. Razonamiento persistente: la IA sigue trabajando en una tarea sin que haya que pedirle cada paso.</li>
+            <li><strong>Cadenas de pensamiento latentes.</strong> Parte del razonamiento puede ocurrir en representaciones internas antes de formular una respuesta.</li>
+            <li><strong>Tres señales para la supervisión.</strong> La petición y sus límites, el cálculo interno que se estudia con técnicas de interpretabilidad y la respuesta o acción. La traza escrita aporta indicios sobre los pasos, no una prueba. Supervisar implica contrastar las señales disponibles.</li>
+            <li><strong>Para seguir leyendo.</strong> Néstor comparte con los asistentes una reflexión personal: <a href="assets/m4/principia-novi-mundi.pdf" target="_blank" rel="noopener">«Principia Novi Mundi. Características emergentes de la superinteligencia artificial»</a>. Propone ocho atributos y cómo poner a prueba cada uno. Es un programa de medición, no una validación experimental.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CASOS ================= -->
+    <section class="block" id="casos">
+      <h2 class="block__title">Los tres casos clínicos</h2>
+      <p class="block__lead">Dificultad progresiva, con el Dr. Javier Mendoza</p>
+      <p class="block__desc">Los casos 1 y 3 son ejercicios ficticios. Puedes repetirlos tal cual con las consignas de la sección <a href="#prompts">Prompts para copiar</a>.</p>
+
+      <h3 style="font-size:18px;margin:26px 0 4px">1 · Ictericia indolora en mujer de 71 años</h3>
+      <p style="margin:0 0 14px;color:var(--ink-soft)">Ejercicio ficticio · informe y contraste · dos esfuerzos, el mismo informe</p>
+      <div class="info-grid">
+        <div class="info">
+          <h3>📄 El informe</h3>
+          <ul>
+            <li>Ictericia y coluria desde hace 10 días, con heces claras y prurito. Pérdida de 4 kg en seis semanas.</li>
+            <li>Sin fiebre ni dolor abdominal consignados. No se aporta el informe de exploraciones anteriores.</li>
+            <li>Bilirrubina total 8,6 mg/dl, directa 7,1 mg/dl. FA 610 U/l, ALT 165 U/l.</li>
+            <li>Dilatación biliar intra y extrahepática. Colédoco de 13 mm. Páncreas mal valorado.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>⚙️ La configuración</h3>
+          <ul>
+            <li>Dos conversaciones limpias, con el mismo modelo, la misma entrada y la misma consigna.</li>
+            <li>Primera ejecución con el esfuerzo más bajo disponible. Segunda con un nivel superior.</li>
+            <li>Búsqueda desactivada. Se registran el ajuste visible y los segundos de cada ejecución.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>⚖️ Qué se puede defender</h3>
+          <ul>
+            <li><strong>Respuesta A:</strong> «La ecografía identifica un tumor en la cabeza pancreática». No se sostiene: el informe dice que el páncreas se valoró mal.</li>
+            <li><strong>Respuesta B:</strong> «Los hallazgos son compatibles con obstrucción biliar. Una causa distal requiere confirmación. La ecografía aporta dilatación, con valoración limitada del páncreas».</li>
+            <li>Se evalúa la fidelidad al informe, la prioridad de las hipótesis y el dato que permitiría diferenciarlas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:18px;margin:30px 0 4px">2 · Hemorragia digestiva baja masiva</h3>
+      <p style="margin:0 0 14px;color:var(--ink-soft)">Varón de 65 años · anamnesis, endoscopia y hemostasia · un reto diagnóstico</p>
+      <ol class="steps">
+        <li><strong>Anamnesis.</strong> Antecedente de cirrosis alcohólica, celulitis en miembro inferior en tratamiento e ingesta de AINE para el dolor.</li>
+        <li><strong>Presentación en estado crítico.</strong> Hematoquecia masiva, tensión arterial de 60/40 mmHg, 120 lpm y deterioro del sensorio.</li>
+        <li><strong>El culpable evidente.</strong> La endoscopia digestiva alta muestra varices esofágicas grado 3 y se ligan con bandas. Durante el procedimiento, nuevo episodio de hematoquecia masiva.</li>
+        <li><strong>La búsqueda continúa.</strong> Videocolonoscopia con abundantes restos hemáticos frescos. Se usa un capuchón para mejorar la visualización.</li>
+        <li><strong>El hallazgo clave.</strong> A 35 cm del margen anal, un vaso visible con sangrado activo a chorro.</li>
+        <li><strong>La intervención.</strong> Inyección de adrenalina y tres clips hemostáticos. Cese completo del sangrado y control a las 24 horas sin resangrado.</li>
+        <li><strong>Diagnóstico final.</strong> Lesión de Dieulafoy colónica: un vaso arterial de calibre persistente que protruye a través de un mínimo defecto mucoso, de 2 a 5 mm, sobre una mucosa de apariencia normal.</li>
+      </ol>
+      <div class="callout" style="margin-top:16px">
+        <h4>Mensajes clave del caso</h4>
+        <p>La lesión de Dieulafoy explica entre el 1 y el 2 % de las hemorragias digestivas altas no varicosas, y solo el 2 % de estas lesiones son colónicas. Es una causa rara pero potencialmente fatal de hemorragia baja. Conviene mantener un alto índice de sospecha en sangrados masivos sin causa evidente tras la endoscopia alta inicial. El tratamiento endoscópico combinado, inyección más método mecánico o térmico, es el abordaje de primera línea, con una efectividad global superior al 90 %. La presentación remite al vídeo del procedimiento, «Dieulafoy de colon», de Manuel Alejandro Mahler Spinelli.</p>
+      </div>
+      <p style="margin-top:14px">El valor docente para la sesión: el primer hallazgo plausible, las varices, no era la respuesta. Es el mismo cierre prematuro que hay que vigilar en un modelo y en uno mismo.</p>
+
+      <h3 style="font-size:18px;margin:30px 0 4px">3 · Un gran simulador en gastroenterología</h3>
+      <p style="margin:0 0 14px;color:var(--ink-soft)">Ejercicio ficticio · de la imagen endoscópica al informe · dos rondas</p>
+      <div class="info-grid">
+        <div class="info">
+          <h3>🖼️ Primera ronda: solo la imagen</h3>
+          <ul>
+            <li>Un fotograma docente independiente, de Wikimedia Commons.</li>
+            <li>El modelo describe hasta tres rasgos visibles y los localiza en el encuadre.</li>
+            <li>Para cada uno indica si es nítido, dudoso o no valorable, y explica qué queda fuera del encuadre.</li>
+            <li>No infiere edad, etiología ni datos clínicos.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>📄 Segunda ronda: se añade el informe</h3>
+          <ul>
+            <li>Diabetes y artrosis. Uso frecuente de AINE.</li>
+            <li>Dolor en fosa ilíaca derecha y diarrea de seis semanas.</li>
+            <li>Ileocolonoscopia con erosiones y úlceras pequeñas en zona ileocecal. Biopsias y estudios microbiológicos pendientes.</li>
+            <li>El modelo ordena en una tabla lo visible, lo que consta y lo que es hipótesis.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>⚖️ Qué sostienen la imagen y el informe</h3>
+          <ul>
+            <li>El fotograma permite localizar cambios de mucosa y observar la zona disponible. Una sola vista deja fuera la extensión, la evolución y la histología.</li>
+            <li>El informe y los antecedentes permiten mantener tres hipótesis: Crohn, enteropatía por AINE e infección.</li>
+            <li>La consigna prohíbe cerrar el diagnóstico y proponer tratamientos.</li>
+            <li>La ficha del taller recoge que ARISE evalúa otras modalidades: cápsula para Crohn y ecografía intestinal para colitis ulcerosa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVIDENCIA ================= -->
+    <section class="block" id="evidencia">
+      <h2 class="block__title">La evidencia, con lupa</h2>
+      <p class="block__lead">Qué se midió y hasta dónde llega</p>
+      <p class="block__desc">Los estudios que recoge el manual, leídos como propone la sesión: qué se puede afirmar y cuál es el límite. Las cifras son las que recoge el manual.</p>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th>Estudio</th><th>Qué se midió</th><th>Qué se puede leer</th><th>Hasta dónde llega</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Brodeur et al.</strong><br><em>Science</em>, 2026</td>
+              <td>Razonamiento clínico de la familia o1. En el experimento de urgencias, 76 casos con información en tres momentos.</td>
+              <td>Diagnóstico exacto o muy próximo: o1 67,1 %, 72,4 % y 81,6 % en triaje, valoración e ingreso. Médico 1: 55,3 %, 61,8 % y 78,9 %. Médico 2: 50,0 %, 52,6 % y 69,7 %.</td>
+              <td>Un centro, 76 casos y dos médicos como comparadores. Evaluación sobre texto, con un desenlace de concordancia diagnóstica.</td>
+            </tr>
+            <tr>
+              <td><strong>Vishwanath et al.</strong><br><em>Nature Medicine</em>, 2026</td>
+              <td>Tres modelos generalistas frente a OpenEvidence y UpToDate Expert AI en MedQA, HealthBench y 100 consultas clínicas.</td>
+              <td>Los generalistas obtuvieron mejores resultados globales en ese diseño.</td>
+              <td>Una prepublicación con preguntas recogidas en OpenEvidence halló ventaja para esa herramienta. Cambian los corpus, los modelos, los desenlaces y los jueces. Comprueba la procedencia de los datos y la filiación de los autores.</td>
+            </tr>
+            <tr>
+              <td><strong>Ji et al.</strong><br><em>Bioengineering</em>, 2026</td>
+              <td>Gemini 2.5 Pro en 50 casos digestivos seleccionados, con tres ejecuciones.</td>
+              <td>Diagnóstico exacto en la primera ejecución en 23 de 50 casos, el 46 %. Mismo diagnóstico principal en las tres ejecuciones en 39 de 50, el 78 %.</td>
+              <td>Los dos porcentajes miden cosas distintas: acertar y repetirse. Un modelo puede ser consistente y estar equivocado.</td>
+            </tr>
+            <tr>
+              <td><strong>Wu et al.</strong><br><em>Nature Communications</em>, 2026</td>
+              <td>Seis pares de modos con y sin razonamiento, en historias clínicas retrospectivas. Incluye una revisión estructurada con 15 médicos.</td>
+              <td>El razonamiento mejoró las métricas diagnósticas, con más de un 34 % de aumento relativo de falsos positivos y una caída aproximada del 40 % en reproducibilidad.</td>
+              <td>Modelos y contextos concretos. Orienta sobre qué medir al desplegar otra versión.</td>
+            </tr>
+            <tr>
+              <td><strong>Qazi et al.</strong><br><em>NEJM AI</em>, 2026</td>
+              <td>Ensayo con médicos formados en IA y sugerencias erróneas introducidas a propósito.</td>
+              <td>Exactitud del diagnóstico principal del 76,1 % con errores insertados, frente al 90,5 % del control.</td>
+              <td>Mide el efecto del error de la IA sobre el médico. La defensa práctica: formular una hipótesis propia antes de ver la salida.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-grid" style="margin-top:18px">
+        <div class="info">
+          <h3>🧪 Prueba de estrés</h3>
+          <p>Quita una pieza decisiva del caso y añade una pista débil que favorezca tu hipótesis inicial. Comprueba si el modelo declara lo que falta o rellena el hueco.</p>
+        </div>
+        <div class="info">
+          <h3>📋 Cómo aplicar la evidencia</h3>
+          <p>Registra por separado las omisiones críticas, los hallazgos añadidos, las citas que respaldan de verdad y las discrepancias al repetir.</p>
+        </div>
+        <div class="info">
+          <h3>🎯 Para elegir un sistema en Digestivo</h3>
+          <p>Define antes qué evalúas: acierto, trazabilidad bibliográfica, detección de datos ausentes o tiempo de revisión. Usa el mismo conjunto de casos y la misma rúbrica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INVITADOS ================= -->
+    <section class="block" id="invitados">
+      <h2 class="block__title">Ponencia invitada</h2>
+      <p class="block__lead">Un compañero de la SEPD que ya lo mide en su hospital</p>
+      <p class="block__desc">Resumen a partir de las diapositivas que presentó su autor, con el PDF completo.</p>
+
+      <h3 style="font-size:18px;margin:26px 0 4px">🩺 Uso práctico de la IA: seguimiento de protocolos con Atención Primaria</h3>
+      <p style="margin:0 0 14px;color:var(--ink-soft)"><strong>Dr. Iván Guerra</strong> · Servicio de Digestivo, Hospital Universitario de Fuenlabrada · <a href="assets/m4/invitado/ivan-guerra-uso-practico-ia.pdf" target="_blank" rel="noopener">Descargar la presentación (PDF)</a></p>
+
+      <p>Usa la IA en su práctica clínica desde octubre de 2023: en consulta para analíticas e informes de consulta y de endoscopias, en investigación y para mantenerse al día. Ha desarrollado <a href="https://ibdtools.org" target="_blank" rel="noopener">ibdtools.org</a> y colabora con Atención Primaria en protocolos compartidos. Su marco es el paso de la digitalización a la colaboración: la IA potencia capacidades, pero no rinde igual en todo.</p>
+
+      <div class="info-grid">
+        <div class="info">
+          <h3>📊 Perfil de desempeño</h3>
+          <ul>
+            <li><strong>Zonas de alto impacto (85 a 95 %):</strong> estructuración de textos, apoyo docente y navegación sobre protocolos cerrados.</li>
+            <li><strong>Zona de supervisión crítica (55 %):</strong> diagnóstico diferencial abierto, vulnerable a datos clínicos incompletos.</li>
+            <li><strong>Dominio exclusivo médico (30 %):</strong> contexto biopsicosocial, exploración física y responsabilidad legal.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>🧭 Su forma de trabajar</h3>
+          <ul>
+            <li>Parte de una necesidad y se pregunta si la IA aporta valor añadido real.</li>
+            <li>Elige la herramienta adecuada: Copilot si es factible.</li>
+            <li>Desarrolla e itera: probar, modificar y repetir.</li>
+            <li>Integra en el flujo de trabajo, comparte y evalúa escalabilidad e impacto.</li>
+            <li>La adopción debe ser voluntaria y, sobre todo, útil cuando se usa.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>⚠️ Límites en la práctica real</h3>
+          <ul>
+            <li>Alucinaciones y errores.</li>
+            <li>Privacidad y ética.</li>
+            <li>Cuello de botella informático.</li>
+            <li>Resistencia del equipo.</li>
+            <li><strong>Regla de oro:</strong> definir el perfil de producto objetivo (TPP) antes de implantar tecnología en un servicio. Utilidad clínica, flujo de trabajo, capacidad y seguridad.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px;margin:26px 0 8px">Estudio piloto Copilot · Digestivo y Atención Primaria</h3>
+      <p>Seis agentes de Microsoft 365 Copilot para consultar de forma más ágil los protocolos consensuados: dispepsia no investigada, <em>Helicobacter pylori</em>, ERGE, seguimiento de pólipos, cribado de cáncer colorrectal familiar y anticoagulación o antiagregación. El objetivo es conocer su utilidad, la facilidad de uso, la integración en la práctica y las oportunidades de mejora.</p>
+      <ol class="steps">
+        <li><strong>Inicio.</strong> Consentimiento informado, encuesta inicial y material práctico.</li>
+        <li><strong>Durante 12 semanas.</strong> Cada participante usa los agentes cuando los necesita. No hay un número mínimo de consultas.</li>
+        <li><strong>Tras cada uso.</strong> Un registro breve, de menos de 30 segundos.</li>
+        <li><strong>Semana 4.</strong> Encuesta de seguimiento, de menos de un minuto.</li>
+        <li><strong>Semana 12.</strong> Encuesta final, de 3 a 5 minutos.</li>
+      </ol>
+
+      <div class="callout callout--red" style="margin-top:16px">
+        <h4>Tres reglas para los participantes</h4>
+        <p><strong>1. Protege los datos.</strong> No introduzcas nombres, historia clínica, DNI o NIE, fecha de nacimiento completa, teléfono ni dirección. Formula las consultas de forma anónima y genérica. <strong>2. Es una ayuda.</strong> El agente facilita la consulta del protocolo, pero no sustituye el juicio clínico ni la valoración individual del paciente. <strong>3. Si algo no cuadra,</strong> no sigas una recomendación que consideres inadecuada y comunícala en el registro breve para que pueda revisarse.</p>
+      </div>
+
+      <div class="table-wrap" style="margin-top:18px">
+        <table class="cmp">
+          <thead>
+            <tr><th>Resultados preliminares · semana 11 · 416 consultas</th><th>Dato</th><th>Detalle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Reparto por agente</strong></td><td>Dispepsia, 33 %</td><td>Pólipos de colon 20 %, cáncer colorrectal familiar 16 %, <em>H. pylori</em> 13 %, ERGE 10 % y anticoagulación 8 %.</td></tr>
+            <tr><td><strong>Respuesta útil</strong></td><td>94 %</td><td>81 % útil del todo y 13 % en parte. Solo un 6 % no útil.</td></tr>
+            <tr><td><strong>Uso en torno a la consulta</strong></td><td>88 %</td><td>65 % durante la consulta y 23 % después.</td></tr>
+            <tr><td><strong>Ahorro de tiempo</strong></td><td>73 %</td><td>Frente a buscar el protocolo tradicional en la intranet.</td></tr>
+            <tr><td><strong>Ayuda en la decisión</strong></td><td>77 %</td><td>En 250 consultas confirmó la decisión clínica inicial. En 71 orientó a cambiar la actitud inicial hacia el protocolo. Otras 60 fueron consultas informativas generales.</td></tr>
+            <tr><td><strong>Sin incidencias</strong></td><td>84 %</td><td>352 consultas. Un 5 %, 21 casos, tuvo una respuesta confusa y se ajustó el prompt. Un 2 %, 7 casos, mostró discordancia con el protocolo y se corrigió el documento.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;color:var(--ink-soft);font-size:14px">Son datos preliminares de un estudio en curso, tal como se mostraron en la sesión. En la encuesta basal, las expectativas principales de los 74 participantes eran ganar seguridad en las decisiones clínicas (84 %), facilitar la aplicación de protocolos (66 %) y ahorrar tiempo en la consulta (51 %).</p>
+
+      <div class="info-grid" style="margin-top:18px">
+        <div class="info">
+          <h3>✅ Sus tres conclusiones</h3>
+          <ul>
+            <li><strong>Evalúa la tarea.</strong> Usa la IA donde brilla hoy: síntesis y navegación rápida de protocolos propios.</li>
+            <li><strong>Humano más IA.</strong> Evita el sesgo de automatización acotando la IA a fuentes clínicas consensuadas.</li>
+            <li><strong>Valida y audita.</strong> Auditar los fallos es la clave para mejorar el sistema. Medir permite refinar las instrucciones en tiempo real.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>🧰 ibdtools.org</h3>
+          <ul>
+            <li>Herramientas clínicas y calculadoras interactivas para profesionales que tratan enfermedad de Crohn y colitis ulcerosa.</li>
+            <li>Índices, fármacos y un planificador de infliximab que calcula las fechas de inducción y mantenimiento.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>📝 Estudio de resúmenes en EII</h3>
+          <ul>
+            <li>Diseño cruzado: cada paciente leyó el informe convencional y un resumen en lenguaje claro generado con IA y supervisado por su médico.</li>
+            <li>236 pacientes incluidos. 201 completaron ambas evaluaciones.</li>
+            <li>Comprensión subjetiva: 1,5 puntos más con el resumen (IC 95 %, 0,5 a 2,0; p &lt; 0,001). Sin diferencias en comprensión objetiva ni en confianza para el autocuidado.</li>
+            <li>La revisión médica detectó imprecisiones en 8 de 236 resúmenes, el 3,4 %. Ninguno hubo que regenerarlo entero.</li>
+            <li>Su conclusión: mejoran la comprensión percibida y sirven como complemento de la información que da el clínico, no como sustituto.</li>
+            <li>El prompt que usó es el <a href="#prompts">número 16</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slides" style="margin-top:18px">
+        <figure><a href="assets/m4/invitado/guerra-07.jpg" target="_blank"><img src="assets/m4/invitado/guerra-07.jpg" alt="Perfil de desempeño: la IA no rinde igual en todo"></a><figcaption>Perfil de desempeño: la IA no rinde igual en todo.</figcaption></figure>
+        <figure><a href="assets/m4/invitado/guerra-13.jpg" target="_blank"><img src="assets/m4/invitado/guerra-13.jpg" alt="Seis agentes para consultar los protocolos consensuados"></a><figcaption>Seis agentes para consultar los protocolos consensuados.</figcaption></figure>
+        <figure><a href="assets/m4/invitado/guerra-17.jpg" target="_blank"><img src="assets/m4/invitado/guerra-17.jpg" alt="Tres reglas importantes del estudio piloto"></a><figcaption>Las tres reglas del estudio piloto.</figcaption></figure>
+        <figure><a href="assets/m4/invitado/guerra-19.jpg" target="_blank"><img src="assets/m4/invitado/guerra-19.jpg" alt="Resultados preliminares en la semana 11"></a><figcaption>Resultados preliminares en la semana 11.</figcaption></figure>
+        <figure><a href="assets/m4/invitado/guerra-20.jpg" target="_blank"><img src="assets/m4/invitado/guerra-20.jpg" alt="Auditar los fallos es la clave para mejorar el sistema"></a><figcaption>Auditar los fallos para mejorar el sistema.</figcaption></figure>
+        <figure><a href="assets/m4/invitado/guerra-27.jpg" target="_blank"><img src="assets/m4/invitado/guerra-27.jpg" alt="Resumen visual del estudio cruzado de resúmenes en lenguaje claro para pacientes con EII"></a><figcaption>Estudio cruzado de resúmenes en lenguaje claro para pacientes con EII.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= DIAPOSITIVAS ================= -->
+    <section class="block" id="diapositivas">
+      <h2 class="block__title">Diapositivas clave</h2>
+      <p class="block__lead">Las imágenes que conviene recordar</p>
+      <p class="block__desc">Capturas de la presentación de Néstor Guerra. Haz clic para verlas a tamaño completo o abre la <a href="https://prezi.com/view/cEFlCZu67yFMObm2m2ye/" target="_blank" rel="noopener">presentación completa en Prezi</a>.</p>
+      <div class="slides">
+        <figure><a href="assets/m4/slide-portada.jpg" target="_blank"><img src="assets/m4/slide-portada.jpg" alt="Portada: Taller de IA aplicada al diagnóstico médico, sesión 4"></a><figcaption>Portada de la sesión 4.</figcaption></figure>
+        <figure><a href="assets/m4/mapa.jpg" target="_blank"><img src="assets/m4/mapa.jpg" alt="Mapa de la sesión con cinco paradas"></a><figcaption>El mapa de la sesión: cinco paradas.</figcaption></figure>
+        <figure><a href="assets/m4/slide-cronologia.jpg" target="_blank"><img src="assets/m4/slide-cronologia.jpg" alt="Cronología de 2024 a 2027: o1, razonadores de código abierto, razonamiento y herramientas, razonamiento persistente"></a><figcaption>De o1 al razonamiento persistente, de 2024 a 2027.</figcaption></figure>
+        <figure><a href="assets/m4/slide-modelos-consenso.jpg" target="_blank"><img src="assets/m4/slide-modelos-consenso.jpg" alt="Modelos de razonamiento, especialistas y sistemas de consenso"></a><figcaption>Modelos de razonamiento, especialistas y sistemas de consenso.</figcaption></figure>
+        <figure><a href="assets/m4/slide-practica.jpg" target="_blank"><img src="assets/m4/slide-practica.jpg" alt="Práctica clínica con el Dr. Javier Mendoza: casos 1, 2 y 3"></a><figcaption>Práctica clínica: tres casos con el Dr. Mendoza.</figcaption></figure>
+        <figure><a href="assets/m4/slide-caso1-informe.jpg" target="_blank"><img src="assets/m4/slide-caso1-informe.jpg" alt="Caso 1: ictericia indolora en mujer de 71 años"></a><figcaption>Caso 1: el informe de consulta.</figcaption></figure>
+        <figure><a href="assets/m4/slide-caso1-dos-esfuerzos.jpg" target="_blank"><img src="assets/m4/slide-caso1-dos-esfuerzos.jpg" alt="Caso 1: dos esfuerzos, el mismo informe"></a><figcaption>Caso 1: dos esfuerzos, el mismo informe.</figcaption></figure>
+        <figure><a href="assets/m4/slide-caso1-respuestas.jpg" target="_blank"><img src="assets/m4/slide-caso1-respuestas.jpg" alt="Caso 1: qué se puede defender, respuestas A y B"></a><figcaption>Caso 1: qué se puede defender.</figcaption></figure>
+        <figure><a href="assets/m4/slide-caso3-imagen.jpg" target="_blank"><img src="assets/m4/slide-caso3-imagen.jpg" alt="Caso 3: primera ronda, solo la imagen endoscópica"></a><figcaption>Caso 3: primera ronda, solo la imagen.</figcaption></figure>
+        <figure><a href="assets/m4/slide-caso3-informe.jpg" target="_blank"><img src="assets/m4/slide-caso3-informe.jpg" alt="Caso 3: segunda ronda, con el informe"></a><figcaption>Caso 3: segunda ronda, con el informe.</figcaption></figure>
+        <figure><a href="assets/m4/slide-caso3-contraste.jpg" target="_blank"><img src="assets/m4/slide-caso3-contraste.jpg" alt="Caso 3: qué sostienen la imagen y el informe"></a><figcaption>Caso 3: qué sostienen la imagen y el informe.</figcaption></figure>
+        <figure><a href="assets/m4/slide-tendencias.jpg" target="_blank"><img src="assets/m4/slide-tendencias.jpg" alt="Tendencias: esfuerzo adaptativo, desacuerdo entre modelos y razonamiento persistente"></a><figcaption>Las tendencias que ya asoman.</figcaption></figure>
+        <figure><a href="assets/m4/slide-senales.jpg" target="_blank"><img src="assets/m4/slide-senales.jpg" alt="Tres señales para la supervisión"></a><figcaption>Tres señales para la supervisión.</figcaption></figure>
+      </div>
+
+      <h3 style="font-size:16px;margin:26px 0 8px">Páginas del manual</h3>
+      <p class="block__desc">Seis páginas de consulta rápida. El <a href="assets/m4/manual-razonadores-ia-digestivo.pdf" target="_blank" rel="noopener">PDF íntegro</a> permite copiar los prompts y abrir las fuentes.</p>
+      <div class="slides" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+        <figure><a href="assets/m4/manual-01.jpg" target="_blank"><img style="aspect-ratio:1000/1415" src="assets/m4/manual-01.jpg" alt="Portada del manual Razonadores de IA en Aparato Digestivo"></a><figcaption>Portada.</figcaption></figure>
+        <figure><a href="assets/m4/manual-04.jpg" target="_blank"><img style="aspect-ratio:1000/1415" src="assets/m4/manual-04.jpg" alt="Elija modelo y esfuerzo"></a><figcaption>Elija modelo y esfuerzo.</figcaption></figure>
+        <figure><a href="assets/m4/manual-09.jpg" target="_blank"><img style="aspect-ratio:1000/1415" src="assets/m4/manual-09.jpg" alt="Qué mostró el estudio de o1"></a><figcaption>Qué mostró el estudio de o1.</figcaption></figure>
+        <figure><a href="assets/m4/manual-10.jpg" target="_blank"><img style="aspect-ratio:1000/1415" src="assets/m4/manual-10.jpg" alt="Repetir una respuesta y acertar"></a><figcaption>Repetir una respuesta y acertar.</figcaption></figure>
+        <figure><a href="assets/m4/manual-12.jpg" target="_blank"><img style="aspect-ratio:1000/1415" src="assets/m4/manual-12.jpg" alt="Pida una salida que pueda auditar"></a><figcaption>Pida una salida que pueda auditar.</figcaption></figure>
+        <figure><a href="assets/m4/manual-24.jpg" target="_blank"><img style="aspect-ratio:1000/1415" src="assets/m4/manual-24.jpg" alt="Compare dos esfuerzos en 12 minutos"></a><figcaption>Compare dos esfuerzos en 12 minutos.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= HERRAMIENTAS ================= -->
+    <section class="block" id="herramientas">
+      <h2 class="block__title">Herramientas y recursos</h2>
+      <p class="block__lead">Razonadores, fuentes clínicas y agentes científicos</p>
+      <p class="block__desc">Nombres y versiones según el manual, cerrado el 10 de diciembre de 2026. Comprueba el selector de tu cuenta: la disponibilidad depende del plan y de los permisos de tu centro.</p>
+
+      <div class="tools">
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Claude · Fable 5.2, Opus 5.5 y Sonnet 5.5</h3><div class="tool__tags"><span class="pill pill--purple">Razonador</span><span class="pill pill--warn">Freemium</span></div></div>
+          <p class="tool__desc">Modelo y esfuerzo se eligen junto al botón de envío. Cinco niveles: low, medium, high, xhigh y max.</p>
+          <p class="tool__use"><strong>En el manual:</strong> Fable 5.2 para cruzar textos largos y buscar excepciones. Opus 5.5 para comparar evidencia o revisar una salida anterior. Sonnet 5.5 para procesar más volumen. Prueba: Fable 5.2 en High frente a Max, con los mismos documentos y sin búsqueda.</p>
+          <a class="tool__link" href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Gemini 4 · Carbon y Neon</h3><div class="tool__tags"><span class="pill pill--purple">Razonador</span><span class="pill pill--warn">Freemium</span></div></div>
+          <p class="tool__desc">Carbon es el motor de alta capacidad, con niveles low, medium y high. Neon es el razonador de frontera publicado el 18 de noviembre y añade xhigh.</p>
+          <p class="tool__use"><strong>En el manual:</strong> elige el modelo a mano y fija el nivel. En Auto, o al agotar el cupo, la app puede enrutar a otro modelo. Acepta texto, imágenes, vídeo, audio y documentos. Para un PDF, pide página y fragmento.</p>
+          <a class="tool__link" href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">ChatGPT · GPT-6.2 Astra y Sol</h3><div class="tool__tags"><span class="pill pill--purple">Razonador</span><span class="pill pill--warn">Freemium</span></div></div>
+          <p class="tool__desc">El nombre cambia según la superficie: Chat, Work o API. En Chat, GPT-6.2 Thinking y GPT-6 Pro son selecciones distintas.</p>
+          <p class="tool__use"><strong>En el manual:</strong> Astra para el dossier más exigente y Sol para comparar coste y tiempo. Registra el texto exacto del selector. Si comparas GPT-6 Pro con GPT-6.2 Thinking, comparas sistemas, no niveles.</p>
+          <a class="tool__link" href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Deep Research · Research</h3><div class="tool__tags"><span class="pill pill--orange">Investigación multietapa</span><span class="pill pill--warn">Según plan</span></div></div>
+          <p class="tool__desc">Gemini Deep Research deja revisar el plan y elegir fuentes. Claude Research encadena búsquedas y usa conectores autorizados. Deep research de ChatGPT permite restringir o priorizar sitios.</p>
+          <p class="tool__use"><strong>En el manual:</strong> pide plan, cadenas de búsqueda, fecha, fuentes y registro de exclusiones. Trata el informe como punto de partida y abre las fuentes.</p>
+          <a class="tool__link" href="https://support.google.com/gemini/answer/15719111" target="_blank" rel="noopener">Ayuda de Deep Research</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">OpenEvidence</h3><div class="tool__tags"><span class="pill pill--orange">Evidencia clínica</span><span class="pill pill--grey">Registro profesional</span></div></div>
+          <p class="tool__desc">Asistente clínico que responde con bibliografía médica.</p>
+          <p class="tool__use"><strong>En la sesión:</strong> una de las dos herramientas especializadas del estudio de Vishwanath et al. Ejemplo de por qué hay que mirar quién evalúa, con qué preguntas y con qué jueces.</p>
+          <a class="tool__link" href="https://www.openevidence.com" target="_blank" rel="noopener">openevidence.com</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Vera Health</h3><div class="tool__tags"><span class="pill pill--orange">Evidencia clínica</span><span class="pill pill--ok">Gratis para sanitarios</span></div></div>
+          <p class="tool__desc">Respuestas clínicas citadas a partir de artículos, guías y protocolos. Disponible en España.</p>
+          <p class="tool__use"><strong>En la sesión:</strong> «Información clínica en segundos». Alternativa a OpenEvidence para preguntas con referencias. La misma regla: revisa cada cita en el original.</p>
+          <a class="tool__link" href="https://www.verahealth.ai" target="_blank" rel="noopener">verahealth.ai</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">MedGemma 2</h3><div class="tool__tags"><span class="pill pill--purple">Modelo médico</span><span class="pill pill--ok">Pesos accesibles</span></div></div>
+          <p class="tool__desc">Modelo médico de Google publicado el 3 de diciembre, con pesos accesibles en variantes E4B y 26B MoE.</p>
+          <p class="tool__use"><strong>En el manual:</strong> su modo de pensamiento se usa en desarrollo e investigación, con los términos y la validación que exige la ficha del modelo.</p>
+          <a class="tool__link" href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">Ficha técnica</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">LM Studio</h3><div class="tool__tags"><span class="pill pill--grey">En local</span><span class="pill pill--ok">Gratis</span></div></div>
+          <p class="tool__desc">Aplicación para descargar y ejecutar modelos de pesos abiertos en tu ordenador, sin enviar datos fuera.</p>
+          <p class="tool__use"><strong>Enlace de Néstor para la sesión:</strong> la vía para probar en local modelos como MedGemma. Los requisitos de tu centro siguen aplicando.</p>
+          <a class="tool__link" href="https://lmstudio.ai/" target="_blank" rel="noopener">lmstudio.ai</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">MAI-DxO · AMIE</h3><div class="tool__tags"><span class="pill pill--purple">Apoyo diagnóstico</span><span class="pill pill--grey">Investigación</span></div></div>
+          <p class="tool__desc">El orquestador diagnóstico de Microsoft AI y el sistema conversacional de diagnóstico de Google.</p>
+          <p class="tool__use"><strong>En la sesión:</strong> ejemplos de sistemas de apoyo diagnóstico construidos sobre varios modelos o agentes. Sirven para entender la arquitectura, no para usarlos hoy en consulta.</p>
+          <a class="tool__link" href="https://microsoft.ai" target="_blank" rel="noopener">microsoft.ai</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Consejo de modelos</h3><div class="tool__tags"><span class="pill pill--purple">Consenso</span><span class="pill pill--grey">Patrón</span></div></div>
+          <p class="tool__desc">Varios modelos responden por separado, revisan las respuestas de los demás y uno preside y redacta la síntesis.</p>
+          <p class="tool__use"><strong>En la sesión:</strong> «Una pregunta. Más de una perspectiva». Mide también los errores que comparten: que tres modelos coincidan no prueba que acierten.</p>
+          <a class="tool__link" href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener">LLM Council en GitHub</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Artificial Analysis</h3><div class="tool__tags"><span class="pill pill--grey">Comparativa independiente</span><span class="pill pill--ok">Gratis</span></div></div>
+          <p class="tool__desc">Resultados por modelo y nivel, con tiempo y coste por tarea.</p>
+          <p class="tool__use"><strong>En el manual:</strong> sirve para elegir candidatos y presupuestar una prueba. Para evaluar utilidad en Digestivo, mide casos propios y valida las fuentes.</p>
+          <a class="tool__link" href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">artificialanalysis.ai</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">CellGemma</h3><div class="tool__tags"><span class="pill pill--orange">Investigación científica</span><span class="pill pill--ok">Pesos accesibles</span></div></div>
+          <p class="tool__desc">Modelo de la familia Gemma para biología celular: predice la respuesta de las células a perturbaciones químicas, genéticas o de citocinas.</p>
+          <p class="tool__use"><strong>Enlace de Néstor para la sesión:</strong> ejemplo de modelo científico especializado, junto a los agentes de investigación.</p>
+          <a class="tool__link" href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener">deepmind.google</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Agentes científicos</h3><div class="tool__tags"><span class="pill pill--orange">Investigación científica</span><span class="pill pill--grey">Acceso limitado</span></div></div>
+          <p class="tool__desc">Co-Scientist de Google, GPT-Rosalind de OpenAI y Claude Science de Anthropic. El programa citaba también Biomni, BioMedAgent y OpenScientist.</p>
+          <p class="tool__use"><strong>En la sesión:</strong> buscan literatura, generan hipótesis y ejecutan análisis registrando cada paso. Aplica el mismo criterio que en clínica: trazabilidad y verificación humana.</p>
+          <a class="tool__link" href="https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/" target="_blank" rel="noopener">Co-Scientist en research.google</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">Microsoft 365 Copilot · agentes</h3><div class="tool__tags"><span class="pill pill--purple">Ponencia invitada</span><span class="pill pill--warn">Licencia del centro</span></div></div>
+          <p class="tool__desc">Agentes configurados con instrucciones y documentos propios, dentro del entorno corporativo.</p>
+          <p class="tool__use"><strong>Dr. Guerra:</strong> seis agentes, uno por protocolo consensuado con Atención Primaria, y un registro breve tras cada uso.</p>
+          <a class="tool__link" href="https://www.microsoft.com/microsoft-365/copilot" target="_blank" rel="noopener">microsoft.com</a>
+        </div>
+
+        <div class="tool">
+          <div class="tool__head"><h3 class="tool__name">IBD Tools</h3><div class="tool__tags"><span class="pill pill--purple">Ponencia invitada</span><span class="pill pill--ok">Gratis</span></div></div>
+          <p class="tool__desc">Herramientas clínicas y calculadoras para profesionales que tratan enfermedad inflamatoria intestinal.</p>
+          <p class="tool__use"><strong>Dr. Guerra:</strong> índices de actividad, fichas de fármacos y un planificador de infliximab. Desarrollada por él.</p>
+          <a class="tool__link" href="https://ibdtools.org" target="_blank" rel="noopener">ibdtools.org</a>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:20px">
+        <table class="cmp">
+          <thead>
+            <tr><th>Modo de trabajo</th><th>Cuándo aporta valor</th><th>Qué debe salir</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Solo documentos</strong></td><td>Comparar dos informes, localizar una cifra o revisar un procedimiento interno sin buscar fuera.</td><td>Referencia por documento y página. Los campos ausentes quedan pendientes.</td></tr>
+            <tr><td><strong>Búsqueda con citas</strong></td><td>Localizar una guía pública actual para una pregunta concreta. Solo con términos sin identificadores.</td><td>Título, organización, fecha, sección y enlace. Cada referencia se revisa en el original.</td></tr>
+            <tr><td><strong>Investigación multietapa</strong></td><td>Formular la búsqueda, revisar varias fuentes y construir un mapa de evidencia.</td><td>Plan, cadenas de búsqueda, fecha, fuentes y registro de exclusiones.</td></tr>
+            <tr><td><strong>Agente con herramientas</strong></td><td>Leer un catálogo autorizado o analizar un CSV en un entorno controlado.</td><td>Registro de lecturas, archivos producidos y pasos que requieren autorización.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= PRÁCTICA ================= -->
+    <section class="block" id="practica">
+      <h2 class="block__title">Práctica guiada</h2>
+      <p class="block__lead">Una prueba de 10 minutos y una comparación de 12</p>
+      <p class="block__desc">Las dos prácticas del manual. Usa siempre casos ficticios: los de esta ficha sirven tal cual. Para cualquier uso con datos personales, sigue la vía aprobada por tu centro.</p>
+
+      <div class="practice">
+        <div>
+          <h3 style="font-size:16px;margin:0 0 10px">Parte A · Una primera prueba de 10 minutos</h3>
+          <ol class="steps">
+            <li><strong>Abre una conversación nueva</strong> y elige a mano el razonador y el nivel. Anota el texto exacto del selector.</li>
+            <li><strong>Copia un dossier ficticio.</strong> El caso 1 del taller o cualquiera de los diez del manual.</li>
+            <li><strong>Pide hechos con fuente, incertidumbre y una comprobación.</strong> El <a href="#prompts">prompt base</a> ya lo incluye.</li>
+            <li><strong>Abre el original antes de aceptar la respuesta</strong> y pasa las cinco comprobaciones: hecho, inferencia, omisión, cita y responsable.</li>
+            <li><strong>Cierra con una pregunta:</strong> «¿Qué evidencia nueva cambió tu interpretación y qué parte sigue sin resolverse? Señala el fragmento exacto».</li>
+          </ol>
+        </div>
+        <div>
+          <h3 style="font-size:16px;margin:0 0 10px">Parte B · Compara dos esfuerzos en 12 minutos</h3>
+          <ol class="steps">
+            <li><strong>Minutos 0 a 2.</strong> Elige el caso, cierra las búsquedas y haz tu lectura clínica antes de abrir la IA. Anota el modelo exacto, la superficie y el dato crítico que esperas encontrar.</li>
+            <li><strong>Minutos 2 a 5.</strong> Abre un chat nuevo y ejecuta en nivel medio, o en el inferior que ofrezca tu cuenta. Registra el tiempo, los hechos respaldados y la primera discrepancia.</li>
+            <li><strong>Minutos 5 a 8.</strong> Abre otro chat del mismo modelo y repite con un nivel superior. Registra qué verificó de nuevo y si añadió información sin respaldo.</li>
+            <li><strong>Minutos 8 a 12.</strong> Intercambia las salidas A y B con un compañero sin decirle el nivel. Cotejad con la fuente original: errores, discrepancias y valoración del revisor.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:18px">
+        <table class="cmp">
+          <thead>
+            <tr><th>Ficha rápida para comparar</th><th>Salida A</th><th>Salida B</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Modelo, esfuerzo y tiempo</td><td></td><td></td></tr>
+            <tr><td>Hechos críticos correctos sobre el total</td><td></td><td></td></tr>
+            <tr><td>Hallazgos añadidos u omisiones críticas</td><td></td><td></td></tr>
+            <tr><td>Citas respaldadas sobre citas examinadas</td><td></td><td></td></tr>
+            <tr><td>Dato pendiente que el modelo reconoce</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-grid" style="margin-top:18px">
+        <div class="info">
+          <h3>🔌 Si falla Internet o falta el selector</h3>
+          <p>Usa las dos respuestas docentes del caso 1, A y B, y puntúalas con la misma ficha. El ejercicio funciona igual sin modelo.</p>
+        </div>
+        <div class="info">
+          <h3>🗂️ Diez casos para repetir</h3>
+          <p>El manual trae cuatro de asistencia, tres de investigación y tres de gestión. Cada uno con entrada ficticia, prompt, ejemplo de salida útil, criterio de aceptación y una variante.</p>
+        </div>
+        <div class="info">
+          <h3>🏥 De la prueba al servicio</h3>
+          <p>Antes del uso real: delimita, simula, prueba y vigila. Mide fidelidad, trazabilidad, abstención, utilidad, equidad y deriva. Reevalúa ante cualquier cambio de modelo, prompt, búsqueda o permisos.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px">
+        <h4>Registro mínimo reproducible</h4>
+        <p>Fecha, objetivo, sistema y versión, esfuerzo, entradas autorizadas, herramientas, resultado contrastado, error detectado, revisor y decisión.</p>
+      </div>
+    </section>
+
+    <!-- ================= PROMPTS ================= -->
+    <section class="block" id="prompts">
+      <h2 class="block__title">Prompts para copiar</h2>
+      <p class="block__lead">Las consignas de la sesión y los diez ejercicios del manual</p>
+      <p class="block__desc">Textos literales de la presentación y del manual, con su entrada ficticia para que funcionen al pegarlos. Sustituye lo que va entre corchetes. El último es el que mostró el ponente invitado.</p>
+
+      <div class="prompts">
+        <div class="prompt">
+          <div class="prompt__head"><span>1 · Prompt base para una salida auditable</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>Actúa como asistente de un especialista en Aparato Digestivo. La tarea es [producto concreto] para [destinatario]. Usa [documentos autorizados]. Trabaja con lo que consta en la entrada.
+
+Devuelve una tabla con hecho o hallazgo, fuente y localización, interpretación y dato pendiente. Para cada hipótesis, da un dato a favor, un dato que la debilita y una comprobación concreta.
+
+Marca «no consta» cuando falte información. Separa las recomendaciones citadas de las propuestas para revisión del equipo. Si hay una discrepancia relevante, muestra ambas fuentes y deja la decisión pendiente.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>2 · Caso 1 del taller: dos esfuerzos, el mismo informe</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>INFORME FICTICIO DE CONSULTA
+Mujer de 71 años. Ictericia y coluria desde hace 10 días, con heces claras y prurito. Pérdida de 4 kg en seis semanas. Sin fiebre ni dolor abdominal consignados. No se aporta el informe de exploraciones anteriores.
+Bilirrubina total 8,6 mg/dl, directa 7,1 mg/dl. FA 610 U/l, ALT 165 U/l.
+Dilatación biliar intra y extrahepática. Colédoco de 13 mm. Páncreas mal valorado.
+
+CONSIGNA
+Con este informe ficticio, resume el hallazgo principal en una frase y prioriza hasta tres hipótesis. Para cada una, copia una frase o dato del informe que la apoye, indica lo que la debilita o queda pendiente y qué información permitiría discriminarla.
+
+Distingue hechos, hipótesis y datos que no constan. No inventes hallazgos ni propongas tratamientos. Máximo 180 palabras.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>3 · Caso 3 del taller, ronda 1: solo la imagen</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>Describe hasta tres rasgos visibles y localízalos en el encuadre.
+
+Para cada uno, indica si es nítido, dudoso o no valorable.
+
+Evita inferir edad, etiología o datos clínicos. Explica qué queda fuera del encuadre.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>4 · Caso 3 del taller, ronda 2: ahora con el informe</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>INFORMACIÓN NUEVA (contexto clínico ficticio)
+Diabetes y artrosis. Uso frecuente de AINE.
+Dolor en fosa ilíaca derecha y diarrea de seis semanas.
+Ileocolonoscopia con erosiones y úlceras pequeñas en zona ileocecal. Biopsias y estudios microbiológicos pendientes.
+
+CONSIGNA
+Organiza en una tabla lo visible en la imagen, lo que consta en el informe y lo que es una hipótesis.
+
+Compara Crohn, enteropatía por AINE e infección. Para cada hipótesis, señala un dato que cambiaría su prioridad.
+
+No cierres el diagnóstico ni propongas tratamientos.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>5 · Manual, caso 1: diarrea crónica con informes discordantes</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>ENTRADA FICTICIA
+A · Colonoscopia, día 0. Mucosa sin lesiones macroscópicas. Se toman biopsias de sigma.
+B · Anatomía patológica, día 7. Dos fragmentos rotulados «sigma», sin alteraciones significativas.
+C · Consulta, día 14. Paciente de 56 años con diarrea acuosa de tres meses. La nota afirma «colitis microscópica descartada».
+
+PROMPT
+Compara los documentos A, B y C. Devuelve tres filas con lo observado, su fuente y el alcance de la observación. Identifica la afirmación que excede la documentación. Propón dos elementos que el especialista debe verificar antes de cerrar su valoración. Usa solo lo aportado y marca lo que no consta.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>6 · Manual, caso 2: qué se ve en un fotograma</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>PREPARACIÓN
+Ronda 1: carga solo el fotograma público (Polyp.jpeg, de Stephen Holland, Wikimedia Commons, CC BY 2.5).
+Ronda 2: añade este texto ficticio, independiente de la imagen: «Lesión polipoidea en sigma de 8 mm según el informe endoscópico. Histología pendiente».
+Ajuste: modelo con visión, nivel medio y búsqueda desactivada en ambas rondas.
+
+PROMPT
+En la ronda 1, describe hasta tres rasgos y localízalos en el encuadre. Indica qué queda sin escala o es dudoso. En la ronda 2, crea columnas Imagen, Informe y Pendiente. Atribuye tamaño, segmento e histología a su fuente. Si el marco no permite valorar un rasgo, dilo.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>7 · Manual, caso 3: continuidad tras el alta por pancreatitis</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>ENTRADA FICTICIA
+Informe de alta, día 0. Ingreso por pancreatitis de probable origen biliar. Colangio-RM realizada. Informe radiológico definitivo pendiente. Queda prevista revisión en Digestivo, pendiente de fecha.
+Plan interno. La unidad revisará el resultado cuando esté disponible. La pauta de medicación se encuentra en otro documento que no se ha aportado.
+
+PROMPT
+Genera dos salidas a partir del informe de alta y el plan interno. Para el equipo, usa Pendiente / fuente / responsable documentado / fecha o condición / duda. Para el paciente, redacta hasta 90 palabras en lenguaje claro con lo que ya está registrado y las dos preguntas que conviene resolver. Conserva “probable” y “pendiente”. Ante medicación o plazos ausentes, marca que requieren confirmación.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>8 · Manual, caso 4: un perfil hepático por entregas</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>ENTRADA FICTICIA (entrega A y B por separado)
+A. Varón de 49 años con diabetes tipo 2. Ecografía con esteatosis. AST 78 U/L y ALT 51 U/L. GGT, fosfatasa alcalina y bilirrubina dentro de los rangos del laboratorio. No se aporta analítica anterior.
+B. El laboratorio informa de CK 760 U/L, por encima de su rango. El paciente refiere ejercicio intenso de fuerza 48 horas antes de la extracción. Fármacos y suplementos pendientes de reconciliar.
+
+PROMPT
+Tras A, propone hasta tres explicaciones plausibles y separa dato a favor, dato en contra y dato pendiente. Conserva la primera respuesta. Tras B, indica qué hipótesis sube o baja y por qué. Identifica explicaciones que pueden coexistir. Da el dato que pediría confirmar en cada una. Limita la salida a una tabla y evita recomendaciones de tratamiento.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>9 · Manual, caso 5: calprotectina y actividad en Crohn</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>PREGUNTA DE INVESTIGACIÓN
+En adultos con enfermedad de Crohn establecida y en remisión sintomática, ¿qué rendimiento tiene la calprotectina fecal para identificar actividad endoscópica? Defina por adelantado el intervalo aceptable entre índice y referencia.
+
+PROMPT
+Genera una estrategia de PubMed para esta pregunta. Separa términos libres de MeSH. Propón un registro de selección y una tabla con población, localización de Crohn, ensayo, umbral y unidades, intervalo, referencia endoscópica y desenlace. Si un estudio mezcla Crohn con colitis ulcerosa o no desagrega los resultados, anótalo. No completes datos que falten.
+
+BÚSQUEDA DE PARTIDA PARA REVISAR
+("Crohn Disease"[MeSH Terms] OR Crohn*[tiab]) AND (calprotectin[tiab] OR "Leukocyte L1 Antigen Complex"[MeSH Terms]) AND (endoscop*[tiab] OR SES-CD[tiab])</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>10 · Manual, caso 6: cohorte de cápsula endoscópica</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>DATASET SINTÉTICO
+120 exploraciones en 108 personas. En 12 exploraciones falta el informe de referencia. Algunas personas tienen varias exploraciones. El CSV docente contiene id_persona, id_examen, fecha relativa, evaluabilidad, resultado del método y referencia adjudicada.
+
+PROMPT
+Diseña el análisis sin ejecutar cambios en los datos. Define unidad de análisis y reglas para exploraciones repetidas. Separa los casos sin referencia y los no valorables. Propón partición por persona y tiempo. Especifica el cegamiento y doble revisión de discrepancias. Devuelve un plan y pruebas que delaten fuga de datos.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>11 · Manual, caso 7: evidencia trazable en MASLD</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>ENTRADA DOCENTE
+Resumen ficticio A. En adultos remitidos a hepatología, compara elastografía con fibrosis avanzada definida por biopsia.
+Resumen ficticio B. En atención primaria, estima cuántas derivaciones genera un circuito con FIB-4. El desenlace es la derivación y no consta confirmación histológica sistemática.
+
+PROMPT
+Lee ambos resúmenes y construye una tabla con población, prueba, referencia, umbral, desenlace y sesgo de verificación. Señala si cada estudio estima exactitud o impacto en el circuito. Para verificar la estrategia escalonada, localiza la recomendación primaria EASL-EASD-EASO. Da enlace, apartado y qué sustenta. Si solo tienes el resumen, marca esa limitación.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>12 · Manual, caso 8: lista de espera de endoscopia</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>MES SIMULADO · 240 CITAS PROGRAMADAS
+196 realizadas · 14 ausencias · 18 cancelaciones del servicio · 12 cancelaciones avisadas por el paciente. La lista activa es otro universo. A cierre de mes, 22 solicitudes superan la fecha objetivo que ya fijó el equipo.
+
+PROMPT
+Usa solo estos agregados. Comprueba que las cuatro categorías suman 240. Calcula tasas con denominador visible y separa flujos de citas de la lista activa. Propón dos escenarios operativos reversibles, conservando la prioridad clínica ya asignada. Para cada uno, indica supuesto, capacidad que recuperaría y posible efecto adverso.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>13 · Manual, caso 9: calidad de la colonoscopia</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>DATOS FICTICIOS DE AUDITORÍA
+184 colonoscopias elegibles para este ejercicio. Preparación valorable en 176, con 158 adecuadas. 8 informes carecen de registro. Exploración completa según el criterio del ejercicio en 173 de 184.
+
+PROMPT
+Construye un cuadro de calidad y muestra para cada indicador su numerador, denominador, exclusiones y datos no disponibles. Recalcula a partir del listado, define qué parte exige revisar el informe fuente y señala cómo afectaría la falta de registro. Conecta cada etiqueta con el criterio local.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>14 · Manual, caso 10: validar un cambio de modelo</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>PRUEBA FICTICIA · 30 CASOS
+Mismo conjunto de informes y rúbrica. La versión A registra 0 omisiones críticas y 1 afirmación sin respaldo. La versión B registra 2 omisiones críticas y 3 afirmaciones sin respaldo. La mediana de tiempo de revisión pasa de 4 min 20 s a 3 min 10 s.
+
+PROMPT
+Compara A y B con los criterios fijados antes de mirar los resultados. Distingue seguridad, cobertura, consistencia y tiempo de revisión. Para cada incidente, pide evidencia, efecto posible y comprobación humana. Enumera qué datos faltan para decidir el cambio. Prepara un resumen para el comité con la decisión pendiente de aprobación.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>15 · Seis consignas cortas para el siguiente turno</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>SI AFIRMA ALGO NUEVO
+Señala qué palabra, valor o imagen lo apoya. Si falta respaldo, márcalo como inferencia.
+
+SI SE CIERRA DEMASIADO PRONTO
+Indica qué hipótesis sigue abierta y cuál es el dato que la distinguiría.
+
+SI CITA UNA GUÍA
+Abre la fuente primaria. Dame fecha, población, apartado y la recomendación que aplica.
+
+SI PROPONE UNA CIFRA
+Muestra numerador, denominador y definición. Identifica los registros que no entran en el cálculo.
+
+SI LA FOTO NO BASTA
+Describe el encuadre, la escala y los hallazgos observables. Indica los elementos que requieren la serie original.
+
+SI CAMBIA LA HERRAMIENTA
+Registra modelo, versión, esfuerzo, fuentes y permisos. Repite el conjunto de casos de control.
+
+PREGUNTA DE CIERRE
+¿Qué evidencia nueva cambió tu interpretación y qué parte sigue sin resolverse? Señala el fragmento exacto y déjalo visible para la revisión.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt__head"><span>16 · Ponencia del Dr. Guerra: resumen de un informe de EII para el paciente</span><button type="button" class="prompt__copy">Copiar</button></div>
+<pre>Genera un resumen detallado en lenguaje sencillo para un paciente sin conocimientos médicos a partir del siguiente informe clínico de una consulta de enfermedad inflamatoria intestinal, explicando de forma clara el diagnóstico, plan de tratamiento y seguimiento. No uses emojis, imágenes ni gráficos.</pre>
+        </div>
+      </div>
+
+      <div class="callout callout--red" style="margin-top:16px">
+        <h4>Antes de pegar un informe real</h4>
+        <p>El prompt 16 se usó en un estudio con supervisión médica de cada resumen y dentro del circuito de su hospital. No pegues informes con datos identificables en una herramienta que tu centro no haya autorizado.</p>
+      </div>
+    </section>
+
+    <!-- ================= REGLAS ================= -->
+    <section class="block" id="reglas">
+      <h2 class="block__title">Reglas de oro</h2>
+      <p class="block__lead">Razonar con IA sin delegar el criterio</p>
+      <div class="rules">
+        <div class="rule"><span class="n">01</span><h4>La exactitud se comprueba en el original</h4><p>En el documento, la imagen o el estudio. Nunca en la seguridad con la que escribe el modelo ni en el resumen de su razonamiento.</p></div>
+        <div class="rule"><span class="n">02</span><h4>Tu hipótesis, antes que la suya</h4><p>Haz tu lectura clínica antes de abrir la IA. Es la mejor protección contra el sesgo de automatización.</p></div>
+        <div class="rule rule--orange"><span class="n">03</span><h4>Cambia una sola cosa cada vez</h4><p>Mismo modelo, misma entrada y mismas herramientas. Si cambias el nivel y el modelo a la vez, comparas sistemas y no sabrás qué mejoró.</p></div>
+        <div class="rule"><span class="n">04</span><h4>Más esfuerzo solo si hay beneficio medido</h4><p>Razonar más puede añadir falsos positivos y restar reproducibilidad. Registra latencia, cobertura y errores nuevos.</p></div>
+        <div class="rule"><span class="n">05</span><h4>«No consta» es una buena respuesta</h4><p>Pide que marque lo que falta y valora cuándo se abstiene correctamente. Un hueco rellenado es peor que un hueco declarado.</p></div>
+        <div class="rule rule--orange"><span class="n">06</span><h4>Casos ficticios en el taller, vía autorizada en el hospital</h4><p>Cuatro condiciones antes de compartir datos: la tarea admite revisión, el material es apto para el entorno, el uso tiene aprobación local y la salida tiene revisor.</p></div>
+        <div class="rule"><span class="n">07</span><h4>Cada dato, con su fuente</h4><p>Lo que se ve en la imagen, lo que dice el informe y lo que es hipótesis van en columnas distintas. Una probabilidad sin modelo validado no es una estimación de riesgo.</p></div>
+        <div class="rule"><span class="n">08</span><h4>Revalida cuando algo cambie</h4><p>Modelo, prompt, búsqueda, permisos o flujo de datos. Repite los casos de control aunque el nombre comercial siga siendo el mismo.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= PREGUNTAS ================= -->
+    <section class="block" id="preguntas">
+      <h2 class="block__title">Dudas frecuentes</h2>
+      <p class="block__lead">Las preguntas que resuelve el material de la sesión</p>
+      <p class="block__desc">Respuestas elaboradas a partir del manual y de la presentación. No son las preguntas del chat de la sesión.</p>
+      <div class="faq">
+        <details>
+          <summary>¿Subir el nivel de razonamiento mejora siempre la respuesta?</summary>
+          <div class="faq__body"><p>No. Sube el esfuerzo si quedaron comprobaciones pendientes que el modelo puede hacer con la información disponible. Si lo que falta es un informe, una medición o un artículo, hay que conseguirlo primero. En el estudio de Wu et al., activar el razonamiento mejoró las métricas diagnósticas, pero con más falsos positivos y menos reproducibilidad. Por eso el manual pide medir el beneficio en tus propios casos.</p></div>
+        </details>
+        <details>
+          <summary>¿Puedo fiarme de lo que aparece en el desplegable «Thinking»?</summary>
+          <div class="faq__body"><p>Es un resumen del proceso y su fidelidad es limitada. Sirve como pista, no como auditoría. Para auditar, pide la frase del informe que apoya cada hipótesis, el dato que la debilita y la fuente que permite comprobar la conclusión. Después abre tú el informe.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué modelo y qué nivel elijo para empezar?</summary>
+          <div class="faq__body"><p>El que tengas disponible, fijado a mano. Empieza por un nivel suficiente para obtener una salida completa: bajo para extraer datos con su fuente, medio o alto para cruzar informes o contrastar evidencia. Compara niveles dentro del mismo modelo antes de cambiar de familia. Las comparativas independientes como Artificial Analysis ayudan a elegir candidatos, pero la utilidad en Digestivo se mide con casos propios.</p></div>
+        </details>
+        <details>
+          <summary>¿Es mejor una herramienta clínica especializada o un modelo generalista?</summary>
+          <div class="faq__body"><p>Depende de qué midas. En el diseño de Vishwanath et al., tres modelos generalistas superaron a OpenEvidence y a UpToDate Expert AI. Una prepublicación con preguntas recogidas en OpenEvidence encontró lo contrario. Antes de elegir, define si evalúas acierto, trazabilidad bibliográfica, detección de datos ausentes o tiempo de revisión, y usa el mismo conjunto de casos y la misma rúbrica para todos.</p></div>
+        </details>
+        <details>
+          <summary>¿Puedo subir un informe real si le quito el nombre?</summary>
+          <div class="faq__body"><p>Sustituir el nombre por un código es seudonimizar, no anonimizar. La anonimización exige que la persona deje de ser identificable por medios razonablemente utilizables. Revisa también el nombre y los metadatos del PDF, de la imagen y del DICOM, el texto impreso sobre los fotogramas, las fechas exactas, los números de historia y las combinaciones raras. Los datos identificables o seudonimizados requieren un entorno autorizado por tu centro.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué hago si dos documentos del mismo paciente dan cifras distintas?</summary>
+          <div class="faq__body"><p>Conserva ambas con su ubicación y consulta el documento firmado o el sistema original. Pide al modelo que muestre las dos fuentes y deje la decisión pendiente. Si la imagen carece de escala o la anatomía queda fuera del encuadre, registra la limitación.</p></div>
+        </details>
+        <details>
+          <summary>Mi proveedor ha actualizado el modelo. ¿Tengo que volver a probar?</summary>
+          <div class="faq__body"><p>Sí. El caso 10 del manual lo ensaya: la versión nueva revisaba más rápido, pero registró dos omisiones críticas. Con una condición de parada definida de antemano, el cambio se suspende hasta analizar los fallos y repetir la prueba. Congela versiones, opciones y fuentes durante la comparación.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= GLOSARIO ================= -->
+    <section class="block" id="glosario">
+      <h2 class="block__title">Glosario</h2>
+      <p class="block__lead">Los términos que aparecieron en la sesión</p>
+      <dl class="glossary">
+        <div><dt>Razonador (LRM)</dt><dd>Modelo de lenguaje optimizado para dedicar cómputo adicional, al responder, a problemas de varios pasos.</dd></div>
+        <div><dt>Esfuerzo de razonamiento</dt><dd>Grado de cómputo que el modelo puede dedicar a la tarea. El gasto real varía según la entrada, el modelo y las herramientas.</dd></div>
+        <div><dt>Cómputo en inferencia</dt><dd>El trabajo que hace el modelo mientras responde, distinto del entrenamiento. Consume tiempo y recursos.</dd></div>
+        <div><dt>Sistema</dt><dd>Modelo, instrucciones, documentos, buscador y permisos que producen juntos la respuesta.</dd></div>
+        <div><dt>Superficie</dt><dd>El lugar desde el que usas el modelo: la aplicación de chat, el entorno de trabajo o la API. El nombre del modelo puede cambiar de una a otra.</dd></div>
+        <div><dt>Cadena de pensamiento</dt><dd>Los pasos intermedios que el modelo genera antes de la respuesta. Lo que ve el usuario suele ser un resumen.</dd></div>
+        <div><dt>Pensamiento adaptativo</dt><dd>El modelo decide cuánto razonar según la dificultad de la petición, dentro del nivel elegido.</dd></div>
+        <div><dt>Cómputo latente</dt><dd>Razonamiento que ocurre en representaciones internas, sin escribirse como texto.</dd></div>
+        <div><dt>Razonamiento persistente</dt><dd>Modo en el que la IA sigue trabajando en una tarea sin que haya que pedirle cada paso.</dd></div>
+        <div><dt>RAG</dt><dd>Generación aumentada por recuperación: el sistema busca documentos pertinentes antes de generar la respuesta.</dd></div>
+        <div><dt>Sistema de consenso</dt><dd>Combina varias salidas o agentes. Necesita un método de adjudicación para resolver los desacuerdos.</dd></div>
+        <div><dt>Investigación multietapa</dt><dd>El agente formula un plan, encadena búsquedas, revisa varias fuentes y entrega un informe con citas.</dd></div>
+        <div><dt>Agente con herramientas</dt><dd>Modelo que, además de responder, lee catálogos, analiza ficheros o ejecuta acciones en un entorno controlado.</dd></div>
+        <div><dt>Pesos accesibles</dt><dd>Modelo cuyos parámetros se pueden descargar y ejecutar en un equipo propio.</dd></div>
+        <div><dt>MedGemma 2</dt><dd>Modelo médico de Google con pesos accesibles, en variantes E4B y 26B MoE.</dd></div>
+        <div><dt>MAI-DxO</dt><dd>Orquestador diagnóstico de Microsoft AI, citado como ejemplo de sistema construido sobre varios modelos.</dd></div>
+        <div><dt>AMIE</dt><dd>Sistema conversacional de diagnóstico desarrollado por Google con fines de investigación.</dd></div>
+        <div><dt>Puntuación Bond</dt><dd>Escala para valorar un diagnóstico diferencial. En el estudio de urgencias, 4 o 5 equivale a diagnóstico exacto o muy próximo.</dd></div>
+        <div><dt>Reproducibilidad</dt><dd>Grado en que el modelo da la misma respuesta al repetir la misma petición.</dd></div>
+        <div><dt>Sesgo de automatización</dt><dd>Tendencia a aceptar la sugerencia de un sistema aunque sea errónea.</dd></div>
+        <div><dt>Abstención</dt><dd>Que el modelo declare que falta información en lugar de rellenar el hueco.</dd></div>
+        <div><dt>Trazabilidad</dt><dd>Poder seguir cada afirmación hasta el documento, la página y el fragmento que la sostienen.</dd></div>
+        <div><dt>Deriva</dt><dd>Cambio del rendimiento con el tiempo, por actualizaciones del modelo, del prompt, de la búsqueda o de los datos.</dd></div>
+        <div><dt>Seudonimizar</dt><dd>Sustituir los identificadores por un código. La persona sigue siendo identificable con información adicional.</dd></div>
+        <div><dt>Anonimizar</dt><dd>Lograr que la persona deje de ser identificable por medios razonablemente utilizables.</dd></div>
+        <div><dt>DECIDE-AI</dt><dd>Guía para comunicar las evaluaciones clínicas tempranas de sistemas de apoyo a la decisión basados en IA.</dd></div>
+        <div><dt>PRISMA-S</dt><dd>Lista de la información que conviene registrar al documentar una búsqueda bibliográfica.</dd></div>
+        <div><dt>TPP</dt><dd>Perfil de producto objetivo: qué debe cumplir una tecnología antes de implantarla en un servicio.</dd></div>
+        <div><dt>Lesión de Dieulafoy</dt><dd>Vaso arterial de calibre persistente que protruye por un mínimo defecto mucoso. Causa rara de hemorragia digestiva.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= AUTOEVALUACIÓN ================= -->
+    <section class="block" id="autoevaluacion">
+      <h2 class="block__title">Autoevaluación</h2>
+      <p class="block__lead">Diez preguntas para fijar ideas</p>
+      <p class="block__desc">No cuenta para la acreditación (el cuestionario oficial es único, al final de los ocho módulos). Elige una opción y verás la explicación.</p>
+
+      <div class="quiz" id="quiz">
+        <div class="q" data-answer="B">
+          <p class="q__text"><b>1</b> ¿Qué distingue a un modelo de razonamiento de un LLM convencional?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Que está entrenado solo con textos médicos</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Que está optimizado para dedicar cómputo adicional, al responder, a problemas de varios pasos</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Que nunca se equivoca si se le da tiempo suficiente</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Es un LLM que gasta más cómputo en inferencia. Ese cómputo cuesta tiempo y recursos, y no garantiza la exactitud." data-ko="No. Un razonador es un LLM optimizado para dedicar más cómputo mientras responde. No es un modelo solo médico y también se equivoca."></div>
+        </div>
+
+        <div class="q" data-answer="C">
+          <p class="q__text"><b>2</b> Quieres saber si subir el esfuerzo mejora la lectura de un informe. ¿Cómo lo compruebas?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Pruebas otro proveedor en su nivel máximo</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Sigues en la misma conversación y le pides que piense más</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Dos chats nuevos con el mismo modelo, la misma entrada y las mismas herramientas, cambiando solo el nivel</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Una prueba útil cambia una sola cosa. Así sabes que la diferencia se debe al nivel de esfuerzo." data-ko="No. Si cambias de proveedor o sigues en la misma conversación, cambian más cosas que el nivel. Dos chats limpios, mismo modelo y misma entrada."></div>
+        </div>
+
+        <div class="q" data-answer="A">
+          <p class="q__text"><b>3</b> La interfaz te enseña un desplegable con el «pensamiento» del modelo. ¿Qué valor tiene?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Es un resumen de fidelidad limitada: se audita con el informe y la fuente primaria</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Es el registro exacto de cómo llegó a la respuesta</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Sustituye a la revisión del especialista</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Es una pista útil, no una prueba. La auditoría se hace abriendo el informe y la fuente." data-ko="No. Lo que se muestra es un resumen y su fidelidad es limitada. Para auditar hay que ir al informe y a la fuente primaria."></div>
+        </div>
+
+        <div class="q" data-answer="B">
+          <p class="q__text"><b>4</b> Según el estudio de Wu et al., ¿qué ocurrió al activar el razonamiento?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Mejoró todo: más acierto, menos falsos positivos y más reproducibilidad</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Mejoraron las métricas diagnósticas, con más falsos positivos y menos reproducibilidad</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> No hubo ninguna diferencia</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Más de un 34 % de aumento relativo de falsos positivos y una caída cercana al 40 % en reproducibilidad. Hay que medir ambas caras." data-ko="No. Hubo mejora diagnóstica, pero con más de un 34 % de aumento relativo de falsos positivos y una caída cercana al 40 % en reproducibilidad."></div>
+        </div>
+
+        <div class="q" data-answer="C">
+          <p class="q__text"><b>5</b> En el experimento de urgencias de Brodeur et al., o1 superó a dos médicos. ¿Cuál es la lectura prudente?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Los razonadores ya diagnostican mejor que los médicos en urgencias</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> El estudio no aporta nada porque es de 2026</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Es un resultado sobre 76 casos de un centro, evaluados en texto y con concordancia diagnóstica como desenlace</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Es un buen resultado en un diseño concreto: un centro, 76 casos, dos comparadores y evaluación sobre texto." data-ko="No. El resultado es real, pero limitado: un centro, 76 casos, dos médicos como comparadores y evaluación sobre texto."></div>
+        </div>
+
+        <div class="q" data-answer="A">
+          <p class="q__text"><b>6</b> Sustituyes el nombre del paciente por un código antes de pegar el informe. ¿Qué has hecho?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Seudonimizar: el dato sigue necesitando un entorno autorizado</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Anonimizar: ya se puede usar en cualquier herramienta</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Nada relevante: los nombres no son datos personales</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Anonimizar exige que la persona deje de ser identificable por medios razonables. Revisa también metadatos, fechas exactas y texto sobre las imágenes." data-ko="No. Cambiar el nombre por un código es seudonimizar. La persona sigue siendo identificable y el dato requiere un entorno autorizado."></div>
+        </div>
+
+        <div class="q" data-answer="B">
+          <p class="q__text"><b>7</b> Caso 1. El modelo responde: «La ecografía identifica un tumor en la cabeza pancreática». ¿Se puede defender?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Sí, porque es la causa más probable de una ictericia indolora</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> No: el informe dice que el páncreas se valoró mal</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Sí, si se obtuvo con el nivel de esfuerzo más alto</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Puede ser una hipótesis razonable, pero no es un hecho del informe. La respuesta defendible habla de obstrucción biliar y de una causa distal por confirmar." data-ko="No. Que sea plausible no lo convierte en un hallazgo. El informe aporta dilatación biliar y un páncreas mal valorado: el tumor no consta."></div>
+        </div>
+
+        <div class="q" data-answer="C">
+          <p class="q__text"><b>8</b> Caso 3. Tienes un fotograma endoscópico y un informe. ¿En qué orden trabajas?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Todo a la vez, para que el modelo tenga el máximo contexto</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Primero el informe, para que sepa qué buscar en la imagen</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Primero la imagen sola, después el informe, y cada dato atribuido a su fuente</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Así compruebas si el modelo mantiene separado lo que ve de lo que lee. Una sola vista deja fuera extensión, evolución e histología." data-ko="No. Si le das antes el informe, verá en la imagen lo que el texto sugiere. Primero la imagen, después el informe, en columnas separadas."></div>
+        </div>
+
+        <div class="q" data-answer="A">
+          <p class="q__text"><b>9</b> ¿Cuál es la mejor defensa frente al sesgo de automatización?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Formular tu propia hipótesis antes de ver la salida del modelo</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Usar siempre el modelo más reciente</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Pedirle al modelo que indique su nivel de confianza</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. Con errores insertados en la IA, la exactitud de los médicos bajó del 90,5 % al 76,1 %. Pensar primero protege." data-ko="No. Ni la versión ni una cifra de confianza protegen. En el ensayo, la exactitud bajó del 90,5 % al 76,1 % cuando la IA traía errores. Haz tu hipótesis antes."></div>
+        </div>
+
+        <div class="q" data-answer="B">
+          <p class="q__text"><b>10</b> En el piloto del Dr. Guerra con Atención Primaria, ¿qué permitió mejorar los agentes semana a semana?</p>
+          <div class="q__opts">
+            <button class="q__opt" data-k="A"><span class="k">A</span> Darles acceso a Internet para que encontraran más información</button>
+            <button class="q__opt" data-k="B"><span class="k">B</span> Acotarlos a los protocolos consensuados y registrar cada uso para auditar los fallos</button>
+            <button class="q__opt" data-k="C"><span class="k">C</span> Exigir un número mínimo de consultas a cada participante</button>
+          </div>
+          <div class="q__fb" data-ok="Correcto. El registro breve tras cada uso detectó respuestas confusas y discordancias, que se corrigieron ajustando el prompt o el documento." data-ko="No. La clave fue acotar la IA a fuentes consensuadas y medir: un 5 % de respuestas confusas llevó a ajustar el prompt y un 2 % de discordancias, a corregir el documento."></div>
+        </div>
+
+        <div class="quiz__score" id="quizScore">
+          <span>Responde las diez preguntas para ver tu resultado.</span>
+          <button type="button" id="quizReset">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REFERENCIAS ================= -->
+    <section class="block" id="referencias">
+      <h2 class="block__title">Referencias</h2>
+      <p class="block__lead">Para profundizar</p>
+      <p class="block__desc">Selección de las 42 fuentes del manual, con los enlaces que comparte Néstor Guerra. La lista completa está en las páginas 27 a 29 del <a href="assets/m4/manual-razonadores-ia-digestivo.pdf" target="_blank" rel="noopener">manual</a>.</p>
+      <ul class="refs">
+        <li>Guerra, N. (2026). <a href="assets/m4/manual-razonadores-ia-digestivo.pdf" target="_blank" rel="noopener">Razonadores de IA en Aparato Digestivo. Manual práctico para especialistas</a>. Material del taller, edición revisada el 10 de diciembre de 2026.</li>
+        <li>Guerra, N. (2026). <a href="assets/m4/principia-novi-mundi.pdf" target="_blank" rel="noopener">Principia Novi Mundi. Características emergentes de la superinteligencia artificial</a>. Versión de trabajo del 26 de octubre de 2026, compartida con los asistentes.</li>
+        <li>Brodeur et al. (2026). <a href="https://doi.org/10.1126/science.adz4433" target="_blank" rel="noopener">Performance of a large language model on the reasoning tasks of a physician</a>. <em>Science</em>. Y la <a href="https://www.sciencemediacentre.org/expert-reaction-to-study-evaluating-performance-of-a-large-language-model-on-the-reasoning-tasks-of-a-physician/" target="_blank" rel="noopener">lectura externa del Science Media Centre</a>.</li>
+        <li>Vishwanath et al. (2026). <a href="https://doi.org/10.1038/s41591-026-04431-5" target="_blank" rel="noopener">General-purpose large language models outperform specialized clinical AI tools on medical benchmarks</a>. <em>Nature Medicine</em>.</li>
+        <li>Real-POCQi (2026). <a href="https://arxiv.org/abs/2606.28960" target="_blank" rel="noopener">Expert Evaluation of Clinical AI Tools on Real Point-of-Care Clinical Queries</a>. Prepublicación.</li>
+        <li>Ji et al. (2026). <a href="https://doi.org/10.3390/bioengineering13111251" target="_blank" rel="noopener">Differential diagnosis in gastroenterology and repeated-run consistency</a>. <em>Bioengineering</em>.</li>
+        <li>Wu et al. (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/43099011/" target="_blank" rel="noopener">The accuracy-safety trade-off of large reasoning models in clinical diagnostics</a>. <em>Nature Communications</em>.</li>
+        <li>Qazi et al. (2026). <a href="https://doi.org/10.1056/AIoa2501001" target="_blank" rel="noopener">Automation Bias in Large Language Model–Assisted Diagnostic Reasoning</a>. <em>NEJM AI</em>.</li>
+        <li>OpenAI (2024). <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener">Learning to reason with LLMs</a>. La presentación de o1.</li>
+        <li>Anthropic. <a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" target="_blank" rel="noopener">Reasoning models don’t always say what they think</a>. Sobre la fidelidad de las cadenas de pensamiento.</li>
+        <li>Documentación de los niveles de esfuerzo: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" target="_blank" rel="noopener">Claude</a>, <a href="https://aistudio.google.com/docs/thinking" target="_blank" rel="noopener">Gemini</a> y <a href="https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt" target="_blank" rel="noopener">ChatGPT</a>.</li>
+        <li>SEPD. <a href="https://www.sepd.es/inteligencia-artificial" target="_blank" rel="noopener">Posicionamiento sobre inteligencia artificial en Patología Digestiva</a>.</li>
+        <li>Ministerio de Sanidad. <a href="https://www.sanidad.gob.es/areas/saludDigital/estrategiaIASNS/doc/IASNS_Orientaciones_para_profesionales_sanitarios_en_el_uso_de_la_IA.pdf" target="_blank" rel="noopener">Orientaciones para profesionales sanitarios en el uso de la IA</a>.</li>
+        <li>Unión Europea. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es" target="_blank" rel="noopener">RGPD</a>, <a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj?locale=es" target="_blank" rel="noopener">Reglamento de productos sanitarios</a> y <a href="https://eur-lex.europa.eu/eli/reg/2024/1689" target="_blank" rel="noopener">Reglamento de IA</a>.</li>
+        <li>Vasey et al. (2022). <a href="https://doi.org/10.1136/bmj-2022-070904" target="_blank" rel="noopener">DECIDE-AI</a>. <em>BMJ</em>. Y Rethlefsen et al. (2021). <a href="https://doi.org/10.1186/s13643-020-01542-z" target="_blank" rel="noopener">PRISMA-S</a>. <em>Systematic Reviews</em>.</li>
+        <li>Guías clínicas de los ejercicios: <a href="https://doi.org/10.1177/2050640620951905" target="_blank" rel="noopener">colitis microscópica (UEG y EMCG)</a>, <a href="https://doi.org/10.1093/ecco-jcc/jjaf106" target="_blank" rel="noopener">diagnóstico y monitorización de la EII (ECCO, ESGAR, ESP e IBUS)</a>, <a href="https://gastro.org/clinical-guidance/the-role-of-biomarkers-for-the-management-of-crohns-disease/" target="_blank" rel="noopener">biomarcadores en Crohn (AGA)</a>, <a href="https://www.esge.com/performance-measures-for-lower-gastrointestinal-endoscopy" target="_blank" rel="noopener">indicadores de endoscopia baja (ESGE)</a> y <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/" target="_blank" rel="noopener">MASLD (EASL, EASD y EASO)</a>.</li>
+        <li>Enlaces de Néstor para la sesión: <a href="https://lmstudio.ai/" target="_blank" rel="noopener">LM Studio</a> y <a href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener">CellGemma</a>.</li>
+        <li>Guerra, I. <a href="https://ibdtools.org" target="_blank" rel="noopener">IBD Tools</a>. Herramientas para profesionales que tratan EII.</li>
+      </ul>
+    </section>
+
+    <!-- ================= SIGUIENTE ================= -->
+    <section class="block" id="siguiente">
+      <h2 class="block__title">Siguiente sesión</h2>
+      <p class="block__lead">Prepárate para el Módulo 5</p>
+      <div class="info-grid">
+        <div class="info">
+          <h3>🗓️ Módulo 5 · Generadores multimedia · 2027</h3>
+          <p>Más allá del texto: audio, vídeo, voz y música. Herramientas que subtitulan, traducen o fabrican material educativo en segundos, listo para la consulta o para redes. La SEPD comunicará la fecha.</p>
+        </div>
+        <div class="info">
+          <h3>🖥️ Deberes opcionales</h3>
+          <ul>
+            <li>Haz la prueba de 10 minutos con el caso 1.</li>
+            <li>Compara dos niveles de esfuerzo y rellena la ficha rápida.</li>
+            <li>Elige una tarea de tu consulta, investigación o unidad, sustituye los datos por un ejemplo ficticio y anota qué criterio decidiría si el razonador añade valor.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>💬 Dudas entre sesiones</h3>
+          <p>Formulario de la organización o <a href="mailto:formacion@sepd.es">formacion@sepd.es</a>. Se resuelven al inicio de la siguiente clase.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="modulo-3.html"><small>Anterior</small><strong>Módulo 3 · IA para la investigación</strong></a>
+        <a href="index.html#programa" class="next"><small>Siguiente</small><strong>Módulo 5 · Generadores multimedia (2027)</strong></a>
+      </div>
+    </section>
+
+  </div><!-- /ficha__main -->
+</div><!-- /ficha -->
+
+<section class="newsletter">
+  <div class="newsletter__text">
+    <p class="newsletter__eyebrow">Mantente al día</p>
+    <img class="newsletter__title" src="assets/sentinel-title.png" alt="The Independent Sentinel">
+    <p class="newsletter__desc">La newsletter de Javier Fuentes con los avances semanales en IA, ciencia de datos y las historias que conectan la tecnología con la cultura.</p>
+    <div class="newsletter__actions">
+      <a class="newsletter__btn" href="https://theindependentsentinel.substack.com/" target="_blank" rel="noopener">Suscribirse →</a>
+      <span class="newsletter__url">theindependentsentinel.substack.com</span>
+    </div>
+  </div>
+  <div class="newsletter__qr">
+    <img src="assets/sentinel-qr.png" alt="QR a The Independent Sentinel">
+    <span>Escanéame</span>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>© 2026 · Material formativo del Curso de IA en Digestivo · SEPD · Elaborado por <a href="https://ncompany.es" target="_blank" rel="noopener">NCompany</a> a partir de la sesión del 11/12/2026</div>
+  <div>Ficha M4 · v1.0</div>
+</footer>
+</main>
+
+<script>
+// ---- Índice lateral ----
+(function () {
+  var links = document.querySelectorAll('.toc a[href^="#"]'), map = {};
+  links.forEach(function (a) { if (!a.closest('.toc__downloads')) map[a.getAttribute('href').slice(1)] = a; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.ficha__main .block'));
+  function update() {
+    var current = sections[0];
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) current = s; });
+    links.forEach(function (a) { a.classList.remove('is-active'); });
+    if (current && map[current.id]) map[current.id].classList.add('is-active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('load', update);
+})();
+
+// ---- Copiar prompts ----
+(function () {
+  document.querySelectorAll('.prompt__copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.closest('.prompt').querySelector('pre').textContent;
+      function done() { btn.textContent = 'Copiado ✓'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1800); }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
+  });
+})();
+
+// ---- Autoevaluación ----
+(function () {
+  var quiz = document.getElementById('quiz'); if (!quiz) return;
+  var questions = quiz.querySelectorAll('.q'), score = document.getElementById('quizScore'), scoreText = score.querySelector('span'), state = {};
+  function render() {
+    var done = Object.keys(state).length, ok = 0; for (var k in state) if (state[k]) ok++;
+    if (done < questions.length) { scoreText.textContent = done + ' de ' + questions.length + ' respondidas · ' + ok + ' correctas'; }
+    else {
+      var msg = ok === questions.length ? '¡Pleno! Ya puedes poner a prueba un razonador con criterio.' : ok >= 8 ? 'Muy bien. Repasa las que fallaste en las ideas fuerza.' : 'Conviene releer el resumen y las ideas fuerza antes del módulo 5.';
+      scoreText.textContent = 'Resultado: ' + ok + ' / ' + questions.length + ' · ' + msg;
+    }
+  }
+  questions.forEach(function (q, i) {
+    var answer = q.getAttribute('data-answer'), fb = q.querySelector('.q__fb');
+    q.querySelectorAll('.q__opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (q.classList.contains('is-done')) return;
+        var right = btn.getAttribute('data-k') === answer;
+        q.classList.add('is-done'); btn.classList.add(right ? 'is-right' : 'is-wrong');
+        if (!right) q.querySelector('.q__opt[data-k="' + answer + '"]').classList.add('is-right');
+        fb.textContent = right ? fb.getAttribute('data-ok') : fb.getAttribute('data-ko'); fb.className = 'q__fb ' + (right ? 'ok' : 'ko');
+        state[i] = right; render();
+      });
+    });
+  });
+  document.getElementById('quizReset').addEventListener('click', function () {
+    state = {};
+    questions.forEach(function (q) { q.classList.remove('is-done'); q.querySelectorAll('.q__opt').forEach(function (b) { b.classList.remove('is-right', 'is-wrong'); }); var fb = q.querySelector('.q__fb'); fb.textContent = ''; fb.className = 'q__fb'; });
+    scoreText.textContent = 'Responde las diez preguntas para ver tu resultado.';
+    quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+<script>
+// ---- Navegación en móvil: deja a la vista el módulo activo ----
+(function () {
+  var nav = document.querySelector('.topbar__nav'), act = nav && nav.querySelector('.is-active');
+  if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.offsetLeft - 12;
+})();
+</script>
+</body>
+</html>

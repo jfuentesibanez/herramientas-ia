@@ -20,6 +20,7 @@
       <a href="modulo-1.html">Módulo 1</a>
       <a href="modulo-2.html">Módulo 2</a>
       <a href="modulo-3.html" class="is-active">Módulo 3</a>
+      <a href="modulo-4.html">Módulo 4</a>
     </nav>
   </div>
 </header>
@@ -984,8 +985,8 @@ No des por buena ninguna que no hayas podido abrir. Devuélvelo en una tabla y l
       <p class="block__lead">Prepárate para el Módulo 4</p>
       <div class="info-grid">
         <div class="info">
-          <h3>🗓️ Módulo 4 · La IA en el diagnóstico · 11 de diciembre</h3>
-          <p>Con el Dr. Javier Mendoza. Modelos razonadores y de frontera aplicados a casos clínicos anonimizados, y aplicaciones en enfermedad inflamatoria intestinal. Se retomará el análisis de datos y se verá cómo usar modelos de código abierto en local.</p>
+          <h3>🗓️ Módulo 4 · IA para el diagnóstico · 11 de diciembre</h3>
+          <p>Con el Dr. Javier Mendoza. Modelos de razonamiento aplicados a casos clínicos con informes e imágenes, y lectura crítica de la evidencia publicada. <a href="modulo-4.html">La ficha ya está disponible.</a></p>
         </div>
         <div class="info">
           <h3>🖥️ Deberes opcionales</h3>
@@ -1003,7 +1004,7 @@ No des por buena ninguna que no hayas podido abrir. Devuélvelo en una tabla y l
 
       <div class="pager">
         <a href="modulo-2.html"><small>Anterior</small><strong>Módulo 2 · LLMs y Prompt Engineering Médico</strong></a>
-        <a href="index.html#programa" class="next"><small>Siguiente</small><strong>Módulo 4 · La IA en el diagnóstico (11 dic)</strong></a>
+        <a href="modulo-4.html" class="next"><small>Siguiente</small><strong>Módulo 4 · IA para el diagnóstico: los modelos de razonamiento</strong></a>
       </div>
     </section>
 
@@ -1095,6 +1096,13 @@ No des por buena ninguna que no hayas podido abrir. Devuélvelo en una tabla y l
     scoreText.textContent = 'Responde las diez preguntas para ver tu resultado.';
     quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+})();
+</script>
+<script>
+// ---- Navegación en móvil: deja a la vista el módulo activo ----
+(function () {
+  var nav = document.querySelector('.topbar__nav'), act = nav && nav.querySelector('.is-active');
+  if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.offsetLeft - 12;
 })();
 </script>
 </body>

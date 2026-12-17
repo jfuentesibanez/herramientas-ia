@@ -287,5 +287,12 @@
   });
 })();
 </script>
+<script>
+// ---- Navegación en móvil: deja a la vista el módulo activo ----
+(function () {
+  var nav = document.querySelector('.topbar__nav'), act = nav && nav.querySelector('.is-active');
+  if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.offsetLeft - 12;
+})();
+</script>
 </body>
 </html>
