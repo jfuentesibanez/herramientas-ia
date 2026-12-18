@@ -17,3 +17,4 @@ Listados de herramientas de IA por cliente — talleres NCompany
 - `roche-cartagena/` — Taller Roche · IA en oftalmología: manos a la obra · Cartagena, 9 dic 2026 (investigación, datos, agente, gestión del servicio, diagnóstico, ofimática, uso del ordenador, VPN y reglas de oro)
 - `roche-mallorca/` — Taller Roche · IA en oftalmología: un paso más allá · Hospital Universitari Son Llàtzer, Palma, 10 dic 2026 (conectores y agentes, datos, Excel a fondo, uso del ordenador, imagen, VPN y reglas de oro)
 - `roche-leon/` — Sesión Roche · Lo último en IA: agentes, presentaciones y redes · Nexo, León, 11 dic 2026 (agentes y uso del ordenador, presentaciones y avatar, redes sociales, VPN y reglas de oro)
+- `novartis-hemato/` — Taller Novartis · IA para generar evidencia: de la idea a la publicación · Hematología, 18 dic 2026 (pregunta, diseño, datos, redacción, comunicación, skills y agente, privacidad, VPN y reglas de oro)

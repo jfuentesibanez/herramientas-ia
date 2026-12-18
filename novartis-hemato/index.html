@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA para generar evidencia · Novartis Hematología</title>
+<meta name="description" content="Herramientas de IA y prompts del taller «IA para generar evidencia: de la idea a la publicación» con Novartis Hematología (18 de diciembre de 2026): la pregunta, el diseño del estudio, los datos, la redacción, la comunicación, skills y agentes, privacidad, VPN y reglas de oro.">
+<style>
+:root {
+  color-scheme: light;
+  --jj: #0460A9;
+  --jj-dark: #023761;
+  --jj-soft: #E6F0F8;
+  --navy: #1E3A5F;
+  --teal: #2A8C9A;
+  --teal-soft: #E8F5F7;
+  --sand: #F3EFE8;
+  --ink: #1C1C1E;
+  --ink-soft: #4A4F57;
+  --ink-mute: #6E737B;
+  --border: #E4E2DE;
+  --bg: #FFFFFF;
+  --bg-soft: #FAF8F5;
+  --code-bg: #1F2329;
+  --code-ink: #F2F2F2;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--jj-dark); }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+/* HERO */
+.hero { background: var(--sand); border-bottom: 1px solid var(--border); }
+.hero .container { padding-top: 48px; padding-bottom: 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero__logo { height: 40px; width: auto; margin-bottom: 28px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--jj-dark); margin: 0 0 10px; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; }
+.hero h1 span { color: var(--jj); }
+.hero__lead { font-size: 18px; color: var(--ink-soft); margin: 0 0 22px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; color: var(--ink-soft); }
+.hero__img { border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+/* NAV */
+.toc { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.toc .container { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+.toc a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 8px; }
+.toc a:hover { background: var(--jj-soft); color: var(--jj-dark); }
+.toc a b { color: var(--jj); margin-right: 4px; }
+
+/* SECTIONS */
+section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+section.alt { background: var(--bg-soft); }
+.sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.sec-num { font-size: 56px; font-weight: 800; line-height: 1; color: var(--jj); }
+h2 { font-size: clamp(26px, 3.6vw, 34px); margin: 0; letter-spacing: -.01em; }
+.sec-intro { color: var(--ink-soft); font-size: 17px; max-width: 760px; margin: 8px 0 32px; }
+h3 { font-size: 21px; margin: 0 0 8px; }
+h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-mute); margin: 24px 0 10px; }
+p { margin: 0 0 14px; }
+
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.card h3 { font-size: 18px; }
+.card p:last-child { margin-bottom: 0; }
+.card small { color: var(--ink-mute); }
+figure { margin: 0; }
+figure img { border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+figcaption { font-size: 13px; color: var(--ink-mute); margin-top: 8px; }
+.news-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.news-card img { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); aspect-ratio: 16/10; object-fit: cover; object-position: top; width: 100%; }
+.news-card .body { padding: 18px 20px 20px; }
+.news-card .date { font-size: 12px; font-weight: 700; color: var(--jj-dark); text-transform: uppercase; letter-spacing: .08em; }
+
+.callout { border-left: 4px solid var(--jj); background: var(--jj-soft); padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 24px 0; }
+.callout p:last-child { margin: 0; }
+.callout.teal { border-color: var(--teal); background: var(--teal-soft); }
+
+/* Gemini basics list */
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.tool { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.tool strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.tool span { font-size: 14px; color: var(--ink-soft); }
+.tool em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Case */
+.case-intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
+.lumina-logo { background: #F1F1F1; border-radius: 14px; padding: 28px; margin-bottom: 18px; }
+.lumina-logo img { border: 0; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fact { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.fact b { display: block; font-size: 22px; color: var(--navy); }
+.fact span { font-size: 13px; color: var(--ink-soft); }
+.people { margin: 0; padding: 0; list-style: none; }
+.people li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.people li:last-child { border: 0; }
+.people b { color: var(--navy); }
+
+.phase { border: 1px solid var(--border); border-radius: 16px; background: #fff; margin: 28px 0; overflow: hidden; }
+.phase__head { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 22px 26px; color: #fff; }
+.phase__n { font-size: 13px; font-weight: 800; letter-spacing: .12em; background: rgba(255,255,255,.18); border-radius: 8px; padding: 8px 10px; text-align: center; line-height: 1.2; }
+.phase__n b { display: block; font-size: 26px; letter-spacing: 0; }
+.phase__head h3 { margin: 0; font-size: 22px; color: #fff; }
+.phase__head p { margin: 2px 0 0; opacity: .85; font-size: 15px; }
+.phase__body { padding: 24px 26px 28px; }
+.ph1 .phase__head { background: #1F3A5C; }
+.ph2 .phase__head { background: #24506C; }
+.ph3 .phase__head { background: #27657B; }
+.ph4 .phase__head { background: #297A8A; }
+.ph5 .phase__head { background: #2B8E99; }
+.phase__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+.phase__meta div { background: var(--bg-soft); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.phase__meta div b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-mute); margin-bottom: 4px; }
+.q { font-style: italic; color: var(--jj-dark); font-weight: 600; font-size: 15px; }
+
+/* Prompt blocks */
+.prompt { margin: 18px 0; border-radius: 12px; overflow: hidden; border: 1px solid #2c3138; }
+.prompt__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #2A2F36; color: #E6E6E6; padding: 9px 12px 9px 16px; font-size: 13px; font-weight: 600; }
+.prompt__bar .tag { color: #9DB8FF; margin-right: 8px; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.copy { appearance: none; border: 1px solid #4A515A; background: transparent; color: #fff; font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 7px; cursor: pointer; flex-shrink: 0; }
+.copy:hover { background: var(--jj); border-color: var(--jj); }
+.copy.ok { background: #2F9E62; border-color: #2F9E62; }
+.prompt pre { margin: 0; padding: 18px 20px; background: var(--code-bg); color: var(--code-ink); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; overflow-x: auto; }
+.note { font-size: 14px; color: var(--ink-soft); }
+.steps { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+.steps li { margin-bottom: 6px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); vertical-align: middle; }
+.badge.warn { background: #FFF4E0; color: #A3620A; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); background: var(--bg-soft); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+
+/* Downloads */
+.dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.dl a { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; transition: border-color .15s, transform .15s; }
+.dl a:hover { border-color: var(--jj); transform: translateY(-1px); }
+.dl .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--jj-soft); color: var(--jj-dark); display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
+.dl small { display: block; color: var(--ink-mute); font-size: 13px; }
+
+
+footer { padding: 36px 0 48px; color: var(--ink-mute); font-size: 14px; }
+footer .container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer img { height: 22px; width: auto; }
+
+/* Newsletter */
+.newsletter {
+  position: relative;
+  border-radius: 14px;
+  padding: 36px 40px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: space-between;
+  align-items: center;
+  color: #FDF6E3;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 140, 60, 0.45), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(220, 60, 80, 0.35), transparent 50%),
+    linear-gradient(135deg, #1a0e08 0%, #2d1410 45%, #4a1d1a 100%);
+  box-shadow: 0 10px 30px rgba(74, 29, 26, 0.25), inset 0 0 60px rgba(0,0,0,0.35);
+  isolation: isolate;
+}
+.newsletter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(255, 180, 100, 0.18), transparent 40%);
+  z-index: -1;
+}
+.newsletter__text { flex: 1; min-width: 260px; }
+.newsletter__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #F2B872;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.newsletter__eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, #F2B872, transparent);
+}
+.newsletter__title {
+  margin: 0 0 12px;
+  display: block;
+  max-width: 380px;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+}
+.newsletter__desc {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(253, 246, 227, 0.82);
+  max-width: 480px;
+}
+.newsletter__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.newsletter__btn {
+  background: linear-gradient(135deg, #FFB347 0%, #FF7E47 100%);
+  color: #1a0e08;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(255, 126, 71, 0.4);
+  transition: transform .15s ease, box-shadow .15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.newsletter__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 126, 71, 0.55);
+}
+.newsletter__url {
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-size: 12px;
+  color: rgba(253, 246, 227, 0.65);
+  letter-spacing: 0.02em;
+}
+.newsletter__qr {
+  flex-shrink: 0;
+  background: #FFF4E0;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.newsletter__qr img {
+  display: block;
+  width: 130px;
+  height: 130px;
+  border-radius: 4px;
+}
+.newsletter__qr span {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4a1d1a;
+}
+@media (max-width: 640px) {
+  .newsletter { padding: 28px 24px; }
+  .newsletter__title { max-width: 280px; }
+}
+
+@media (max-width: 860px) {
+  .hero .container, .case-intro { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .container { padding: 0 16px; }
+  .grid-2, .grid-3, .phase__meta { grid-template-columns: 1fr; }
+  section { padding: 44px 0; }
+  .sec-num { font-size: 40px; }
+  .phase__head, .phase__body { padding-left: 18px; padding-right: 18px; }
+}
+@media print {
+  .toc, .copy { display: none; }
+  .prompt pre { max-height: none; background: #f4f4f4; color: #111; }
+  section { break-inside: avoid-page; }
+}
+</style>
+
+<style>
+/* Shared additions */
+.brand { font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--jj); margin-bottom: 26px; }
+.brand span { color: var(--ink-mute); font-weight: 600; }
+.rule { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-top: 28px; }
+.rule b { font-size: 22px; line-height: 1.2; }
+.rule p { margin: 0; opacity: .88; font-size: 15px; }
+.patient { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--jj-soft); }
+.timeline li { position: relative; padding: 0 0 18px 14px; font-size: 15px; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--jj); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--jj); }
+.timeline li b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--jj-dark); }
+.ph1 .phase__head { background: #7A0D00; }
+.ph2 .phase__head { background: #8E1000; }
+.ph3 .phase__head { background: #A31300; }
+.ph4 .phase__head { background: #B81500; }
+.ph5 .phase__head { background: #C91600; }
+.ph6 .phase__head { background: #D71600; }
+.phb .phase__head { background: var(--navy); }
+.decision { border: 1px dashed var(--border); border-radius: 10px; padding: 12px 16px; font-size: 14px; background: var(--bg-soft); margin-top: 14px; }
+.decision b { color: var(--teal); }
+.tool-card { display: flex; flex-direction: column; }
+.tool-card .kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--teal); }
+.tool-card h3 { margin-top: 4px; }
+.tool-card p { font-size: 15px; color: var(--ink-soft); flex: 1; }
+.tool-card a.btn { align-self: flex-start; text-decoration: none; font-size: 14px; font-weight: 700; border: 1px solid var(--jj); color: var(--jj-dark); padding: 6px 14px; border-radius: 8px; }
+.tool-card a.btn:hover { background: var(--jj-soft); }
+.tool-card .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-card a.btn--main { background: var(--jj); color: #fff; }
+.tool-card a.btn--main:hover { background: var(--jj-dark); }
+.golden { counter-reset: g; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.golden li { counter-increment: g; position: relative; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 14px 56px; font-size: 15px; }
+.golden li::before { content: counter(g); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--jj); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+.hero--solo .container { grid-template-columns: 1fr; }
+.hero--solo .hero__lead { max-width: 760px; }
+.disclosure { font-size: 13px; color: var(--ink-mute); }
+@media (max-width: 860px) { .patient { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .golden { grid-template-columns: 1fr; } .rule { grid-template-columns: 1fr; } }
+</style>
+<style>
+/* Additions for Roche Zaragoza / Barcelona */
+.block-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: -18px 0 28px; }
+.block-tools .chip { background: var(--jj-soft); border-color: transparent; color: var(--jj-dark); font-weight: 600; }
+.video-card { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
+.video-card video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
+.sub { font-size: 17px; margin: 36px 0 14px; color: var(--navy); }
+@media (max-width: 620px) { .video-card { grid-template-columns: 1fr; } .video-card video { max-width: 240px; } }
+</style>
+<style>
+/* Additions for Roche ICO */
+a.tool { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+a.tool:hover { border-color: var(--jj); transform: translateY(-1px); }
+a.tool strong::after { content: " ↗"; color: var(--jj); font-weight: 600; }
+.step { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--border); }
+.step__n { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--jj); color: #fff; border-radius: 6px; padding: 4px 9px; margin-bottom: 10px; }
+.step__n.alt { background: var(--navy); }
+.step h3 { font-size: 23px; margin-bottom: 6px; }
+.step > p { color: var(--ink-soft); max-width: 760px; margin-bottom: 18px; }
+.pico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.pico div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.pico b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--jj-dark); margin-bottom: 4px; }
+.question { background: var(--navy); color: #fff; border-radius: 14px; padding: 24px 28px; font-size: 19px; line-height: 1.4; font-weight: 600; }
+.question small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+.hero__cta { display: inline-block; margin-top: 22px; text-decoration: none; font-weight: 700; font-size: 15px; background: var(--jj); color: #fff; padding: 10px 18px; border-radius: 9px; }
+.hero__cta:hover { background: var(--jj-dark); }
+.monday { background: var(--jj-soft); border-radius: 14px; padding: 22px 26px; margin-top: 24px; font-size: 17px; }
+.monday b { color: var(--jj-dark); }
+@media (max-width: 860px) { .pico { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .pico { grid-template-columns: 1fr; } }
+</style>
+<style>
+/* Additions for Roche Santiago */
+.vpn-steps { counter-reset: v; list-style: none; margin: 0; padding: 0; }
+.vpn-steps li { counter-increment: v; position: relative; padding: 0 0 12px 40px; font-size: 15px; }
+.vpn-steps li::before { content: counter(v); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--jj-soft); color: var(--jj-dark); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.card .kind.warn { color: #A3620A; }
+.callout.warn { border-color: #D08A1E; background: #FFF6E6; }
+.callout ul { margin: 6px 0 0; padding-left: 20px; }
+.callout li { margin-bottom: 4px; }
+</style>
+<style>
+/* Additions for Cartagena / Mallorca / León */
+.hero__cta--ghost { background: #fff; color: var(--jj-dark); border: 1px solid var(--jj); margin-left: 8px; }
+.hero__cta--ghost:hover { background: var(--jj-soft); }
+div.tool em { display: block; margin-bottom: 2px; }
+.video-wide { max-width: 760px; margin-top: 22px; }
+.video-wide video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16/9; display: block; }
+.grid-3 .tool-card p { font-size: 14.5px; }
+@media (max-width: 620px) { .hero__cta--ghost { margin-left: 0; } }
+</style>
+<style>
+/* Additions for Novartis Hematología */
+.hero__logo { height: 30px; margin-bottom: 26px; }
+.tool span a { color: var(--jj-dark); }
+</style>
+</head>
+<body>
+
+<header class="hero hero--solo">
+  <div class="container">
+    <div>
+      <img class="hero__logo" src="assets/novartis.svg" alt="Novartis">
+      <p class="eyebrow">Hematología · Taller práctico</p>
+      <h1>IA para generar <span>evidencia</span>: de la idea a la publicación</h1>
+      <p class="hero__lead">Las herramientas del taller, en el orden real de un trabajo científico: la pregunta, el diseño del estudio, los datos, la redacción y la comunicación. Y al final, un agente que lo hace todo de una vez. Con cada prompt listo para copiar, lo que respondió cada herramienta a la pregunta de la sala, el Excel de pacientes ficticios, dónde desactivar el entrenamiento con tus datos y las reglas de oro para llevar.</p>
+      <div class="meta">
+        <span class="chip">Viernes, 18 de diciembre de 2026</span>
+        <span class="chip">Novartis · Hematología</span>
+        <span class="chip">Javier Fuentes · N Company</span>
+      </div>
+      <a class="hero__cta" href="https://jfuentesibanez.github.io/novartis-hemato-2026/" target="_blank" rel="noopener">Ver la presentación ↗</a>
+      <a class="hero__cta hero__cta--ghost" href="assets/presentacion-novartis-hemato-2026-12-18.pdf" download>Descargar la presentación (PDF · 52 páginas)</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <div class="container">
+    <a href="#pregunta"><b>1</b>La pregunta</a>
+    <a href="#diseno"><b>2</b>El diseño</a>
+    <a href="#datos"><b>3</b>Los datos</a>
+    <a href="#redaccion"><b>4</b>La redacción</a>
+    <a href="#comunicacion"><b>5</b>La comunicación</a>
+    <a href="#agente"><b>6</b>Skills y agente</a>
+    <a href="#privacidad"><b>7</b>Privacidad</a>
+    <a href="#vpn"><b>8</b>VPN</a>
+    <a href="#reglas"><b>9</b>Reglas de oro</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 · La pregunta: de la idea a PICO -->
+<section id="pregunta">
+<div class="container">
+<div class="sec-head"><span class="sec-num">1</span><h2>La pregunta: de la idea a PICO</h2></div>
+<p class="sec-intro">Empieza por la pregunta, con la literatura delante. Recoge, contrasta y comprueba: ninguna herramienta lo hace todo bien.</p>
+<div class="question"><small>La pregunta que trabajamos en la sala</small>¿Qué porcentaje de pacientes con leucemia mieloide crónica se mantiene libre de tratamiento cinco años después de retirar su inhibidor de tirosina cinasa, según el ITC que tomaban?</div>
+<div class="pico"><div><b>P · Población</b>Adultos con LMC en fase crónica y respuesta molecular profunda mantenida que suspenden su ITC.</div>
+<div><b>I · Factores</b>El ITC que se retira, la línea de tratamiento y la duración de la respuesta profunda.</div>
+<div><b>C · Comparador</b>Los distintos ITC entre sí.</div>
+<div><b>O · Resultado</b>Remisión libre de tratamiento (RLT o TFR) a 5 años.</div></div>
+<p class="note" style="margin-top:14px">La presentación proponía otra pregunta de ejemplo (cuántos pacientes cambian de ITC por intolerancia), que es la que sigue el Excel de pacientes ficticios de la parte 3. En cada prompt hay un hueco entre corchetes: ahí va tu tema.</p>
+<h4>Lo que respondió cada herramienta a esa pregunta</h4>
+<div class="dl"><a href="assets/informes/tfr-openevidence.docx" download><span class="ico">DOCX</span><span><b>Respuesta de OpenEvidence</b><small>Tabla por estudio y seis referencias</small></span></a>
+<a href="assets/informes/tfr-elicit.pdf" target="_blank" rel="noopener"><span class="ico">PDF</span><span><b>Informe de Elicit</b><small>13 páginas · diez estudios</small></span></a>
+<a href="assets/informes/tfr-google-modo-ia.pdf" target="_blank" rel="noopener"><span class="ico">PDF</span><span><b>Respuesta de Google · modo IA</b><small>2 páginas</small></span></a></div>
+<p class="note" style="margin-top:12px">La cuarta respuesta era de <a href="https://consensus.app" target="_blank" rel="noopener">Consensus</a>, que no permite redistribuir sus PDF: genera la tuya con la misma pregunta.</p>
+<div class="callout"><p><b>Fíjate:</b> la misma pregunta, y las cifras van del 40 % al 80 %. No se contradicen: cambian la población, el criterio de recaída y el seguimiento. Por eso cada cifra va a su artículo original.</p></div>
+<div class="step">
+<span class="step__n">Búsqueda general</span>
+<h3>Lanza tu idea, con las mismas palabras, a dos buscadores</h3>
+<p>El primer mapa del tema. Todavía no es una fuente para citar.</p>
+<div class="tools"><a class="tool" href="https://www.perplexity.ai" target="_blank" rel="noopener"><em>Buscador con IA</em><strong>Perplexity</strong><span>Síntesis rápida y estructurada con citas numeradas. Revisa cada una antes de darla por buena.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Buscador con IA</em><strong>ChatGPT · búsqueda</strong><span>ChatGPT con la búsqueda web activada: responde y enlaza las fuentes que ha consultado.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Corporativo</em><strong>Copilot</strong><span>El asistente de Microsoft 365, dentro del entorno de tu organización.</span></a>
+<a class="tool" href="https://www.google.com/aimode" target="_blank" rel="noopener"><em>Buscador con IA</em><strong>Google · modo IA</strong><span>La búsqueda de Google respondida por Gemini, con enlaces a las páginas de origen.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Qué se sabe y qué falta</span><button class="copy" type="button">Copiar</button></div>
+<pre>Quiero investigar esto: [tu idea, en una frase]. ¿Qué se sabe ya, qué estudios en práctica clínica real existen y qué queda sin responder? Distingue ensayos clínicos de estudios observacionales. Cita las fuentes.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> ¿dicen lo mismo los dos? Apunta dónde no coinciden. Sirven para el mapa, no para citar.</p></div>
+</div>
+<div class="step">
+<span class="step__n">De la idea a PICO</span>
+<h3>Convierte la idea en una pregunta que se pueda contestar</h3>
+<p>Una idea vaga no se puede investigar. Una pregunta concreta, sí.</p>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>El asistente de OpenAI. Lanza el mismo prompt en dos modelos y compara.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Corporativo</em><strong>Copilot</strong><span>El asistente de Microsoft 365, dentro del entorno de tu organización.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>De la idea a la pregunta PICO</span><button class="copy" type="button">Copiar</button></div>
+<pre>Esta es mi idea de investigación: [tu idea]. Hazme las preguntas que necesites, una a una, para convertirla en una pregunta con formato PICO. Al final dame: la pregunta en una frase, los cuatro elementos PICO, las palabras clave en inglés con sus términos MeSH y tres motivos por los que un revisor diría que no es relevante.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> si el resultado no se puede medir, la pregunta no está terminada.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Evidencia</span>
+<h3>La misma pregunta, a herramientas que solo responden con artículos</h3>
+<p>Vuelve al artículo original: ¿de dónde sale cada cifra? ¿Qué queda sin responder?</p>
+<div class="tools"><a class="tool" href="https://www.openevidence.com" target="_blank" rel="noopener"><em>IA médica</em><strong>OpenEvidence</strong><span>Respuesta clínica apoyada en ensayos y revistas de referencia. Gratuita para profesionales sanitarios.</span></a>
+<a class="tool" href="https://consensus.app" target="_blank" rel="noopener"><em>Buscador de artículos</em><strong>Consensus</strong><span>Busca solo en literatura revisada por pares e indica cuántos estudios apoyan cada respuesta.</span></a>
+<a class="tool" href="https://elicit.com" target="_blank" rel="noopener"><em>Revisión de literatura</em><strong>Elicit</strong><span>Informe tipo <i>paper</i> con tabla de estudios. Déjalo trabajando en modo profundo y recógelo después.</span></a>
+<a class="tool" href="https://claude.com/connectors/pubmed" target="_blank" rel="noopener"><em>Conector</em><strong>Claude + conector PubMed</strong><span>Claude busca y lee directamente en PubMed, con PMID y DOI.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Evidencia graduada</span><button class="copy" type="button">Copiar</button></div>
+<pre>[Pega tu pregunta PICO] Gradúa la fuerza de la evidencia de cada afirmación, distingue ensayo aleatorizado, estudio observacional y opinión de expertos, y enlaza cada cifra a su artículo.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> las herramientas de evidencia matizan. ¿Cuál es más prudente? Deja Elicit trabajando: su tabla de evidencia la usaremos en el borrador.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Red de citas</span>
+<h3>Parte de un artículo clave y sigue la red de citas</h3>
+<div class="tools"><a class="tool" href="https://www.litmaps.com" target="_blank" rel="noopener"><em>Mapa de literatura</em><strong>Litmaps</strong><span>Dibuja la red de trabajos relacionados con un artículo: a la derecha, lo más reciente; arriba, lo más citado.</span></a>
+<a class="tool" href="https://www.researchrabbit.ai" target="_blank" rel="noopener"><em>Mapa de literatura</em><strong>ResearchRabbit</strong><span>Parte de uno o varios artículos y sugiere trabajos relacionados, anteriores y posteriores.</span></a>
+<a class="tool" href="https://scite.ai" target="_blank" rel="noopener"><em>Verificación de citas</em><strong>Scite</strong><span>Muestra si los trabajos posteriores apoyan, contradicen o solo mencionan cada artículo.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Referencia</span>El artículo de partida</span><button class="copy" type="button">Copiar</button></div>
+<pre>Hochhaus A, et al. European LeukemiaNet 2020 recommendations for treating chronic myeloid leukemia. Leukemia. 2020;34:966-984. DOI: 10.1038/s41375-020-0776-2</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> usa el DOI de tu propio artículo. En Scite, mira cómo lo citan: lo apoyan, lo contrastan o solo lo mencionan.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 2 · El diseño del estudio -->
+<section id="diseno" class="alt">
+<div class="container">
+<div class="sec-head"><span class="sec-num">2</span><h2>El diseño del estudio</h2></div>
+<p class="sec-intro">Qué estudio hacer. Y su protocolo: diseño, variables y análisis, con el código a la vista.</p>
+<div class="step" style="margin-top:0;padding-top:0;border-top:0">
+<span class="step__n">Diseño del estudio</span>
+<h3>Pide tres diseños. Elige tú</h3>
+<p>La IA propone. El diseño lo decides tú.</p>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo que razona</em><strong>ChatGPT · razonamiento máximo</strong><span>Elige el modelo de razonamiento más alto para las preguntas de diseño: tarda más y lo piensa mejor.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo que razona</em><strong>Claude · razonamiento extendido</strong><span>Activa el razonamiento extendido: Claude piensa paso a paso antes de responder.</span></a>
+<a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><em>Modelo</em><strong>Gemini</strong><span>El asistente de Google. Un tercer modelo para contrastar.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Tres diseños observacionales</span><button class="copy" type="button">Copiar</button></div>
+<pre>Eres metodólogo de investigación clínica. Mi pregunta es: [tu pregunta PICO]. Proponme tres diseños de estudio observacional para responderla. De cada uno: fuente de datos, criterios de inclusión y exclusión, variable principal, sesgos esperables y cómo controlarlos, y viabilidad en hospitales españoles. Recomienda uno y dime qué pierdo al elegirlo.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> ¿nombra el sesgo de selección y los factores de confusión? Si no, pregúntaselo.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Tamaño muestral</span>
+<h3>El tamaño muestral, con los supuestos a la vista</h3>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>El asistente de OpenAI. Lanza el mismo prompt en dos modelos y compara.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener"><em>En tu ordenador</em><strong>R</strong><span>El código se ejecuta en tu equipo, sobre el dato real, sin subirlo a ningún sitio.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Tamaño muestral con código en R</span><button class="copy" type="button">Copiar</button></div>
+<pre>Para el diseño elegido, calcula el tamaño muestral. Dime qué supuestos usas, de qué artículo sale cada uno y cómo cambia el resultado si el supuesto principal varía un 20 %. Dame el código en R para repetir el cálculo.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> un cálculo sin supuestos citados no pasa un comité.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Protocolo</span>
+<h3>Del diseño al esqueleto del protocolo</h3>
+<div class="tools"><a class="tool" href="https://claude.com/claude-for-microsoft-365" target="_blank" rel="noopener"><em>Dentro de Word</em><strong>Claude en Word</strong><span>Complemento de Microsoft 365: Claude en un panel lateral, escribiendo y revisando sobre tu documento.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Dentro de Word</em><strong>ChatGPT en Word</strong><span>ChatGPT trabajando sobre el propio documento de Word.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de Word</em><strong>Copilot en Word</strong><span>El asistente integrado de Microsoft 365, si tu organización lo tiene contratado.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Esqueleto de protocolo STROBE</span><button class="copy" type="button">Copiar</button></div>
+<pre>Redacta el esqueleto de un protocolo de estudio observacional siguiendo la guía STROBE: título, justificación, objetivos, diseño, población, variables con su definición, plan de análisis estadístico, aspectos éticos y cronograma. Usa solo la literatura que te adjunto. Deja entre corchetes lo que deben decidir los investigadores.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> es un esqueleto. El objetivo y la variable principal los decides tú.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Recogida de datos</span>
+<h3>Las variables, antes que los datos</h3>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>Claude · artefactos</strong><span>Claude programa una pequeña aplicación web que descargas como un único fichero HTML.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>ChatGPT · Canvas</strong><span>El equivalente en ChatGPT: escribe y ejecuta el código en un panel junto a la conversación.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de Excel</em><strong>Copilot en Excel</strong><span>El asistente integrado de Microsoft 365, si tu organización lo tiene contratado.</span></a>
+<a class="tool" href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener"><em>En tu ordenador</em><strong>R</strong><span>El código se ejecuta en tu equipo, sobre el dato real, sin subirlo a ningún sitio.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Cuaderno de recogida de datos</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con las variables del protocolo, diseña el cuaderno de recogida de datos: nombre de cada variable, tipo, unidades, valores permitidos y cuáles son obligatorias. Sin ningún dato que identifique al paciente. Entrégalo de tres formas: 1) una plantilla de Excel con listas desplegables; 2) un formulario interactivo que funcione sin conexión, avise si un valor no es válido y exporte a CSV; 3) un script en R que lea ese fichero y liste los valores que faltan o están fuera de rango.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> mete un valor imposible en el formulario. ¿Te avisa? Lo que no definas ahora, no podrás analizarlo después.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 3 · Los datos: de la tabla a la figura -->
+<section id="datos">
+<div class="container">
+<div class="sec-head"><span class="sec-num">3</span><h2>Los datos: de la tabla a la figura</h2></div>
+<p class="sec-intro">Análisis, estadística y figuras, con un Excel de 200 pacientes ficticios con leucemia mieloide crónica.</p>
+<div class="step" style="margin-top:0;padding-top:0;border-top:0">
+<span class="step__n">Datos de pacientes</span>
+<h3>El dato no sale del hospital. Sale solo la estructura</h3>
+<p>Datos ficticios. Ningún paciente real.</p>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>Claude · artefactos</strong><span>Claude programa una pequeña aplicación web que descargas como un único fichero HTML.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>ChatGPT · Canvas</strong><span>El equivalente en ChatGPT: escribe y ejecuta el código en un panel junto a la conversación.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Anonimizador sin conexión</span><button class="copy" type="button">Copiar</button></div>
+<pre>Te paso solo las cabeceras de mi Excel: NHC, nombre, fecha_nacimiento, sexo, fecha_diagnostico, riesgo_ELTS, n_comorbilidades, ITC_primera_linea, fecha_inicio_ITC, cambio_ITC, motivo_cambio, fecha_cambio, ITC_segunda_linea, segundo_cambio, motivo_segundo_cambio, fecha_segundo_cambio, BCR_ABL_12m_IS, fecha_ultima_visita, estado. Prográmame un único fichero HTML que funcione sin conexión, lea el Excel en el navegador, sustituya los identificadores por códigos, convierta las fechas en días desde el diagnóstico y genere aparte una clave de reversión.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> la IA solo ha visto las cabeceras. El Excel real lo abre el investigador, en su ordenador, sin conexión.</p></div>
+<h4>El resultado en la sala</h4>
+<div class="dl"><a href="assets/anonimizador-datos-clinicos.html" target="_blank" rel="noopener"><span class="ico">HTML</span><span><b>Anonimizador de datos clínicos</b><small>El fichero que programó la IA · funciona sin conexión</small></span></a></div>
+<h4>Para practicar</h4>
+<div class="dl"><a href="assets/pacientes-ficticios-lmc.xlsx" download><span class="ico">XLSX</span><span><b>Excel de ejemplo</b><small>200 pacientes ficticios con LMC · ningún paciente real</small></span></a></div>
+</div>
+<div class="step">
+<span class="step__n">Estadística descriptiva</span>
+<h3>Sube la tabla. Pide la descriptiva, paso a paso</h3>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Análisis</em><strong>ChatGPT · análisis de datos</strong><span>Sube el Excel: ChatGPT escribe y ejecuta el código, y te enseña tablas y gráficos.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://julius.ai" target="_blank" rel="noopener"><em>Análisis</em><strong>Julius</strong><span>Analista de datos con IA: subes la tabla, preguntas en lenguaje natural y te enseña el código que ejecuta.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Tabla 1 y valores imposibles</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con este Excel de pacientes ficticios, describe la cohorte en una tabla 1: edad, sexo, riesgo ELTS, comorbilidades y seguimiento. Después dime qué filas tienen valores imposibles o incoherentes. No las corrijas. Explica cada cálculo para que lo entienda un clínico.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> hay seis valores imposibles escondidos. ¿Los encuentra todos?</p></div>
+</div>
+<div class="step">
+<span class="step__n">Análisis y figuras</span>
+<h3>Pide el código, no el resultado</h3>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>El asistente de OpenAI. Lanza el mismo prompt en dos modelos y compara.</span></a>
+<a class="tool" href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener"><em>En tu ordenador</em><strong>R / Python</strong><span>El código se ejecuta en tu equipo, sobre el dato real, sin subirlo a ningún sitio.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Kaplan-Meier y Cox en R</span><button class="copy" type="button">Copiar</button></div>
+<pre>Escribe el código en R para: la proporción de pacientes que cambian de ITC por intolerancia a 24 meses, con IC 95 %; cuántos de ellos necesitan un segundo cambio; una curva de Kaplan-Meier del tiempo hasta el primer cambio; y una regresión de Cox con edad, sexo, riesgo ELTS y comorbilidades. Comenta cada línea para que lo entienda un clínico. Después ejecútalo y dame la figura con formato de revista.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> mismo código, mismo dato, mismo resultado. Eso se puede declarar en el artículo.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Segunda opinión</span>
+<h3>Pasa el análisis de un modelo a otro. Busca dónde discrepan</h3>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>El asistente de OpenAI. Lanza el mismo prompt en dos modelos y compara.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><em>Modelo</em><strong>Gemini</strong><span>El asistente de Google. Un tercer modelo para contrastar.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Revisión del plan de análisis</span><button class="copy" type="button">Copiar</button></div>
+<pre>Este es el plan de análisis y el código de otro estadístico para este estudio: [pega el plan y el código]. ¿Qué supuestos no ha comprobado? ¿Qué sesgo no ha controlado? ¿Qué análisis de sensibilidad pedirías como revisor?</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> donde dos modelos discrepan, está tu trabajo.</p></div>
+</div>
+<div class="rule"><b>El dato no sale del hospital.</b><p>Hoy, solo literatura publicada y datos ficticios. Con datos reales, solo en las herramientas que Novartis o tu centro hayan aprobado.</p></div>
+</div>
+</section>
+
+<!-- 4 · La redacción: el borrador y quién lo firma -->
+<section id="redaccion" class="alt">
+<div class="container">
+<div class="sec-head"><span class="sec-num">4</span><h2>La redacción: el borrador y quién lo firma</h2></div>
+<p class="sec-intro">De los resultados al borrador, con las normas de la revista y la declaración de uso de IA.</p>
+<h4>¿Qué aceptan las revistas?</h4>
+<div class="tools"><div class="tool"><em>Sí</em><strong>IA como apoyo</strong><span>Para redactar, revisar la bibliografía y analizar. Declarando qué herramienta se usó y para qué.</span></div>
+<div class="tool"><em>No</em><strong>La IA como autora</strong><span>Un modelo no puede firmar ni responder del trabajo.</span></div>
+<div class="tool"><em>Siempre</em><strong>La responsabilidad es de los autores</strong><span>Fuente: <a href="https://www.icmje.org/recommendations/" target="_blank" rel="noopener">Recomendaciones ICMJE</a>.</span></div></div>
+<div class="step">
+<span class="step__n">Normas para autores</span>
+<h3>Empieza por las normas de la revista</h3>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>El asistente de OpenAI. Lanza el mismo prompt en dos modelos y compara.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Corporativo</em><strong>Copilot</strong><span>El asistente de Microsoft 365, dentro del entorno de tu organización.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Lista de comprobación de la revista</span><button class="copy" type="button">Copiar</button></div>
+<pre>Estas son las normas para autores de [revista o congreso]: [pega el texto o el enlace]. Resúmelas en una lista de comprobación: tipo de artículo, extensión, estructura, formato de las referencias, número de tablas y figuras, y qué exige sobre el uso de IA.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> si la revista pide declarar la IA, copia su frase exacta.</p></div>
+</div>
+<div class="step">
+<span class="step__n">El borrador</span>
+<h3>Redacta donde escribes: la IA dentro de Word</h3>
+<div class="tools"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Dentro de Word</em><strong>ChatGPT en Word</strong><span>ChatGPT trabajando sobre el propio documento de Word.</span></a>
+<a class="tool" href="https://claude.com/claude-for-microsoft-365" target="_blank" rel="noopener"><em>Dentro de Word</em><strong>Claude en Word</strong><span>Complemento de Microsoft 365: Claude en un panel lateral, escribiendo y revisando sobre tu documento.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de Word</em><strong>Copilot en Word</strong><span>El asistente integrado de Microsoft 365, si tu organización lo tiene contratado.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Borrador IMRyD</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con el protocolo, la tabla de evidencia y los resultados adjuntos, redacta el borrador de un original con estructura IMRyD siguiendo la lista de comprobación anterior: resumen estructurado, introducción, métodos, resultados, discusión con limitaciones, referencias con DOI y declaración de uso de IA. No añadas ninguna cifra que no esté en los adjuntos. Deja entre corchetes lo que solo pueden rellenar los autores.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> escribe sobre el documento para que lo coedites. Es un borrador, no un artículo.</p></div>
+<h4>El resultado en la sala</h4>
+<div class="dl"><a href="assets/borrador-revision-tfr.docx" download><span class="ico">DOCX</span><span><b>Borrador de revisión sobre la TFR a cinco años</b><small>Generado con ChatGPT a partir de los cuatro informes · sin verificar</small></span></a></div>
+<div class="callout warn"><p><b>Es un borrador sin verificar.</b> Ninguna cifra se ha comprobado todavía en su artículo original y los huecos entre corchetes siguen vacíos. Sirve para ver hasta dónde llega la IA, no para citarlo.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Abstract e inglés</span>
+<h3>El abstract del congreso, en inglés científico</h3>
+<div class="tools"><a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Modelo</em><strong>Claude</strong><span>El asistente de Anthropic: razona, escribe el código y explica cada supuesto.</span></a>
+<a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><em>Modelo</em><strong>ChatGPT</strong><span>El asistente de OpenAI. Lanza el mismo prompt en dos modelos y compara.</span></a>
+<a class="tool" href="https://paperpal.com" target="_blank" rel="noopener"><em>Inglés científico</em><strong>Paperpal</strong><span>Revisión de estilo académico en inglés, con cada cambio a la vista para aceptarlo o no.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Abstract de 250 palabras</span><button class="copy" type="button">Copiar</button></div>
+<pre>Convierte el borrador en un abstract para [congreso], de 250 palabras como máximo, con los apartados Background, Methods, Results y Conclusions. Inglés científico, sin adjetivos que exageren el dato. Después enséñame cada cambio de estilo que has hecho y por qué.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> «significant» solo si hay un valor de p detrás.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Verificación</span>
+<h3>Cada cita existe y dice lo que afirmas</h3>
+<p>Comprueba el DOI, el dato y la página. La comprobación final es tuya.</p>
+<div class="tools"><a class="tool" href="https://claude.com/connectors/pubmed" target="_blank" rel="noopener"><em>Conector</em><strong>Claude + conector PubMed</strong><span>Claude busca y lee directamente en PubMed, con PMID y DOI.</span></a>
+<a class="tool" href="https://scite.ai" target="_blank" rel="noopener"><em>Verificación de citas</em><strong>Scite</strong><span>Muestra si los trabajos posteriores apoyan, contradicen o solo mencionan cada artículo.</span></a>
+<a class="tool" href="https://www.zotero.org" target="_blank" rel="noopener"><em>Gestor de referencias</em><strong>Zotero</strong><span>Tu biblioteca: guarda los PDF originales y sus metadatos, y cita desde Word. Gratuito y de código abierto.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Verificar referencia por referencia</span><button class="copy" type="button">Copiar</button></div>
+<pre>Revisa este borrador referencia por referencia. Para cada una: comprueba que el DOI existe, que la cifra citada aparece en el artículo y en qué página, y dame una tabla con: afirmación, referencia, ¿lo dice?, página. Marca en rojo lo que no puedas comprobar.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> el cuello de botella ya no es producir. Es comprobar. Este paso es tuyo.</p></div>
+</div>
+<div class="rule"><b>El modelo no firma el artículo. Tú sí.</b><p>Declara qué herramienta usaste y para qué. La responsabilidad del contenido es de los autores.</p></div>
+</div>
+</section>
+
+<!-- 5 · La comunicación: del artículo al póster -->
+<section id="comunicacion">
+<div class="container">
+<div class="sec-head"><span class="sec-num">5</span><h2>La comunicación: del artículo al póster</h2></div>
+<p class="sec-intro">Póster, figuras y comunicación oral, sin que cambie una sola cifra por el camino.</p>
+<div class="step" style="margin-top:0;padding-top:0;border-top:0">
+<span class="step__n">Póster</span>
+<h3>Del abstract al póster del congreso</h3>
+<div class="tools"><a class="tool" href="https://chatgpt.com/images" target="_blank" rel="noopener"><em>Generación de imagen</em><strong>ChatGPT · imágenes</strong><span>El modelo de imagen de ChatGPT: carteles, pósteres e infografías a partir de un documento.</span></a>
+<a class="tool" href="https://www.canva.com" target="_blank" rel="noopener"><em>Diseño</em><strong>Canva</strong><span>Para ajustar el póster a mano: tamaño, tipografías y la plantilla del congreso.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Póster científico A0</span><button class="copy" type="button">Copiar</button></div>
+<pre>Con el abstract y los resultados del borrador, genera un póster científico vertical (A0) para un congreso de hematología: título, autores, introducción, métodos, resultados en una figura y una tabla, conclusiones y referencias. Diseño limpio, fondo blanco, tipografía legible a dos metros. Usa solo las cifras del borrador, sin redondear ni añadir ninguna. Sin logotipos ni marcas comerciales.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> compara cada cifra del póster con el borrador: una imagen puede inventarse un número sin avisar.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Figuras</span>
+<h3>Convierte un párrafo en un diagrama</h3>
+<div class="tools"><a class="tool" href="https://www.napkin.ai" target="_blank" rel="noopener"><em>Infografía</em><strong>Napkin</strong><span>Pega un párrafo y propone esquemas y diagramas que lo explican.</span></a>
+<a class="tool" href="https://www.biorender.com" target="_blank" rel="noopener"><em>Figuras científicas</em><strong>BioRender</strong><span>Biblioteca de iconos y plantillas para figuras de biología y medicina con calidad de revista.</span></a>
+<a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><em>Mini-aplicaciones</em><strong>Claude · artefactos</strong><span>Claude programa una pequeña aplicación web que descargas como un único fichero HTML.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Diagrama de flujo de pacientes</span><button class="copy" type="button">Copiar</button></div>
+<pre>[Pega el párrafo de métodos] Conviértelo en un diagrama de flujo de pacientes: evaluados, excluidos con su motivo, incluidos y analizados. Una caja por paso, con su n.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> suma las cajas. Si no cuadran con tu tabla, la figura está mal.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Presentación</span>
+<h3>Del póster a la comunicación oral</h3>
+<div class="tools"><a class="tool" href="https://gamma.app" target="_blank" rel="noopener"><em>Presentaciones</em><strong>Gamma</strong><span>Convierte un texto o un PDF en una presentación con estructura y diseño. Exporta a PowerPoint.</span></a>
+<a class="tool" href="https://claude.com/claude-for-microsoft-365" target="_blank" rel="noopener"><em>Dentro de PowerPoint</em><strong>Claude · PowerPoint</strong><span>Crea y edita diapositivas y gráficos nativos respetando tu plantilla.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Dentro de PowerPoint</em><strong>Copilot en PowerPoint</strong><span>El asistente integrado de Microsoft 365.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Seis diapositivas, ocho minutos</span><button class="copy" type="button">Copiar</button></div>
+<pre>Convierte este póster en una presentación de 6 diapositivas para una comunicación oral de 8 minutos: una idea por diapositiva, una figura en cada una, mensajes que no exageren el dato y notas del orador. Añade al final una diapositiva con las limitaciones del estudio. Exporta a PowerPoint.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> ¿promete más de lo que dice el dato? ¿Están las limitaciones? Lo que no diría el póster, no lo digas tú.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 6 · Skills y agente: el mismo trabajo, de otra forma -->
+<section id="agente" class="alt">
+<div class="container">
+<div class="sec-head"><span class="sec-num">6</span><h2>Skills y agente: el mismo trabajo, de otra forma</h2></div>
+<p class="sec-intro">Lo que explicas una vez se guarda como skill. Y un agente encadena todos los pasos en una sola instrucción.</p>
+<div class="step" style="margin-top:0;padding-top:0;border-top:0">
+<span class="step__n">Skills</span>
+<h3>Lo que explicas una vez, no lo repitas</h3>
+<p>Una skill es un prompt largo que no quieres repetir.</p>
+<div class="tools"><a class="tool" href="https://claude.com/skills" target="_blank" rel="noopener"><em>Instrucciones reutilizables</em><strong>Claude · Skills</strong><span>Instrucciones y recursos que Claude carga cuando la tarea lo pide.</span></a>
+<a class="tool" href="https://chatgpt.com/gpts" target="_blank" rel="noopener"><em>Instrucciones reutilizables</em><strong>ChatGPT · GPTs</strong><span>Un ChatGPT a medida con tus instrucciones y documentos.</span></a>
+<a class="tool" href="https://m365.cloud.microsoft" target="_blank" rel="noopener"><em>Agente corporativo</em><strong>Copilot · agentes</strong><span>Un agente con instrucciones fijas sobre los documentos de tu organización.</span></a></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>Crear una skill de lectura crítica</span><button class="copy" type="button">Copiar</button></div>
+<pre>Quiero crear una skill. Te voy a explicar cómo leo yo un estudio observacional de hematología: qué miro primero, qué me hace desconfiar y cómo lo resumo para mi equipo. Hazme las preguntas que necesites, una a una. Al final, redáctalo como instrucciones reutilizables y guárdalo como skill.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> el agente que viene ahora la puede usar.</p></div>
+</div>
+<div class="step">
+<span class="step__n">Agente</span>
+<h3>Una carpeta y una instrucción. El agente hace el resto</h3>
+<p>Todo lo anterior, paso a paso, lleva una mañana. Un agente lo encadena en una sola instrucción.</p>
+<div class="grid grid-3"><div class="card tool-card"><span class="kind">Agente en tu ordenador</span><h3>Claude Cowork</h3><p>El agente de Claude en la aplicación de escritorio: le das acceso a una carpeta y le encargas la tarea completa. Usa tus skills y conectores, y pide permiso antes de borrar o enviar nada.</p><div class="btns"><a class="btn btn--main" href="https://claude.com/product/cowork" target="_blank" rel="noopener">Ir a Claude Cowork ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Agente</span><h3>ChatGPT · agente</h3><p>El modo agente de ChatGPT: planifica, navega, lee tus archivos y entrega documentos terminados, enseñándote cada paso para que lo revises.</p><div class="btns"><a class="btn btn--main" href="https://chatgpt.com" target="_blank" rel="noopener">Ir a chatgpt.com ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Agente corporativo</span><h3>Copilot Cowork</h3><p>El agente de Microsoft 365 Copilot: trabaja sobre tu correo, tu OneDrive y tus documentos de Office dentro del entorno de tu organización.</p><div class="btns"><a class="btn btn--main" href="https://m365.cloud.microsoft" target="_blank" rel="noopener">Ir a Microsoft 365 ↗</a></div></div></div>
+<div class="prompt">
+<div class="prompt__bar"><span><span class="tag">Prompt</span>De la pregunta al borrador, en una instrucción</span><button class="copy" type="button">Copiar</button></div>
+<pre>En la carpeta «Taller Hematología» están mis PDF, el Excel de pacientes ficticios y mi skill de lectura de estudios. Responde a esta pregunta de investigación: [tu pregunta PICO]. 1) Busca evidencia en PubMed y ClinicalTrials.gov. 2) Lee los PDF de la carpeta. 3) Construye la tabla de evidencia con página. 4) Redacta en Word el esqueleto del protocolo. 5) Analiza el Excel y guarda el código. 6) Redacta el borrador del abstract. 7) Verifica cada referencia y dame la lista de lo que no has podido comprobar. Pregúntame antes de enviar o publicar nada.</pre>
+</div>
+<div class="callout"><p><b>Fíjate:</b> déjalo trabajar mientras sigues con otra cosa. Al volver: ¿qué ha construido? ¿Qué comprobarías antes de firmarlo?</p></div>
+</div>
+<div class="step">
+<span class="step__n alt">Uso del ordenador</span>
+<h3>Cuando no hay conector, la IA maneja el navegador</h3>
+<p>La IA toma el ratón: abre páginas, hace clic, rellena y copia. Hoy lo hacen ChatGPT y Claude.</p>
+<div class="grid grid-3"><div class="card tool-card"><span class="kind">Uso del ordenador · OpenAI</span><h3>ChatGPT · modo agente</h3><p>ChatGPT abre su propio navegador virtual: busca, entra en las páginas, hace clic, rellena formularios y te devuelve el resultado. Te cede el control cuando hay que iniciar sesión o confirmar algo.</p><div class="btns"><a class="btn btn--main" href="https://chatgpt.com" target="_blank" rel="noopener">Ir a chatgpt.com ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Uso del ordenador · Anthropic</span><h3>Claude en Chrome</h3><p>Una extensión de Chrome: Claude trabaja en tu propio navegador, en un panel lateral, sobre las páginas que tú tienes abiertas. Pide permiso para cada sitio web y antes de enviar, comprar o publicar.</p><div class="btns"><a class="btn btn--main" href="https://claude.com/chrome" target="_blank" rel="noopener">Ir a Claude en Chrome ↗</a></div></div>
+<div class="card tool-card"><span class="kind">Uso del ordenador · Anthropic</span><h3>Claude Cowork · uso del ordenador</h3><p>En la aplicación de escritorio, Claude puede manejar también el ratón y el teclado para usar programas que no tienen conector. Es más lento que un conector: úsalo cuando no haya otra vía.</p><div class="btns"><a class="btn btn--main" href="https://claude.com/product/cowork" target="_blank" rel="noopener">Ir a Claude Cowork ↗</a></div></div></div>
+<div class="callout warn"><p><b>Antes de dejarle el ratón:</b></p><ul><li><b>Mira lo que hace</b> las primeras veces. Va página a página, como tú, y también se equivoca.</li><li><b>Que lea y prepare, sí. Que envíe, pague o firme en tu nombre, no.</b> Escríbelo en el prompt: «no envíes nada».</li><li><b>No le des tus contraseñas.</b> Si hay que iniciar sesión, hazlo tú. Y cierra antes las sesiones que no necesita.</li><li><b>Una página web puede intentar darle órdenes</b> con texto escondido. Úsalo en sitios de confianza y desconfía si hace algo que no le pediste.</li></ul></div>
+</div>
+<div class="rule"><b>El agente lo prepara. Tú lo compruebas.</b><p>¿Lo firmarías? Tú pones el qué. El cómo ya no es el problema.</p></div>
+</div>
+</section>
+
+<!-- 7 · Privacidad: ¿se quedan con lo que escribo? -->
+<section id="privacidad">
+<div class="container">
+<div class="sec-head"><span class="sec-num">7</span><h2>Privacidad: ¿se quedan con lo que escribo?</h2></div>
+<p class="sec-intro">Depende de la cuenta. Antes de empezar, desactiva el entrenamiento con tus conversaciones.</p>
+<div class="grid grid-3">
+<div class="card"><span class="badge warn">Cuenta gratuita</span><h3 style="margin-top:10px">Puede entrenar con lo que escribes</h3><p>Se desactiva en los ajustes. Hazlo antes de empezar.</p></div>
+<div class="card"><span class="badge">Cuenta corporativa</span><h3 style="margin-top:10px">No entrena con tus datos</h3><p>Es la que aprueba tu organización.</p></div>
+<div class="card"><span class="badge">En el taller</span><h3 style="margin-top:10px">Solo literatura publicada y datos ficticios</h3><p>Ningún dato de pacientes ni información confidencial.</p></div>
+</div>
+<h4>Dónde se desactiva</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Herramienta</th><th>Ruta en los ajustes</th></tr></thead>
+<tbody>
+<tr><td><b>ChatGPT</b></td><td>Configuración → Controles de datos → «Mejorar el modelo para todos».</td></tr>
+<tr><td><b>Claude</b></td><td>Configuración → Privacidad → «Ayudar a mejorar Claude».</td></tr>
+<tr><td><b>Gemini</b></td><td>Actividad → Desactivar.</td></tr>
+<tr><td><b>Perplexity</b></td><td>Cuenta → Preferencias → «Retención de datos de IA».</td></tr>
+<tr><td><b>Copilot</b></td><td>Perfil → Privacidad → Entrenamiento. Si no aparece, tu cuenta ya está excluida.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- 8 · VPN -->
+<section id="vpn" class="alt">
+  <div class="container">
+    <div class="sec-head"><span class="sec-num">8</span><h2>VPN: cuando una función aún no ha llegado a España</h2></div>
+    <p class="sec-intro">Muchas novedades de IA se estrenan primero en Estados Unidos y llegan a Europa semanas o meses después. Una VPN hace que tu conexión salga a internet desde otro país, de modo que puedes probar esa función mientras tanto. Es para probar herramientas, no para trabajar con datos de pacientes ni información confidencial.</p>
+
+    <div class="grid grid-2">
+      <div class="card tool-card">
+        <span class="kind">VPN · Suiza</span>
+        <h3>Proton VPN</h3>
+        <p>De los creadores de Proton Mail. Tiene <b>plan gratuito</b> sin límite de datos, pero asigna el servidor automáticamente entre unos pocos países; para elegir Estados Unidos necesitas el plan de pago. Política de no registros auditada y código abierto.</p>
+        <div class="btns"><a class="btn btn--main" href="https://protonvpn.com/download" target="_blank" rel="noopener">Descargar Proton VPN ↗</a></div>
+      </div>
+      <div class="card tool-card">
+        <span class="kind">VPN · Países Bajos</span>
+        <h3>Surfshark</h3>
+        <p>Solo de pago, con <b>dispositivos ilimitados</b> en una misma cuenta y garantía de devolución de 30 días. Servidores en decenas de ciudades de Estados Unidos y aplicaciones para ordenador, móvil y navegador.</p>
+        <div class="btns"><a class="btn btn--main" href="https://surfshark.com/download" target="_blank" rel="noopener">Descargar Surfshark ↗</a></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:28px">
+      <div class="card">
+        <h3>Cómo se usa, paso a paso</h3>
+        <ol class="vpn-steps">
+          <li><b>Instala la aplicación</b> desde la web oficial o la tienda de tu sistema (Mac, Windows, iPhone, Android). Nunca desde enlaces de terceros.</li>
+          <li><b>Inicia sesión</b> con tu cuenta de Proton o de Surfshark.</li>
+          <li><b>Elige el país:</b> busca «United States» (o la ciudad que quieras) en la lista de ubicaciones. En Proton gratuito, pulsa «Conectar» y acepta el país que te asigne.</li>
+          <li><b>Conecta</b> y espera a que la aplicación diga «Conectado». Comprueba tu ubicación en una web como <a href="https://ipleak.net" target="_blank" rel="noopener">ipleak.net</a>.</li>
+          <li><b>Abre una ventana privada</b> del navegador para que la web no reconozca tu ubicación anterior por las cookies, y entra en la herramienta.</li>
+          <li><b>Desconecta al terminar.</b> Con la VPN activa todo va algo más lento y algunas webs españolas (banca, administración) pueden bloquearte.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Lo que una VPN no cambia</h3>
+        <ul class="steps">
+          <li><b>Tu cuenta.</b> Algunas funciones dependen del país de facturación o de residencia de la cuenta, no de la conexión. Ahí la VPN no ayuda.</li>
+          <li><b>Las condiciones de uso.</b> Varias herramientas limitan su uso a los países donde están disponibles. Léelas: usar una VPN para saltártelas puede acabar en un bloqueo de la cuenta.</li>
+          <li><b>La protección de datos.</b> El RGPD te sigue aplicando aunque te conectes desde Estados Unidos.</li>
+          <li><b>La política de tu organización.</b> No instales una VPN en un ordenador corporativo o del hospital sin hablar antes con informática: en muchas redes está prohibido o bloqueado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn"><p><b>Regla de oro aplicada a la VPN:</b> si una función solo funciona con VPN, es que todavía no está aprobada para tu país, y menos por tu organización. Pruébala con datos ficticios. Ningún dato identificable de un paciente.</p></div>
+  </div>
+</section>
+
+<!-- 9 · Reglas de oro -->
+<section id="reglas" style="border-bottom:0">
+<div class="container">
+<div class="sec-head"><span class="sec-num">9</span><h2>Reglas de oro</h2></div>
+<p class="sec-intro">Cuatro reglas para llevar.</p>
+<ol class="golden">
+<li><b>Ningún dato de pacientes ni información confidencial</b> en una herramienta que Novartis no haya aprobado.</li>
+<li><b>Cada cifra, a su fuente.</b> Con página.</li>
+<li><b>Usa el modelo adecuado para cada necesidad.</b></li>
+<li><b>Declara el uso de IA.</b> Y firma tú.</li>
+</ol>
+<div class="monday"><b>El lunes:</b> elige una idea de investigación que tengas parada. Dale una hora con IA. Y compara.</div>
+</div>
+</section>
+
+</main>
+
+<div class="container" style="padding-top:8px;padding-bottom:16px">
+  <aside class="newsletter">
+    <div class="newsletter__text">
+      <p class="newsletter__eyebrow">Mantente al día</p>
+      <img class="newsletter__title" src="assets/sentinel-title.png" alt="The Independent Sentinel">
+      <p class="newsletter__desc">La newsletter de Javier Fuentes con los avances semanales en IA, ciencia de datos y las historias que conectan la tecnología con la cultura.</p>
+      <div class="newsletter__actions">
+        <a class="newsletter__btn" href="https://theindependentsentinel.substack.com/" target="_blank" rel="noopener">Suscribirse →</a>
+        <span class="newsletter__url">theindependentsentinel.substack.com</span>
+      </div>
+    </div>
+    <div class="newsletter__qr">
+      <img src="assets/sentinel-qr.png" alt="QR a The Independent Sentinel">
+      <span>Escanéame</span>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="container">
+    <span>IA para generar evidencia · Novartis Hematología · 18 de diciembre de 2026 · Javier Fuentes</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.prompt').forEach(function (box) {
+  var btn = box.querySelector('.copy');
+  var pre = box.querySelector('pre');
+  btn.addEventListener('click', function () {
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = 'Copiado ✓'; btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
